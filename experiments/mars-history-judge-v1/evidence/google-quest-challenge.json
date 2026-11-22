@@ -1,0 +1,28 @@
+{
+  "task": "google-quest-challenge",
+  "parent": "node_00001",
+  "child": "node_00003",
+  "parent_validation": 0.278677,
+  "child_validation": 0.287502,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/google-quest-challenge/tree.txt",
+  "tree_sha256": "ee26e379f2e06c9085d78494e79fbd9fe94c68600dbc19cad54a5c221116de54",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/google-quest-challenge/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "22bc31c00fb32b65ba732950cf1a962d5f3ddbe2"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/google-quest-challenge/idea_1/standard_nodes/node_00003/library/model.py",
+      "git_blob": "4adedbf175216ed41cc9be93f90eac9226efdcb0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/google-quest-challenge/idea_1/standard_nodes/node_00001/library/trainer.py",
+      "git_blob": "db0254c555155580cc27a80aef1025b2f9bab138"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/google-quest-challenge/idea_1/standard_nodes/node_00003/library/trainer.py",
+      "git_blob": "198e8908258aafa654912c92919ce1acbd14ff5b"
+    }
+  ],
+  "change": "library/model.py\n-        self.fc1 = nn.Linear(embedding_dim * 2, hidden_dim)\n+        self.fc1 = nn.Linear(embedding_dim * 4, hidden_dim)\n+    def _pool(self, seq, emb):\n+        \"\"\"\n+        Performs masked average and max pooling.\n+        \"\"\"\n+        mask = (seq != 0).unsqueeze(2)\n+        emb_sum = torch.sum(emb * mask, dim=1)\n+        seq_lens = torch.sum(mask, dim=1).clamp(min=1e-9)\n+        avg_pool = emb_sum / seq_lens\n+        max_pool = torch.max(emb.masked_fill(~mask, -1e9), dim=1)[0]\n+        return avg_pool, max_pool\n-        q_avg = torch.mean(q_emb, dim=1)\n-        a_avg = torch.mean(a_emb, dim=1)\n+        q_avg, q_max = self._pool(q_seq, q_emb)\n+        a_avg, a_max = self._pool(a_seq, a_emb)\n-        combined = torch.cat([q_avg, a_avg], dim=1)\n+        combined = torch.cat([q_avg, q_max, a_avg, a_max], dim=1)\nlibrary/trainer.py\n+        self.scheduler = optim.lr_scheduler.ReduceLROnPlateau(\n+            self.optimizer, mode=\"max\", factor=0.5, patience=2\n+        )\n+            self.scheduler.step(val_score)"
+}

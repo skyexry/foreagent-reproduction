@@ -1,0 +1,44 @@
+{
+  "task": "spooky-author-identification",
+  "parent": "node_00008",
+  "child": "node_00009",
+  "parent_validation": 0.268189,
+  "child_validation": 0.265236,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/spooky-author-identification/tree.txt",
+  "tree_sha256": "04531e1550075707e24a9f1ee15bf4510d07937961b627756a17fc5af6443c4f",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/spooky-author-identification/idea_3/standard_nodes/node_00008/library/config.py",
+      "git_blob": "1bd4e09c8ffb8d6dbe1359ea80132d1a70555f7d"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/spooky-author-identification/idea_3/standard_nodes/node_00009/library/config.py",
+      "git_blob": "4f6b91ba12cd4b8865f3f0b2a643641272e68ff6"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/spooky-author-identification/idea_3/standard_nodes/node_00008/library/data_processing.py",
+      "git_blob": "02b782c62c6455e03af9e9cad079fbb8fac192a5"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/spooky-author-identification/idea_3/standard_nodes/node_00009/library/data_processing.py",
+      "git_blob": "8a368cf63c7860bbd08d2752cc49411b301ac2a6"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/spooky-author-identification/idea_3/standard_nodes/node_00008/library/model_stacking.py",
+      "git_blob": "78dd5671b030c2671375b5bc2a5bcb1507204c84"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/spooky-author-identification/idea_3/standard_nodes/node_00009/library/model_stacking.py",
+      "git_blob": "c2319d4243a314a4936f5ce441da2f315d626327"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/spooky-author-identification/idea_3/standard_nodes/node_00008/main.py",
+      "git_blob": "35ae0abb2c536d05dab41daa2c5e26baff34f035"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/spooky-author-identification/idea_3/standard_nodes/node_00009/main.py",
+      "git_blob": "42723db06a7575a65db6ba31e3c8a358efff6c17"
+    }
+  ],
+  "change": "library/config.py\n-    META_FEATURES = [\"char_len\", \"word_count\", \"punct_count\"]\n+    META_FEATURES = [\"char_len\", \"word_count\", \"punct_count\", \"avg_word_len\"]\nlibrary/data_processing.py\n-        word_count = len(text.split())\n+        words = text.split()\n+        word_count = len(words)\n-        return [char_len, word_count, punct_count]\n+        avg_word_len = char_len / word_count if word_count > 0 else 0\n+        return [char_len, word_count, punct_count, avg_word_len]\nlibrary/model_stacking.py\n-        Concatenates Level 1 probabilities with explicit meta-features.\n+        Concatenates Level 1 probabilities with explicit meta-features and derived statistical features.\n+        Adds Entropy, Max Confidence, and Std Dev for each base model prediction.\n-            np.ndarray: Concatenated feature matrix of shape (n_samples, n_models * n_classes + n_meta_features).\n+            np.ndarray: Concatenated feature matrix.\n-        features = np.hstack(base_probs_list + [meta_features])\n+        stats_features = []\n+        epsilon = 1e-15\n+        for probs in base_probs_list:\n+            p = np.clip(probs, epsilon, 1 - epsilon)\n+            entropy = -np.sum(p * np.log(p), axis=1, keepdims=True)\n+            max_prob = np.max(p, axis=1, keepdims=True)\n+            std_prob = np.std(p, axis=1, keepdims=True)\n+            stats_features.extend([entropy, max_prob, std_prob])\n+        features = np.hstack(base_probs_list + [meta_features] + stats_features)\nmain.py\n-Config.EPOCHS = 2\n-Config.N_FOLDS = 3\n+Config.EPOCHS = 3\n+Config.N_FOLDS = 5\n-    feature_names = [\"char_len\", \"word_count\", \"punct_count\"]\n+    feature_names = [\"char_len\", \"word_count\", \"punct_count\", \"avg_word_len\"]\n-    THRESHOLD = 0.3328951822413804\n+    THRESHOLD = 0.26818946661003557"
+}

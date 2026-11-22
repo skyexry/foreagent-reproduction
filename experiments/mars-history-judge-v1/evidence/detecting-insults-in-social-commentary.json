@@ -1,0 +1,44 @@
+{
+  "task": "detecting-insults-in-social-commentary",
+  "parent": "node_00002",
+  "child": "node_00004",
+  "parent_validation": 0.899269,
+  "child_validation": 0.898851,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/detecting-insults-in-social-commentary/tree.txt",
+  "tree_sha256": "16c569930d99853c64ebd954da655b0c89d8bc64dd6b713883fbd07f2634b49d",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/detecting-insults-in-social-commentary/idea_1/standard_nodes/node_00002/library/feature_engineering.py",
+      "git_blob": "afd4c7bbb47f6c9612d01b9c97efb86faf268dac"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/detecting-insults-in-social-commentary/idea_1/standard_nodes/node_00004/library/feature_engineering.py",
+      "git_blob": "490a5144aa2e949e343407ce4c1ef0824d7e63d8"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/detecting-insults-in-social-commentary/idea_1/standard_nodes/node_00002/library/model.py",
+      "git_blob": "b934b615058fefd11fd31a2778638cd5592f781e"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/detecting-insults-in-social-commentary/idea_1/standard_nodes/node_00004/library/model.py",
+      "git_blob": "e1d6abf699c94c74823f0a3ebde8a19d0d58f508"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/detecting-insults-in-social-commentary/idea_1/standard_nodes/node_00002/library/utils.py",
+      "git_blob": "ce02643ac2c4be15501856e94030112f77aabcc0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/detecting-insults-in-social-commentary/idea_1/standard_nodes/node_00004/library/utils.py",
+      "git_blob": "fad106775d3bbfdff58ff982d1be14d39ca8b0fe"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/detecting-insults-in-social-commentary/idea_1/standard_nodes/node_00002/main.py",
+      "git_blob": "0bbd8d3559c774fbc639ec2fe3ba37a61a9ef9a1"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/detecting-insults-in-social-commentary/idea_1/standard_nodes/node_00004/main.py",
+      "git_blob": "a3ed2e2e9a042ce80eb0d717e07d0157377f3bef"
+    }
+  ],
+  "change": "library/feature_engineering.py\n-from scipy.sparse import hstack, save_npz, load_npz\n+from scipy.sparse import hstack, save_npz, load_npz, csr_matrix\n-    A vectorizer that combines word-level and character-level TF-IDF features.\n-    Designed to capture both semantic content and morphological patterns (e.g., obfuscated insults).\n+    A vectorizer that combines word-level, character-level TF-IDF features, and meta-features.\n+    Cite solution_lesson_node_00002: Explicitly includes Character N-grams to handle noisy text.\n-            ngram_range=(1, 2),\n-            min_df=3,\n+            ngram_range=(1, 3),\n+            min_df=2,\n-            ngram_range=(3, 5),\n-            min_df=5,\n+            ngram_range=(1, 5),\n+            min_df=2,\n+    def _get_meta_features(self, X):\n+        \"\"\"\n+        Computes structural meta-features (Caps ratio, punctuation usage).\n+        \"\"\"\n+        meta = []\n+        for text in X:\nlibrary/model.py\n-        C=1.0,\n+        C=0.5,  # Increased regularization to reduce overfitting\nlibrary/utils.py\n-    return text.lower()\n+    return text\n-    cache_path = os.path.join(cache_dir, f\"{split}_processed.parquet\")\n+    cache_path = os.path.join(cache_dir, f\"{split}_processed_v2.parquet\")\nmain.py\n-    print(\"\\nGenerating submission...\")\n-    test_probs = model.predict(X_test_feats)\n-    save_submission(test_probs, test_df)\n+    baseline_score = 0.8992692939244664\n+    if val_auc > baseline_score:\n+        print(\n+            f\"\\nValidation score ({val_auc:.5f}) improved over baseline ({baseline_score:.5f}). Generating submission...\"\n+        )\n+        test_probs = model.predict(X_test_feats)\n+        save_submission(test_probs, test_df)\n+    else:\n+        print(\n+            f\"\\nValidation score ({val_auc:.5f}) did not improve over baseline ({baseline_score:.5f}). Skipping submission.\"\n+        )"
+}

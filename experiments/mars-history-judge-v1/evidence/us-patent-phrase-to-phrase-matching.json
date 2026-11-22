@@ -1,0 +1,44 @@
+{
+  "task": "us-patent-phrase-to-phrase-matching",
+  "parent": "node_00001",
+  "child": "node_00002",
+  "parent_validation": 0.58413,
+  "child_validation": 0.794982,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/us-patent-phrase-to-phrase-matching/tree.txt",
+  "tree_sha256": "0a59f27c8c7f9920c2e541b650d0eab9a2f128346d07bc474ce194d449ff31b2",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/us-patent-phrase-to-phrase-matching/idea_1/standard_nodes/node_00001/library/dataset.py",
+      "git_blob": "d918f949427afca4144ec04ae2766f951e380380"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/us-patent-phrase-to-phrase-matching/idea_1/standard_nodes/node_00002/library/dataset.py",
+      "git_blob": "20e1589c09eb8a1546c812a61bc667bb6c671f13"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/us-patent-phrase-to-phrase-matching/idea_1/standard_nodes/node_00001/library/engine.py",
+      "git_blob": "5cd4af04fd9d8270c69c2c4a220ae9183e295604"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/us-patent-phrase-to-phrase-matching/idea_1/standard_nodes/node_00002/library/engine.py",
+      "git_blob": "6d46311095051f1e89359b84a75d2e88ec178763"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/us-patent-phrase-to-phrase-matching/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "e6c9010e3d5cbb9a3c1056265daf900488d9ece3"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/us-patent-phrase-to-phrase-matching/idea_1/standard_nodes/node_00002/library/model.py",
+      "git_blob": "84b2324d4dc6407c4afaa79ec22a5e674d7c44fd"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/us-patent-phrase-to-phrase-matching/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "2c1799f3dd59d4ba5cb9bf537656d81148f43713"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/us-patent-phrase-to-phrase-matching/idea_1/standard_nodes/node_00002/main.py",
+      "git_blob": "78aaba9233808f775b87d31539c7deb5fee34750"
+    }
+  ],
+  "change": "library/dataset.py\n-    cache_filename = f\"cached_{split}{debug_suffix}.npz\"\n+    cache_filename = f\"cached_{split}_cross{debug_suffix}.npz\"\n-    contexts = df[\"context\"].astype(str).tolist()\n-    anchors = df[\"anchor\"].astype(str).tolist()\n-    targets = df[\"target\"].astype(str).tolist()\n+    inputs_a = (df[\"context\"].astype(str) + \" \" + df[\"anchor\"].astype(str)).tolist()\n+    inputs_b = df[\"target\"].astype(str).tolist()\n-    anchor_encodings = tokenizer(\n-        contexts,\n-        anchors,\n-        padding=\"max_length\",\n-        truncation=True,\n-        max_length=Config.max_length,\n-        return_tensors=\"np\",\n-    )\n-    target_encodings = tokenizer(\n-        contexts,\n-        targets,\n+    encodings = tokenizer(\n+        inputs_a,\nlibrary/engine.py\n-        anchor_input_ids = batch[\"anchor_input_ids\"].to(device)\n-        anchor_attention_mask = batch[\"anchor_attention_mask\"].to(device)\n-        target_input_ids = batch[\"target_input_ids\"].to(device)\n-        target_attention_mask = batch[\"target_attention_mask\"].to(device)\n+        input_ids = batch[\"input_ids\"].to(device)\n+        attention_mask = batch[\"attention_mask\"].to(device)\n-        outputs = model(\n-            anchor_input_ids=anchor_input_ids,\n-            anchor_attention_mask=anchor_attention_mask,\n-            target_input_ids=target_input_ids,\n-            target_attention_mask=target_attention_mask,\n-        )\n+        outputs = model(input_ids=input_ids, attention_mask=attention_mask)\n-            anchor_input_ids = batch[\"anchor_input_ids\"].to(device)\n-            anchor_attention_mask = batch[\"anchor_attention_mask\"].to(device)\n-            target_input_ids = batch[\"target_input_ids\"].to(device)\n-            target_attention_mask = batch[\"target_attention_mask\"].to(device)\n+            input_ids = batch[\"input_ids\"].to(device)\n+            attention_mask = batch[\"attention_mask\"].to(device)\n-            outputs = model(\nlibrary/model.py\n-class SiameseBiEncoder(nn.Module):\n+class CrossEncoder(nn.Module):\n-    A Siamese Bi-Encoder model that encodes anchor and target phrases independently\n-    using a shared Transformer backbone, computes their cosine similarity, and\n-    scales the result using a linear layer.\n+    A Cross-Encoder model that processes the context, anchor, and target jointly.\n+    Cite solution_lesson_node_00001: Addresses the limitation of Bi-Encoders by allowing\n+    full token-level interaction.\n-        \"\"\"\n-        Args:\n-            model_name (str, optional): Name of the pre-trained model to load.\n-                                        Defaults to Config.model_name.\n-        \"\"\"\n-        super(SiameseBiEncoder, self).__init__()\n+        super(CrossEncoder, self).__init__()\n+        self.linear = nn.Linear(self.backbone.config.hidden_size, 1)\n+        self.sigmoid = nn.Sigmoid()\n-        self.linear = nn.Linear(1, 1)\n+    def forward(self, input_ids, attention_mask):\n+        \"\"\"\nmain.py\n-from library.model import SiameseBiEncoder\n+from library.model import CrossEncoder\n-    model = SiameseBiEncoder(Config.model_name)\n+    model = CrossEncoder(Config.model_name)\n-    generate_submission(model, test_loader, device, Config.submission_path)\n+    threshold = 0.5841296315193176\n+    if val_pearson > threshold:\n+        print(\n+            f\"Validation score {val_pearson:.4f} > {threshold:.4f}. Generating submission...\"\n+        )\n+        generate_submission(model, test_loader, device, Config.submission_path)\n+    else:\n+        print(\n+   "
+}

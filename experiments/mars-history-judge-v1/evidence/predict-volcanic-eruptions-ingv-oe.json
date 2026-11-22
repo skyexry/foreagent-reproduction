@@ -1,0 +1,20 @@
+{
+  "task": "predict-volcanic-eruptions-ingv-oe",
+  "parent": "node_00004",
+  "child": "node_00005",
+  "parent_validation": 11722013.99,
+  "child_validation": 11722013.99004,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/predict-volcanic-eruptions-ingv-oe/tree.txt",
+  "tree_sha256": "db1ef48a4da654ffa9d7b3891300f0414df8ccefd67d32400d1d03a4a0c093d2",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/predict-volcanic-eruptions-ingv-oe/idea_2/standard_nodes/node_00004/library/features.py",
+      "git_blob": "4df4b6fb5aa10e6082ca8d32e626c26503035319"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/predict-volcanic-eruptions-ingv-oe/idea_2/standard_nodes/node_00005/library/features.py",
+      "git_blob": "04116047215f02f1b9068127e731af5e49563799"
+    }
+  ],
+  "change": "library/features.py\n-        window_size = FEATURE_CONFIG[\"window_size\"]\n-        overlap = FEATURE_CONFIG[\"window_overlap\"]\n-        step = window_size - overlap\n-        window_data = {s: {} for s in sensors}\n-        num_rows = len(df)\n-        for start in range(0, num_rows - window_size + 1, step):\n-            end = start + window_size\n-            df_window = df.iloc[start:end]\n-            for sensor in sensors:\n-                signal = df_window[sensor].values\n-                if \"mean\" in FEATURE_CONFIG[\"time_stats\"]:\n-                    window_data[sensor].setdefault(\"mean\", []).append(np.mean(signal))\n-                if \"std\" in FEATURE_CONFIG[\"time_stats\"]:\n-                    window_data[sensor].setdefault(\"std\", []).append(np.std(signal))\n-                if \"min\" in FEATURE_CONFIG[\"time_stats\"]:\n-                    window_data[sensor].setdefault(\"min\", []).append(np.min(signal))\n-                if \"max\" in FEATURE_CONFIG[\"time_stats\"]:\n-                    window_data[sensor].setdefault(\"max\", []).append(np.max(signal))\n-                if \"skew\" in FEATURE_CONFIG[\"time_stats\"]:\n-                    window_data[sensor].setdefault(\"skew\", []).append("
+}

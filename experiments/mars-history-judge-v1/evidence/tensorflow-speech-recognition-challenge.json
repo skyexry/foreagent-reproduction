@@ -1,0 +1,52 @@
+{
+  "task": "tensorflow-speech-recognition-challenge",
+  "parent": "node_00001",
+  "child": "node_00002",
+  "parent_validation": 0.922659,
+  "child_validation": 0.918311,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/tree.txt",
+  "tree_sha256": "9bf67ab45286297eb8d21e6ff0102d4814aa46e1b9312a60dbcb3841d75e0fdc",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00001/library/config.py",
+      "git_blob": "0c9cebbceb3cbbac760935f93a5ac5d72e2da878"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00002/library/config.py",
+      "git_blob": "1f9b0d6242070236f1eb045ef1b10ddfdf234c0e"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00001/library/dataset.py",
+      "git_blob": "bbe87a4d44cc83e240b87567726c56c6a4197e73"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00002/library/dataset.py",
+      "git_blob": "f07c2bac5b4329b12023b946d66ed591fba396d0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "4ec9a4c4bef9e1ff3efa75b98493a89286650aed"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00002/library/model.py",
+      "git_blob": "6730703acdff12eb6b96fef86cf4be6a755b6142"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00001/library/trainer.py",
+      "git_blob": "846971845ee27fb0cb0364735ac3d37208c3ca3b"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00002/library/trainer.py",
+      "git_blob": "e7ec5d7091086423b78e37f51d82462cdcb3d53e"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "835b2706de2e941f71f8233d5f654df2eed1d229"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tensorflow-speech-recognition-challenge/idea_1/standard_nodes/node_00002/main.py",
+      "git_blob": "1267ab06346a62022a6f216828f75decdfd74e53"
+    }
+  ],
+  "change": "library/config.py\n+    FREQ_MASK_PARAM = 15\n+    TIME_MASK_PARAM = 35\nlibrary/dataset.py\n+        self.spec_augment = None\n+        if self.mode == \"train\":\n+            self.spec_augment = torch.nn.Sequential(\n+                torchaudio.transforms.FrequencyMasking(\n+                    freq_mask_param=Config.FREQ_MASK_PARAM\n+                ),\n+                torchaudio.transforms.TimeMasking(\n+                    time_mask_param=Config.TIME_MASK_PARAM\n+                ),\n+            )\n+        if self.spec_augment:\n+            spec = self.spec_augment(spec)\nlibrary/model.py\n+        self.dropout = nn.Dropout(0.5)\n+        x = self.dropout(x)\nlibrary/trainer.py\n+    scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=Config.NUM_EPOCHS)\n+        scheduler.step()\n-    print(\"Loading best model for submission...\")\n+    print(\"Loading best model...\")\n-    generate_submission(model, device, load_cached_data=load_cached_data)\nmain.py\n-from library.trainer import run_training\n+from library.trainer import run_training, generate_submission\n+    PREV_BEST = 0.9226588628762542\n+    if accuracy > PREV_BEST:\n+        print(\n+            f\"Metric ({accuracy:.6f}) > Previous Best ({PREV_BEST:.6f}). Generating submission.\"\n+        )\n+        generate_submission(model, device, load_cached_data=True)\n+    else:\n+        print(\n+            f\"Metric ({accuracy:.6f}) <= Previous Best ({PREV_BEST:.6f}). Skipping submission.\"\n+        )"
+}

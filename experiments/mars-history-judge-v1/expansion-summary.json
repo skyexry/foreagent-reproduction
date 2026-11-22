@@ -1,0 +1,179 @@
+{
+  "expected": 540,
+  "completed": 540,
+  "complete": true,
+  "valid": 540,
+  "known_estimated_cny": 22.9381584,
+  "unknown_cost": 0,
+  "errors": {},
+  "tokens": {
+    "prompt_tokens": 8793030,
+    "completion_tokens": 1247048
+  },
+  "task_macro": {
+    "A": 0.5442307692307692,
+    "B": 0.5798076923076924,
+    "C": 0.5375
+  },
+  "by_task": {
+    "aptos2019-blindness-detection": {
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "n": 2
+    },
+    "denoising-dirty-documents": {
+      "A": 5,
+      "B": 6,
+      "C": 5,
+      "n": 10
+    },
+    "detecting-insults-in-social-commentary": {
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "n": 2
+    },
+    "dog-breed-identification": {
+      "A": 3,
+      "B": 3,
+      "C": 3,
+      "n": 3
+    },
+    "google-quest-challenge": {
+      "A": 4,
+      "B": 6,
+      "C": 5,
+      "n": 10
+    },
+    "jigsaw-toxic-comment-classification-challenge": {
+      "A": 1,
+      "B": 1,
+      "C": 0,
+      "n": 2
+    },
+    "leaf-classification": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "n": 2
+    },
+    "learning-agency-lab-automated-essay-scoring-2": {
+      "A": 6,
+      "B": 6,
+      "C": 5,
+      "n": 10
+    },
+    "lmsys-chatbot-arena": {
+      "A": 8,
+      "B": 7,
+      "C": 6,
+      "n": 10
+    },
+    "mlsp-2013-birds": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "n": 10
+    },
+    "new-york-city-taxi-fare-prediction": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "n": 2
+    },
+    "nomad2018-predict-transparent-conductors": {
+      "A": 3,
+      "B": 3,
+      "C": 3,
+      "n": 3
+    },
+    "petfinder-pawpularity-score": {
+      "A": 8,
+      "B": 5,
+      "C": 5,
+      "n": 10
+    },
+    "plant-pathology-2020-fgvc7": {
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "n": 2
+    },
+    "predict-volcanic-eruptions-ingv-oe": {
+      "A": 5,
+      "B": 8,
+      "C": 7,
+      "n": 10
+    },
+    "random-acts-of-pizza": {
+      "A": 7,
+      "B": 5,
+      "C": 5,
+      "n": 10
+    },
+    "spooky-author-identification": {
+      "A": 0,
+      "B": 2,
+      "C": 1,
+      "n": 2
+    },
+    "stanford-covid-vaccine": {
+      "A": 6,
+      "B": 6,
+      "C": 7,
+      "n": 10
+    },
+    "statoil-iceberg-classifier-challenge": {
+      "A": 4,
+      "B": 2,
+      "C": 4,
+      "n": 10
+    },
+    "tabular-playground-series-dec-2021": {
+      "A": 1,
+      "B": 1,
+      "C": 1,
+      "n": 2
+    },
+    "tensorflow-speech-recognition-challenge": {
+      "A": 5,
+      "B": 5,
+      "C": 7,
+      "n": 10
+    },
+    "tgs-salt-identification-challenge": {
+      "A": 5,
+      "B": 5,
+      "C": 7,
+      "n": 10
+    },
+    "the-icml-2013-whale-challenge-right-whale-redux": {
+      "A": 4,
+      "B": 4,
+      "C": 1,
+      "n": 10
+    },
+    "tweet-sentiment-extraction": {
+      "A": 2,
+      "B": 3,
+      "C": 3,
+      "n": 8
+    },
+    "us-patent-phrase-to-phrase-matching": {
+      "A": 8,
+      "B": 8,
+      "C": 8,
+      "n": 10
+    },
+    "ventilator-pressure-prediction": {
+      "A": 7,
+      "B": 7,
+      "C": 7,
+      "n": 10
+    }
+  },
+  "fixed": 18,
+  "broken": 17,
+  "advance": true
+}

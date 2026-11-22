@@ -1,0 +1,36 @@
+{
+  "task": "petfinder-pawpularity-score",
+  "parent": "node_00005",
+  "child": "node_00006",
+  "parent_validation": 19.304337,
+  "child_validation": 18.925277,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/petfinder-pawpularity-score/tree.txt",
+  "tree_sha256": "f44d6d6845878600e755f097035a313a471abe237d7e919dffe50014bde24604",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/petfinder-pawpularity-score/idea_2/standard_nodes/node_00005/library/dataset.py",
+      "git_blob": "c59e5e3603badee8aa5a4a7396aeceed18583e3e"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/petfinder-pawpularity-score/idea_2/standard_nodes/node_00006/library/dataset.py",
+      "git_blob": "cbd59ec3f969bfadfb2dd869789bd1841da790a1"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/petfinder-pawpularity-score/idea_2/standard_nodes/node_00005/library/engine.py",
+      "git_blob": "7a62a86371de33c72ceedfb80d546e428f76cfdc"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/petfinder-pawpularity-score/idea_2/standard_nodes/node_00006/library/engine.py",
+      "git_blob": "1d8822c63af35d5675df6ad5382af6cacecab68f"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/petfinder-pawpularity-score/idea_2/standard_nodes/node_00005/main.py",
+      "git_blob": "7e5f8247138f3cc008146c1f843ea59b2afb04ef"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/petfinder-pawpularity-score/idea_2/standard_nodes/node_00006/main.py",
+      "git_blob": "cb0ea077fd2a66ab1c777858c21fcde6591427c4"
+    }
+  ],
+  "change": "library/dataset.py\n-        transform=train_transform,\n+        transform=val_transform,\nlibrary/engine.py\n-def train_one_epoch(model, optimizer, data_loader, device, epoch):\n+def extract_features(model, data_loader, device):\n-    Trains the model for one epoch.\n-    Args:\n-        model: The PyTorch model to train.\n-        optimizer: The optimizer.\n-        data_loader: The training data loader.\n-        device: The device to run training on.\n-        epoch: The current epoch number.\n-    Returns:\n-        float: Average loss for the epoch.\n-    \"\"\"\n-    model.train()\n-    total_loss = 0.0\n-    num_batches = 0\n-    criterion = nn.BCEWithLogitsLoss()\n-    for batch_data in data_loader:\n-        images = batch_data[\"image\"].to(device)\n-        features = batch_data[\"features\"].to(device)\n-        targets = batch_data[\"target\"].to(device)\nmain.py\n-import torch.optim as optim\n+from sklearn.linear_model import Ridge\n-    save_checkpoint,\n-    load_checkpoint,\n-from library.engine import train_one_epoch, validate, inference\n+from library.engine import extract_features\n-def run_failure_analysis(model, val_loader, device):\n+def run_failure_analysis(y_true, y_pred, features_array):\n-    Performs failure analysis on the validation set.\n-    Calculates correlation between absolute error and input features.\n+    Performs failure analysis on the validation set using predictions from the linear model.\n-    model.eval()\n-    all_targets = []\n-    all_preds = []\n-    all_features = []\n-    with torch.no_grad():\n-        for batch_data in val_loader:\n-            images = batch_data[\"image\"].to(device)\n-            features = batch_data[\"features\"].to(device)\n-            targets = batch_data[\"target\"].to(device)"
+}

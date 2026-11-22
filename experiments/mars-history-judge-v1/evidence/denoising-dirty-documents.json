@@ -1,0 +1,44 @@
+{
+  "task": "denoising-dirty-documents",
+  "parent": "node_00005",
+  "child": "node_00006",
+  "parent_validation": 0.020589,
+  "child_validation": 0.015273,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/denoising-dirty-documents/tree.txt",
+  "tree_sha256": "c01d47ad290d6c7f279acec1cf73c74ac54f6ad373cfec25cf3ac773d6a85f97",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/denoising-dirty-documents/idea_1/standard_nodes/node_00005/library/config.py",
+      "git_blob": "96dc0ebfc3f64c7f8cbb61bd085aabbaade87afe"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/denoising-dirty-documents/idea_1/standard_nodes/node_00006/library/config.py",
+      "git_blob": "3654a9b3cb7ce86768be90a3dc465458766678bf"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/denoising-dirty-documents/idea_1/standard_nodes/node_00005/library/predict.py",
+      "git_blob": "4f15fcc337a16790953b85fc0a611def770d705f"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/denoising-dirty-documents/idea_1/standard_nodes/node_00006/library/predict.py",
+      "git_blob": "7695cb0434190909971b77ecc1511c1c72a98b70"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/denoising-dirty-documents/idea_1/standard_nodes/node_00005/library/train.py",
+      "git_blob": "9b2815a93afcd9ce99e00acb40c9bedada7f5e6a"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/denoising-dirty-documents/idea_1/standard_nodes/node_00006/library/train.py",
+      "git_blob": "6d21b932c4aa1a6a9a654f2768f5a37b2790be28"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/denoising-dirty-documents/idea_1/standard_nodes/node_00005/main.py",
+      "git_blob": "98547ae2f956dde08f91a4e88ca49d348682f7d5"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/denoising-dirty-documents/idea_1/standard_nodes/node_00006/main.py",
+      "git_blob": "7b7a6e0484c888918e1f5bf8566732d19b5f9616"
+    }
+  ],
+  "change": "library/config.py\n-    NUM_EPOCHS = 200\n+    NUM_EPOCHS = 1500\nlibrary/predict.py\n-            outputs = model(padded_inputs)\n+            inputs_list = [\n+                padded_inputs,\n+                torch.flip(padded_inputs, [3]),\n+                torch.flip(padded_inputs, [2]),\n+                torch.flip(padded_inputs, [2, 3]),\n+            ]\n+            outputs_list = []\n+            for inp in inputs_list:\n+                outputs_list.append(model(inp))\n+            outputs_list[1] = torch.flip(outputs_list[1], [3])\n+            outputs_list[2] = torch.flip(outputs_list[2], [2])\n+            outputs_list[3] = torch.flip(outputs_list[3], [2, 3])\n+            outputs = torch.stack(outputs_list).mean(dim=0)\nlibrary/train.py\n-    scheduler = optim.lr_scheduler.ReduceLROnPlateau(\n-        optimizer, mode=\"min\", factor=0.5, patience=5\n+    scheduler = optim.lr_scheduler.CosineAnnealingLR(\n+        optimizer, T_max=epochs, eta_min=1e-6\n-        scheduler.step(val_rmse)\n+        scheduler.step()\nmain.py\n-            outputs = model(inputs)\n+            inputs_list = [\n+                inputs,\n+                torch.flip(inputs, [3]),\n+                torch.flip(inputs, [2]),\n+                torch.flip(inputs, [2, 3]),\n+            ]\n+            outputs_list = []\n+            for inp in inputs_list:\n+                outputs_list.append(model(inp))\n+            outputs_list[1] = torch.flip(outputs_list[1], [3])\n+            outputs_list[2] = torch.flip(outputs_list[2], [2])\n+            outputs_list[3] = torch.flip(outputs_list[3], [2, 3])\n+            outputs = torch.stack(outputs_list).mean(dim=0)"
+}

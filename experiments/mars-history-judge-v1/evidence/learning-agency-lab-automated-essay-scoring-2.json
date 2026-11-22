@@ -1,0 +1,52 @@
+{
+  "task": "learning-agency-lab-automated-essay-scoring-2",
+  "parent": "node_00001",
+  "child": "node_00005",
+  "parent_validation": 0.602807,
+  "child_validation": 0.730933,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/tree.txt",
+  "tree_sha256": "050d41ae6e3fb2013e16b701cbc01e5832ad09c3d39f5fe2a701565c2e944f4b",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00001/library/config.py",
+      "git_blob": "102107a82cd2922014e26c5389d85f936b2e90c1"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00005/library/config.py",
+      "git_blob": "a4547fc13636847967994bf765682eba380910cb"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00001/library/inference.py",
+      "git_blob": "23343751bac64404736ff4d39177a9a1925472db"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00005/library/inference.py",
+      "git_blob": "8446401a3d2c963914e5cfbc57c14abd1cc5a5f0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "63e317c302b993b8c81f62622d56b577cf15e6a6"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00005/library/model.py",
+      "git_blob": "fad0decb6071c94b44db3a92dca1b57677bccd88"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00001/library/train.py",
+      "git_blob": "a3402c7e8135d421c621cbe60f905201cf586b53"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00005/library/train.py",
+      "git_blob": "b6d96b4f62bdab1bceb5acfb1beb94074a33c6e2"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "a17819ffad3d582e2b4ffe8b8158fee464338f9c"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/learning-agency-lab-automated-essay-scoring-2/idea_1/standard_nodes/node_00005/main.py",
+      "git_blob": "610eab4f18188e275bcb4d9075db2da78021df6c"
+    }
+  ],
+  "change": "library/config.py\n-    HIDDEN_DIM = 256\n+    HIDDEN_DIM = 128\nlibrary/inference.py\n-from library.model import DANRegressor\n+from library.model import LSTMRegressor\n-    model = DANRegressor(Config).to(device)\n+    model = LSTMRegressor(Config).to(device)\nlibrary/model.py\n-class DANRegressor(nn.Module):\n+class LSTMRegressor(nn.Module):\n-    Deep Averaging Network (DAN) for regression tasks.\n+    Bidirectional LSTM Regressor for essay scoring.\n-    1. Embedding Layer: Maps token IDs to dense vectors.\n-    2. Global Average Pooling: Averages word embeddings across the sequence, ignoring padding.\n-    3. MLP Head: Projects the averaged embedding to a scalar score.\n+    1. Embedding Layer\n+    2. Bidirectional LSTM\n+    3. Global Average + Max Pooling\n+    4. MLP Head\n-        \"\"\"\n-        Args:\n-            config: Configuration class containing hyperparameters.\n-        \"\"\"\n-        super(DANRegressor, self).__init__()\n+        super(LSTMRegressor, self).__init__()\n+        self.lstm = nn.LSTM(\n+            input_size=self.embed_dim,\n+            hidden_size=self.hidden_dim,\nlibrary/train.py\n-from library.model import DANRegressor\n+from library.model import LSTMRegressor\n-        self.model = DANRegressor(config).to(self.device)\n+        self.model = LSTMRegressor(config).to(self.device)\nmain.py\n-from library.model import DANRegressor\n+from library.model import LSTMRegressor\n-    Config.NUM_EPOCHS = 10\n-    print(f\"Configuration set for fast baseline: NUM_EPOCHS={Config.NUM_EPOCHS}\")\n+    Config.NUM_EPOCHS = 15\n+    print(f\"Configuration set for optimized model: NUM_EPOCHS={Config.NUM_EPOCHS}\")\n-    model = DANRegressor(Config).to(device)\n+    model = LSTMRegressor(Config).to(device)\n-    print(\"\\nGenerating Submission...\")\n-    generate_submission(load_cached_data=True)\n+    if qwk > 0.6028074867558605:\n+        print(\"\\nGenerating Submission...\")\n+        generate_submission(load_cached_data=True)\n+    else:\n+        print(\n+            f\"\\nValidation QWK ({qwk:.4f}) did not exceed threshold (0.6028). Submission skipped.\"\n+        )"
+}

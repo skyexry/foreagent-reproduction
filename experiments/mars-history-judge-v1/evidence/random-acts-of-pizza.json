@@ -1,0 +1,36 @@
+{
+  "task": "random-acts-of-pizza",
+  "parent": "node_00009",
+  "child": "node_00010",
+  "parent_validation": 0.659168,
+  "child_validation": 0.651464,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/random-acts-of-pizza/tree.txt",
+  "tree_sha256": "96d8e7ed73815e5f3c64dea35ede1defaa2321f30ec150aeee3cbd4015ef6363",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/random-acts-of-pizza/idea_3/standard_nodes/node_00009/library/config.py",
+      "git_blob": "89b7018e7cd5dfabdbb969e75c03de41ccfcacce"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/random-acts-of-pizza/idea_3/standard_nodes/node_00010/library/config.py",
+      "git_blob": "a62718304e883dc3535c3e20b6dbe8b4d56e00ba"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/random-acts-of-pizza/idea_3/standard_nodes/node_00009/library/feature_streams.py",
+      "git_blob": "6d35ef1ada6340bd4849433b91a931c300dabef8"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/random-acts-of-pizza/idea_3/standard_nodes/node_00010/library/feature_streams.py",
+      "git_blob": "09511e619152bd4f9837f6f2f2ffeaa0e1e7912c"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/random-acts-of-pizza/idea_3/standard_nodes/node_00009/main.py",
+      "git_blob": "fc6db0fec6a362a4ee825006f3054204e6bc73b0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/random-acts-of-pizza/idea_3/standard_nodes/node_00010/main.py",
+      "git_blob": "2a1553742f975daf78d7ee74dd63a68a3446f9e3"
+    }
+  ],
+  "change": "library/config.py\n-LR_C = 1.0\n+LR_C = 0.1\n-FUSION_WEIGHT_RF = 0.5\n-FUSION_WEIGHT_LR = 0.5\n+FUSION_WEIGHT_RF = 0.3\n+FUSION_WEIGHT_LR = 0.7\n+BOW_BINARY = True  # Use binary occurrence instead of counts\nlibrary/feature_streams.py\n+    BOW_BINARY,\n+            binary=BOW_BINARY,\n+            imputed = np.arcsinh(imputed)\n+            imputed = np.arcsinh(imputed)\nmain.py\n-    THRESHOLD = 0.648621586265928\n+    THRESHOLD = 0.6591676222161211"
+}

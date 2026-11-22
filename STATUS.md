@@ -1,5 +1,7 @@
 # 当前状态：Cactus 原版 12 小时复现完成
 
+**2026-11-22 · ForeAgent 历史验证经验裁判实验完成。** [首轮与扩样复核](experiments/mars-history-judge-v1/comparison.md)。首轮 64 对净增 1 对，按登记规则复核另外 180 对（任务等权 +3.56 个百分点，净增 1 对）。仅首轮外 18 题为 −0.42 个百分点；244 对上真实与反向历史经验正确率均为 57.60%。732 次 API 输出均有效，估算 ¥30.36，GPU 0。保留原裁判，下一项候选为 AIRA 生成与调试规则的 CPU 先导。
+
 **2026-11-15 · 当前提案 AI 使用记录已更新。** [AI_USAGE.txt](reports/hw3/AI_USAGE.txt) 明确当前 process-reward 报告、Codex / Claude 贡献、7 项主要请求及两层复现与 Future Plan 的范围。旧 harness-evolution v6 等记录保留为历史归档。已回读当前说明、核对报告路径，并校验历史正文仅调整归档标签。下一步为用户核对更新后的披露记录。
 
 **2026-11-15 · GitHub 首页已对齐当前 HW3 报告。** 更新根 `README.md`，将[最新八页报告](reports/hw3/HW3_Process_Reward_Proposal_20261115.pdf)、LaTeX、架构图、固定作者代码及两层复现入口置于首页。明确静态 136/246 = 55.28%，Stanford / Aerial 各一次 12 小时的测试分及 Beat Ratio。旧 v3、`hw3-phase1-v1` 和 11 月 10 日研究记录归入首页历史区。31 个相对链接已核对文件存在且纳入 Git，正文指标与当前报告一致。HW3 文档下一步为对齐独立提交说明与版本索引，当前提交以根 README 为入口。

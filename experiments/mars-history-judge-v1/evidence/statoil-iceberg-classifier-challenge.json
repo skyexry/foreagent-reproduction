@@ -1,0 +1,36 @@
+{
+  "task": "statoil-iceberg-classifier-challenge",
+  "parent": "node_00001",
+  "child": "node_00002",
+  "parent_validation": 0.2733,
+  "child_validation": 0.34706,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/statoil-iceberg-classifier-challenge/tree.txt",
+  "tree_sha256": "3ccc67edccf3e22bb83742dc9103c4fc6573fcbc4655c350a993312400ef2bd9",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/statoil-iceberg-classifier-challenge/idea_1/standard_nodes/node_00001/library/data_loader.py",
+      "git_blob": "45377ea4ad3fed592c6d844d3328fdf92405e105"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/statoil-iceberg-classifier-challenge/idea_1/standard_nodes/node_00002/library/data_loader.py",
+      "git_blob": "41e168d0dea26456e6383042a1bd8bcbde1638d0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/statoil-iceberg-classifier-challenge/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "bccbf3f6f9b03d8a87e045287b85c439cf35bdd7"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/statoil-iceberg-classifier-challenge/idea_1/standard_nodes/node_00002/library/model.py",
+      "git_blob": "f7d7f60b96a825b041de10d2ccce53bdcf7f988b"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/statoil-iceberg-classifier-challenge/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "ce7866adb0b82a7f151dd65dadc94248bcf3e950"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/statoil-iceberg-classifier-challenge/idea_1/standard_nodes/node_00002/main.py",
+      "git_blob": "7e61a353aec49a4b6fd72e0bc6df858e6681d0c1"
+    }
+  ],
+  "change": "library/data_loader.py\n-    def __init__(self, images, angles, labels=None, config=None):\n+    def __init__(self, images, angles, labels=None, config=None, augment=False):\n+            augment (bool): Whether to apply data augmentation.\n+        self.augment = augment\n+        if self.augment:\n+            if np.random.rand() < 0.5:\n+                img = np.flip(img, axis=1).copy()\n+            if np.random.rand() < 0.5:\n+                img = np.flip(img, axis=0).copy()\n-    train_dataset = IcebergDataset(train_images, train_angles, train_labels, config)\n-    val_dataset = IcebergDataset(val_images, val_angles, val_labels, config)\n-    test_dataset = IcebergDataset(test_images, test_angles, labels=None, config=config)\n+    train_dataset = IcebergDataset(\n+        train_images, train_angles, train_labels, config, augment=True\n+    )\n+    val_dataset = IcebergDataset(\n+        val_images, val_angles, val_labels, config, augment=False\n+    )\n+    test_dataset = IcebergDataset(\n+        test_images, test_angles, labels=None, config=config, augment=False\nlibrary/model.py\n+        self.bn1 = nn.BatchNorm2d(filters[0])\n+        self.bn2 = nn.BatchNorm2d(filters[1])\n+        self.bn3 = nn.BatchNorm2d(filters[2])\n+        x = self.bn1(x)\n+        x = self.bn2(x)\n+        x = self.bn3(x)\nmain.py\n-    config.NUM_EPOCHS = 25\n-    generate_submission(model, test_loader, config)\n+    if final_metric < 0.2733:\n+        print(\n+            f\"Validation metric {final_metric:.4f} improved over baseline 0.2733. Generating submission...\"\n+        )\n+        generate_submission(model, test_loader, config)\n+    else:\n+        print(\n+            f\"Validation metric {final_metric:.4f} did not improve over baseline 0.2733. Skipping submission.\"\n+        )"
+}

@@ -1,0 +1,28 @@
+{
+  "task": "leaf-classification",
+  "parent": "node_00001",
+  "child": "node_00005",
+  "parent_validation": 0.350234,
+  "child_validation": 0.207308,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/leaf-classification/tree.txt",
+  "tree_sha256": "558bac352cdc7cf50192c50db3b015b4ccdd47a320620ebd27d1e9a1551f40da",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/leaf-classification/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "4e8fbf54c5aa8c17c156be4c7ce6229eeb475027"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/leaf-classification/idea_1/standard_nodes/node_00005/library/model.py",
+      "git_blob": "144f440e2215adb29c3983d0b3f37a259c3a2f6a"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/leaf-classification/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "7c9dfebc4e24e8abedda834a170150aa5e23ecb8"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/leaf-classification/idea_1/standard_nodes/node_00005/main.py",
+      "git_blob": "09c8b757eecb1309a4744bb95d1a3a5e210d94be"
+    }
+  ],
+  "change": "library/model.py\n+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis\n-    A wrapper class for the LightGBM Classifier to handle training and prediction\n+    A wrapper class for the LightGBM Classifier and LDA to handle training and prediction\n+    Ensembles GBDT with LDA for better performance on small datasets.\n+        self.lda = None\n-        Trains the LightGBM model using the provided training data and optional validation data.\n-        Implements early stopping and metric logging.\n+        Trains the LightGBM model and LDA using the provided training data.\n+        Implements early stopping and metric logging for LightGBM.\n+        print(\"Training LDA...\")\n+        self.lda = LinearDiscriminantAnalysis(solver=\"lsqr\", shrinkage=\"auto\")\n+        self.lda.fit(X_train, y_train)\n+        print(\"Training LightGBM...\")\n+        Averages predictions from LightGBM and LDA.\n-        if self.model is None:\n+        if self.model is None or self.lda is None:\n-        return self.model.predict_proba(X)\n+        p_lgbm = self.model.predict_proba(X)\n+        p_lda = self.lda.predict_proba(X)\n+        return 0.5 * p_lgbm + 0.5 * p_lda\nmain.py\n-    print(\"\\nGenerating Submission...\")\n-    save_submission(avg_test_preds, test_ids, label_encoder)\n+    BASELINE_SCORE = 0.3502338665082314\n+    if final_metric < BASELINE_SCORE:\n+        print(\n+            f\"\\nValidation metric ({final_metric}) improved over baseline ({BASELINE_SCORE}).\"\n+        )\n+        print(\"Generating Submission...\")\n+        save_submission(avg_test_preds, test_ids, label_encoder)\n+    else:\n+        print(\n+            f\"\\nValidation metric ({final_metric}) did not improve over baseline ({BASELINE_SCORE}).\"\n+        )\n+        print(\"Skipping submission generation.\")"
+}

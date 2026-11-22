@@ -1,0 +1,52 @@
+{
+  "task": "aptos2019-blindness-detection",
+  "parent": "node_00001",
+  "child": "node_00005",
+  "parent_validation": 0.883565,
+  "child_validation": 0.910327,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/tree.txt",
+  "tree_sha256": "454970e86d41ac7e28b53bf1bd944713ce3d5a96763510b66798b07d435348f1",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00001/library/config.py",
+      "git_blob": "66e45ab743018ea2f0187b88cfd76f933b1eb6f9"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00005/library/config.py",
+      "git_blob": "5f3e218b308379fa0d7e4c3aab7699f8c5538922"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00001/library/data.py",
+      "git_blob": "8c5dbd1e61d84bed914906f12ecb0eae8faa5e71"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00005/library/data.py",
+      "git_blob": "4fbe29401f416fb4960de2a61cd23970f15e8b5b"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "24918b20fc25fb97af3dfff2451f05728d0362f0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00005/library/model.py",
+      "git_blob": "8ad965a2beb044a4a845b5131c565e0bd279075d"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00001/library/trainer.py",
+      "git_blob": "01a8272d9e2d0b7dc0f9df246ded52eb30258441"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00005/library/trainer.py",
+      "git_blob": "47beec4ef2b125d200fac2b0ca8f9a615fce8d0c"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "122c758eb649ba3ccfbac603e0a06eb89533a5c6"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/aptos2019-blindness-detection/idea_1/standard_nodes/node_00005/main.py",
+      "git_blob": "27c78d7df8d9a775f78d429403232a29f4a5c43f"
+    }
+  ],
+  "change": "library/config.py\n-    BACKBONE = \"mobilenet_v3_small\"\n+    BACKBONE = \"efficientnet_b0\"\n-    EPOCHS = 15\n+    EPOCHS = 12\nlibrary/data.py\n+        transforms_list.insert(1, A.VerticalFlip(p=0.5))\n+        transforms_list.insert(1, A.RandomRotate90(p=0.5))\nlibrary/model.py\n-from torchvision.models import mobilenet_v3_small, MobileNet_V3_Small_Weights\n+from torchvision.models import efficientnet_b0, EfficientNet_B0_Weights\n-class OrdinalMobileNetV3(nn.Module):\n+class OrdinalEfficientNet(nn.Module):\n-    MobileNetV3-Small architecture adapted for Ordinal Regression.\n+    EfficientNet-B0 architecture adapted for Ordinal Regression.\n-    This model replaces the final classification layer of MobileNetV3-Small\n-    with a layer outputting 'NUM_ORDINAL_UNITS' logits. These logits represent\n-    the ordinal thresholds (P(y > k)) and are intended to be used with\n-    BCEWithLogitsLoss during training and passed through a Sigmoid during inference.\n+    Replaces the final classification layer with 'NUM_ORDINAL_UNITS' logits\n+    for rank-consistent ordinal regression.\n-        \"\"\"\n-        Initializes the model.\n-        Args:\n-            pretrained (bool): If True, loads weights pretrained on ImageNet.\n-                               Defaults to Config.PRETRAINED.\n-        \"\"\"\n-        super(OrdinalMobileNetV3, self).__init__()\n+        super(OrdinalEfficientNet, self).__init__()\nlibrary/trainer.py\n-from library.model import OrdinalMobileNetV3\n+from library.model import OrdinalEfficientNet\n-    model = OrdinalMobileNetV3(pretrained=Config.PRETRAINED)\n+    model = OrdinalEfficientNet(pretrained=Config.PRETRAINED)\nmain.py\n-from library.model import OrdinalMobileNetV3\n+from library.model import OrdinalEfficientNet\n-    Config.EPOCHS = 10\n-    model = OrdinalMobileNetV3(pretrained=Config.PRETRAINED)\n+    model = OrdinalEfficientNet(pretrained=Config.PRETRAINED)\n-    print(\"\\nGenerating Submission...\")\n-    submission_df = trainer.predict(dataloaders[\"test\"])\n+    if qwk > 0.9194950903896975:\n+        print(\"\\nGenerating Submission...\")\n+        submission_df = trainer.predict(dataloaders[\"test\"])\n-    os.makedirs(Config.SUBMISSION_DIR, exist_ok=True)\n-    submission_df.to_csv(Config.SUBMISSION_PATH, index=False)\n-    print(f\"Submission saved to {Config.SUBMISSION_PATH}\")\n+        os.makedirs(Config.SUBMISSION_DIR, exist_ok=True)\n+        submission_df.to_csv(Config.SUBMISSION_PATH, index=False)\n+        print(f\"Submission saved to {Config.SUBMISSION_PATH}\")\n-    print(submission_df.head())\n+        print(submission_df.head())\n+    else:\n+        print("
+}

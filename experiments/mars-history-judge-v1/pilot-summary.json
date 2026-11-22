@@ -1,0 +1,71 @@
+{
+  "expected": 192,
+  "completed": 192,
+  "complete": true,
+  "valid": 192,
+  "known_estimated_cny": 7.4192064,
+  "unknown_cost": 0,
+  "errors": {},
+  "tokens": {
+    "prompt_tokens": 3220698,
+    "completion_tokens": 440468
+  },
+  "task_macro": {
+    "A": 0.53125,
+    "B": 0.546875,
+    "C": 0.59375
+  },
+  "by_task": {
+    "aptos2019-blindness-detection": {
+      "A": 4,
+      "B": 4,
+      "C": 6,
+      "n": 8
+    },
+    "detecting-insults-in-social-commentary": {
+      "A": 6,
+      "B": 6,
+      "C": 6,
+      "n": 8
+    },
+    "jigsaw-toxic-comment-classification-challenge": {
+      "A": 1,
+      "B": 3,
+      "C": 2,
+      "n": 8
+    },
+    "leaf-classification": {
+      "A": 6,
+      "B": 5,
+      "C": 5,
+      "n": 8
+    },
+    "new-york-city-taxi-fare-prediction": {
+      "A": 5,
+      "B": 4,
+      "C": 6,
+      "n": 8
+    },
+    "plant-pathology-2020-fgvc7": {
+      "A": 5,
+      "B": 5,
+      "C": 5,
+      "n": 8
+    },
+    "spooky-author-identification": {
+      "A": 4,
+      "B": 5,
+      "C": 4,
+      "n": 8
+    },
+    "tabular-playground-series-dec-2021": {
+      "A": 3,
+      "B": 3,
+      "C": 4,
+      "n": 8
+    }
+  },
+  "fixed": 6,
+  "broken": 5,
+  "advance": true
+}

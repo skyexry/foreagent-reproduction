@@ -1,0 +1,52 @@
+{
+  "task": "dog-breed-identification",
+  "parent": "node_00001",
+  "child": "node_00002",
+  "parent_validation": 0.715547,
+  "child_validation": 0.723443,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/tree.txt",
+  "tree_sha256": "bb1e752827c774371a56aaaa2961d8de45dfe0b2a78694b3abfcb2a6f18f2664",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00001/library/config.py",
+      "git_blob": "ade53f9f72aaffe21708d10ef6f52bd6e587e788"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00002/library/config.py",
+      "git_blob": "1530766ff7a6930e36c4a50e60542cd24bcdbb1f"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00001/library/dataset.py",
+      "git_blob": "78c5e3f32830f05d65ab851880840210b75bc41f"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00002/library/dataset.py",
+      "git_blob": "ce3c2d95585a88a7c09ef7900fc884ba12a488cd"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "17b2662b3cc00e79c6ad826f7aba65ed2602c0a1"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00002/library/model.py",
+      "git_blob": "c62ee5c18d8762b9165a2190f94899f3374e8970"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00001/library/trainer.py",
+      "git_blob": "6619843bb6a8cdd628ed2f24cc22055666246ac5"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00002/library/trainer.py",
+      "git_blob": "95ffaa6e35f3bf8a2eee3b37acdaffa01044fe66"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "930dc8c6636e397bc7ff9860e8d49f9401bd041b"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/dog-breed-identification/idea_1/standard_nodes/node_00002/main.py",
+      "git_blob": "18f336f8c0184907c2352184a412ae51abee9cf6"
+    }
+  ],
+  "change": "library/config.py\n-EPOCHS_FINETUNE = 10\n+EPOCHS_FINETUNE = 20\n-PATIENCE = 3\n+PATIENCE = 5\nlibrary/dataset.py\n-                transforms.Resize(256),\n-                transforms.CenterCrop(IMAGE_SIZE),\n+                transforms.RandomResizedCrop(IMAGE_SIZE, scale=(0.6, 1.0)),\n+                transforms.RandomRotation(15),\n+                transforms.ColorJitter(brightness=0.1, contrast=0.1, saturation=0.1),\nlibrary/model.py\n-    model.fc = nn.Linear(in_features, num_classes)\n+    model.fc = nn.Sequential(nn.Dropout(p=0.5), nn.Linear(in_features, num_classes))\nlibrary/trainer.py\n-        filter(lambda p: p.requires_grad, model.parameters()), lr=LEARNING_RATE_FINETUNE\n+        filter(lambda p: p.requires_grad, model.parameters()),\n+        lr=LEARNING_RATE_FINETUNE,\n+        weight_decay=1e-4,\nmain.py\n-    probs, ids = predict(model, test_loader, DEVICE)\n-    save_submission(probs, ids, classes, submission_path=SUBMISSION_PATH)\n+    THRESHOLD = 0.7155465919038524\n+    if final_val_loss < THRESHOLD:\n+        print(\n+            f\"Validation metric {final_val_loss:.4f} is better than threshold {THRESHOLD:.4f}. Generating submission.\"\n+        )\n+        probs, ids = predict(model, test_loader, DEVICE)\n+        save_submission(probs, ids, classes, submission_path=SUBMISSION_PATH)\n+    else:\n+        print(\n+            f\"Validation metric {final_val_loss:.4f} did not improve upon {THRESHOLD:.4f}. Skipping submission.\"\n+        )"
+}

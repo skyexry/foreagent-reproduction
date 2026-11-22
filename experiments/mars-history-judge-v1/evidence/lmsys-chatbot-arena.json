@@ -1,0 +1,36 @@
+{
+  "task": "lmsys-chatbot-arena",
+  "parent": "node_00004",
+  "child": "node_00008",
+  "parent_validation": 1.068042,
+  "child_validation": 1.052397,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/lmsys-chatbot-arena/tree.txt",
+  "tree_sha256": "47f095a6d6a549c428e5a9dec48c67b36a4d0447b26251c7d95edd34ae7467bd",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/lmsys-chatbot-arena/idea_1/standard_nodes/node_00004/library/config.py",
+      "git_blob": "5d5fb5e5e1972541e6887666e7b17aff1a39e8f5"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/lmsys-chatbot-arena/idea_1/standard_nodes/node_00008/library/config.py",
+      "git_blob": "be9faeb1d9d6905c6a18d25b8badff1bca88c626"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/lmsys-chatbot-arena/idea_1/standard_nodes/node_00004/library/features.py",
+      "git_blob": "efc39e0dd878579e34d6d0be03cbbafd61e89fa7"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/lmsys-chatbot-arena/idea_1/standard_nodes/node_00008/library/features.py",
+      "git_blob": "586ace9d941908333b249422b8023c088e13a1e6"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/lmsys-chatbot-arena/idea_1/standard_nodes/node_00004/main.py",
+      "git_blob": "04653db9fed8a36127f434422d9eecfc3a691362"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/lmsys-chatbot-arena/idea_1/standard_nodes/node_00008/main.py",
+      "git_blob": "8096d34235d4bdc7ab7bfe4437b2ada7ba519e30"
+    }
+  ],
+  "change": "library/config.py\n-    TRAIN_EMBEDS_PATH = os.path.join(CACHE_DIR, \"train_embeds.npy\")\n-    TRAIN_LABELS_PATH = os.path.join(CACHE_DIR, \"train_labels.npy\")\n+    TRAIN_EMBEDS_PATH = os.path.join(CACHE_DIR, \"train_embeds_v2.npy\")\n+    TRAIN_LABELS_PATH = os.path.join(CACHE_DIR, \"train_labels_v2.npy\")\n-    VAL_EMBEDS_PATH = os.path.join(CACHE_DIR, \"val_embeds.npy\")\n-    VAL_LABELS_PATH = os.path.join(CACHE_DIR, \"val_labels.npy\")\n+    VAL_EMBEDS_PATH = os.path.join(CACHE_DIR, \"val_embeds_v2.npy\")\n+    VAL_LABELS_PATH = os.path.join(CACHE_DIR, \"val_labels_v2.npy\")\n-    TEST_EMBEDS_PATH = os.path.join(CACHE_DIR, \"test_embeds.npy\")\n-    TEST_IDS_PATH = os.path.join(CACHE_DIR, \"test_ids.npy\")\n+    TEST_EMBEDS_PATH = os.path.join(CACHE_DIR, \"test_embeds_v2.npy\")\n+    TEST_IDS_PATH = os.path.join(CACHE_DIR, \"test_ids_v2.npy\")\nlibrary/features.py\n-        norm_p = emb_p / (np.linalg.norm(emb_p, axis=1, keepdims=True) + 1e-9)\n-        norm_a = emb_a / (np.linalg.norm(emb_a, axis=1, keepdims=True) + 1e-9)\n-        norm_b = emb_b / (np.linalg.norm(emb_b, axis=1, keepdims=True) + 1e-9)\n-        sim_p_a = np.sum(norm_p * norm_a, axis=1, keepdims=True)\n-        sim_p_b = np.sum(norm_p * norm_b, axis=1, keepdims=True)\n-        sim_a_b = np.sum(norm_a * norm_b, axis=1, keepdims=True)\n-            return chars, words\n-        len_char_a, len_word_a = get_len_features(res_a)\n-        len_char_b, len_word_b = get_len_features(res_b)\n+            newlines = np.array([t.count(\"\\n\") for t in text_list]).reshape(-1, 1)\n+            return chars, words, newlines\n+        len_char_a, len_word_a, newline_a = get_len_features(res_a)\n+        len_char_b, len_word_b, newline_b = get_len_features(res_b)\n+        len_ratio = len_char_a / (len_char_b + 1.0)\n-                sim_p_a,\n-                sim_p_b,\n-                sim_a_b,\n+                newline_a,\n+                newline_b,\n+                len_ratio,\nmain.py\n-    FAST_SAMPLE_SIZE = 20000\n-    FAST_EPOCHS = 5\n-    print(\n-        f\"Starting Fast Baseline Run: Sample Size={FAST_SAMPLE_SIZE}, Epochs={FAST_EPOCHS}\"\n-    )\n+    print(f\"Starting Full Training Run: Epochs={Config.EPOCHS}\")\n-        load_cached_data=False, debug_sample_size=FAST_SAMPLE_SIZE\n+        load_cached_data=True\n-    trainer.train(epochs=FAST_EPOCHS)\n+    trainer.train(epochs=Config.EPOCHS)\n-    val_meta_df = pd.read_csv(Config.VAL_DATA_PATH).head(FAST_SAMPLE_SIZE)\n+    val_meta_df = pd.read_csv(Config.VAL_DATA_PATH)\n-    print(\"\\n--- Generating Submission ---\")\n-    test_preds = trainer.predict(test_loader)\n+    THRESHOLD = 1.0539075311651585\n-    submission_df = pd.DataFrame(\n-        test_preds, columns=[\"winner_model_a\", \"winner_model_b\", \"winner_tie\"]\n-    )\n-    submission_df.insert(0, \"id\", test_ids)\n+    if metric < THRESHOLD:"
+}

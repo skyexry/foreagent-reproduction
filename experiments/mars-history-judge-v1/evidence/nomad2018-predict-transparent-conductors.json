@@ -1,0 +1,36 @@
+{
+  "task": "nomad2018-predict-transparent-conductors",
+  "parent": "node_00002",
+  "child": "node_00006",
+  "parent_validation": 0.061001,
+  "child_validation": 0.058932,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/nomad2018-predict-transparent-conductors/tree.txt",
+  "tree_sha256": "8d85426194539b2f9b0f36879d1c9f4e32d6a7137292e85f689d9d841a897fe6",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/nomad2018-predict-transparent-conductors/idea_1/standard_nodes/node_00002/library/architecture.py",
+      "git_blob": "606364c92fdc5572034b4ce998294a2500691f06"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/nomad2018-predict-transparent-conductors/idea_1/standard_nodes/node_00006/library/architecture.py",
+      "git_blob": "85a0bbeda44c7dabdb09d331adf13c2def1af718"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/nomad2018-predict-transparent-conductors/idea_1/standard_nodes/node_00002/library/config.py",
+      "git_blob": "ed10c087344c98f5f8d5ffaf57a913d033518549"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/nomad2018-predict-transparent-conductors/idea_1/standard_nodes/node_00006/library/config.py",
+      "git_blob": "89d6a548340ebbac523c8e7e71dccfedc85bb50a"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/nomad2018-predict-transparent-conductors/idea_1/standard_nodes/node_00002/main.py",
+      "git_blob": "e16fea30561850281508a88f16413448de8b2cee"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/nomad2018-predict-transparent-conductors/idea_1/standard_nodes/node_00006/main.py",
+      "git_blob": "18b5c2d018d5b8ef8f1b41dcd9779c10b0dcb1b9"
+    }
+  ],
+  "change": "library/architecture.py\n-from torch_geometric.nn import global_max_pool\n+from torch_geometric.nn import global_max_pool, global_mean_pool\n-            Tensor of shape (batch_size, atomic_latent_dim)\n+            Tensor of shape (batch_size, atomic_latent_dim * 2)\n-        x_pooled = global_max_pool(x_processed, batch)\n+        x_max = global_max_pool(x_processed, batch)\n+        x_mean = global_mean_pool(x_processed, batch)\n+        x_pooled = torch.cat([x_max, x_mean], dim=1)\nlibrary/config.py\n-    LATTICE_HIDDEN_DIMS = [32, 64]\n-    LATTICE_LATENT_DIM = 64\n+    LATTICE_HIDDEN_DIMS = [64, 128]\n+    LATTICE_LATENT_DIM = 128\n-    FUSION_INPUT_DIM = ATOMIC_LATENT_DIM + LATTICE_LATENT_DIM\n+    FUSION_INPUT_DIM = (ATOMIC_LATENT_DIM * 2) + LATTICE_LATENT_DIM\n-    FUSION_HIDDEN_DIMS = [128, 64]\n+    FUSION_HIDDEN_DIMS = [256, 128]\nmain.py\n-    Config.NUM_EPOCHS = 30  # Reduced epochs for speed\n+    Config.NUM_EPOCHS = 120  # Increased for convergence (Cite Lesson 00005)\n-    print(\"\\nGenerating submission...\")\n-    engine.generate_submission(test_loader, Config.SUBMISSION_PATH)\n+    threshold = 0.05781995991591556\n+    if val_rmsle < threshold:\n+        print(\n+            f\"\\nValidation metric {val_rmsle:.6f} is better than threshold {threshold}. Generating submission...\"\n+        )\n+        engine.generate_submission(test_loader, Config.SUBMISSION_PATH)\n+    else:\n+        print(\n+            f\"\\nValidation metric {val_rmsle:.6f} did not meet threshold {threshold}. Skipping submission.\"\n+        )"
+}

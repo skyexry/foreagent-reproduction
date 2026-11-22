@@ -1,0 +1,28 @@
+{
+  "task": "the-icml-2013-whale-challenge-right-whale-redux",
+  "parent": "node_00001",
+  "child": "node_00003",
+  "parent_validation": 0.97841,
+  "child_validation": 0.978889,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/the-icml-2013-whale-challenge-right-whale-redux/tree.txt",
+  "tree_sha256": "0cb0a5663e161e0f66ba2a6a584f5a8ee88a65f1499fdf7dfa1dd39cdf822af0",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/the-icml-2013-whale-challenge-right-whale-redux/idea_1/standard_nodes/node_00001/library/config.py",
+      "git_blob": "0ef42843859a8bab32f2593b83e8129fb934ea12"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/the-icml-2013-whale-challenge-right-whale-redux/idea_1/standard_nodes/node_00003/library/config.py",
+      "git_blob": "21c88ce50e1b52d970cc6484d0f40be502a5033f"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/the-icml-2013-whale-challenge-right-whale-redux/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "93e3ae0445f6c1e3ce69574a6a41de873f398cae"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/the-icml-2013-whale-challenge-right-whale-redux/idea_1/standard_nodes/node_00003/library/model.py",
+      "git_blob": "3c1de3501a5192a0a083430f62ba4aecd71c572d"
+    }
+  ],
+  "change": "library/config.py\n-    WORKING_DIR = \"./working/idea_1\"\n+    WORKING_DIR = \"./working/idea_2\"\nlibrary/model.py\n-    Bi-directional Recurrent Spectral Network for Right Whale Detection.\n+    CRNN (Convolutional Recurrent Neural Network) for Right Whale Detection.\n-    2. Reshape: (Batch, T, F)\n-    3. Bi-Directional GRU: Captures temporal context in both directions.\n-    4. Global Max Pooling: Extracts the strongest activation across time.\n-    5. Fully Connected Layer: Maps features to logit score.\n+    2. CNN Block: Extracts local spectral-temporal features.\n+    3. Bi-Directional GRU: Captures temporal context.\n+    4. Global Max Pooling & FC.\n+        self.cnn = nn.Sequential(\n+            nn.Conv2d(1, 32, kernel_size=3, stride=1, padding=1),\n+            nn.BatchNorm2d(32),\n+            nn.ReLU(),\n+            nn.MaxPool2d(2, 2),  # F: 64->32, T: T->T/2\n+            nn.Conv2d(32, 64, kernel_size=3, stride=1, padding=1),\n+            nn.BatchNorm2d(64),\n+            nn.ReLU(),\n+            nn.MaxPool2d(2, 2),  # F: 32->16, T: T/2->T/4\n+        )\n+        gru_input_size = 16 * 64"
+}

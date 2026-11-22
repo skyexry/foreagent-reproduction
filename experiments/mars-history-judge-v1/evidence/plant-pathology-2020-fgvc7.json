@@ -1,0 +1,36 @@
+{
+  "task": "plant-pathology-2020-fgvc7",
+  "parent": "node_00008",
+  "child": "node_00009",
+  "parent_validation": 0.974246,
+  "child_validation": 0.980329,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/plant-pathology-2020-fgvc7/tree.txt",
+  "tree_sha256": "e440adacb07a9a465b1ccec74b7c8a31edb79fc794d643621c0c07e9b8da9e62",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/plant-pathology-2020-fgvc7/idea_2/standard_nodes/node_00008/library/config.py",
+      "git_blob": "92aeb9b7a600b60016f1c15248a6843e892507cc"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/plant-pathology-2020-fgvc7/idea_2/standard_nodes/node_00009/library/config.py",
+      "git_blob": "31e0c0bd071a72a40f022edaaf1bfdac3f2afa40"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/plant-pathology-2020-fgvc7/idea_2/standard_nodes/node_00008/library/engine.py",
+      "git_blob": "4ec87bccfb9f1e9ef27389cd915472cd7c82f0a0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/plant-pathology-2020-fgvc7/idea_2/standard_nodes/node_00009/library/engine.py",
+      "git_blob": "6503aad0874b16cf58c3ce47d518b5d3a7741cd3"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/plant-pathology-2020-fgvc7/idea_2/standard_nodes/node_00008/main.py",
+      "git_blob": "56872a2c0492f4b8c972723f579db97f5dcb0bba"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/plant-pathology-2020-fgvc7/idea_2/standard_nodes/node_00009/main.py",
+      "git_blob": "c21e91ee2e4ac4ed0a1b69d8b6cd26ebf494629a"
+    }
+  ],
+  "change": "library/config.py\n-    EPOCHS = 20\n+    EPOCHS = 25\n+    T_0 = 25\n+    MIN_LR = 1e-6\nlibrary/engine.py\n+    scheduler=None,\n+        scheduler: Learning rate scheduler (optional).\n+        if scheduler:\n+            scheduler.step()\n+        if scheduler:\n+            print(f\"LR: {scheduler.get_last_lr()[0]}\")\nmain.py\n+from torch.optim.lr_scheduler import CosineAnnealingWarmRestarts\n+        scheduler = CosineAnnealingWarmRestarts(\n+            optimizer, T_0=Config.T_0, T_mult=1, eta_min=Config.MIN_LR\n+        )\n-            patience=5,  # Early stopping patience\n+            patience=10,  # Increased patience for scheduler\n+            scheduler=scheduler,"
+}

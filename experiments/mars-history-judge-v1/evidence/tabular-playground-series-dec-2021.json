@@ -1,0 +1,20 @@
+{
+  "task": "tabular-playground-series-dec-2021",
+  "parent": "node_00001",
+  "child": "node_00002",
+  "parent_validation": 0.959829,
+  "child_validation": 0.961239,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/tabular-playground-series-dec-2021/tree.txt",
+  "tree_sha256": "8885c25b9483bd92e407f91e251fcc90e57833df0a3e446df27146cf363b79d6",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tabular-playground-series-dec-2021/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "751eb7ea84ae7a1c7859eb48ee32b0d25009a6c8"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tabular-playground-series-dec-2021/idea_1/standard_nodes/node_00002/main.py",
+      "git_blob": "0f3a4daafb9bdacaea50ae3a352982f595cd126a"
+    }
+  ],
+  "change": "main.py\n-    if dm.train_df is not None:\n-        print(f\"Original train shape: {dm.train_df.shape}\")\n-        dm.train_df = dm.train_df.sample(n=500000, random_state=42).reset_index(\n-            drop=True\n-        )\n-        print(f\"Subsampled train shape: {dm.train_df.shape}\")\n-        \"eta\": 0.1,\n-        \"max_depth\": 8,\n+        \"eta\": 0.05,  # Lower learning rate for finer convergence\n+        \"max_depth\": 10,  # Deeper trees for larger dataset\n-        num_boost_round=2000,  # Cap iterations for speed\n+        num_boost_round=5000,  # Increased iterations for lower eta\n-    print(\"\\nGenerating submission predictions...\")\n-    test_preds_indices = model_wrapper.predict(dtest)\n+    baseline_metric = 0.9598291666666666\n+    if accuracy > baseline_metric:\n+        print(\n+            f\"\\nMetric ({accuracy:.6f}) improved over baseline ({baseline_metric:.6f}). Generating submission...\"\n+        )\n+        test_preds_indices = model_wrapper.predict(dtest)"
+}

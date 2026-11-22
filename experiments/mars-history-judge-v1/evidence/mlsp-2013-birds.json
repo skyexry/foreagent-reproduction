@@ -1,0 +1,36 @@
+{
+  "task": "mlsp-2013-birds",
+  "parent": "node_00006",
+  "child": "node_00007",
+  "parent_validation": 0.925554,
+  "child_validation": 0.58326,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/mlsp-2013-birds/tree.txt",
+  "tree_sha256": "b6326de621c8802758ce9ed7ab7cefce391b241e2d994406bdb5178b52ebf9f2",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/mlsp-2013-birds/idea_2/standard_nodes/node_00006/library/config.py",
+      "git_blob": "b805e09f03aa76d4bb1c7289aae90a5059862507"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/mlsp-2013-birds/idea_2/standard_nodes/node_00007/library/config.py",
+      "git_blob": "30bc6fd65b79b7febaf1634cc309b0fc7bb9fd94"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/mlsp-2013-birds/idea_2/standard_nodes/node_00006/library/model.py",
+      "git_blob": "292600e527f7c56ede16a99defb55b22d3726c58"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/mlsp-2013-birds/idea_2/standard_nodes/node_00007/library/model.py",
+      "git_blob": "36031066162e3b39a427e61e3bf0e4a26e799e9d"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/mlsp-2013-birds/idea_2/standard_nodes/node_00006/main.py",
+      "git_blob": "54f3f8abe7d08f61371309907fba57377ebde8a0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/mlsp-2013-birds/idea_2/standard_nodes/node_00007/main.py",
+      "git_blob": "d3ab5d40ddfc5965ac18c1acafbf0008c1eaa124"
+    }
+  ],
+  "change": "library/config.py\n-    IMG_WIDTH = 512\n+    IMG_WIDTH = 640\nlibrary/model.py\n-import torchvision.models as models\n+import timm\n-class BirdResNet(nn.Module):\n+class BirdModel(nn.Module):\n-    A ResNet-based architecture modified for multi-label bird species classification.\n+    A generic model wrapper using timm backbones with a custom pooling head.\n-        model_name=\"resnet34\",\n+        model_name=\"efficientnet_b0\",\n-        \"\"\"\n-        Args:\n-            model_name (str): Name of the ResNet backbone (currently supports 'resnet34').\n-            pretrained (bool): Whether to load ImageNet pre-trained weights.\n-            num_classes (int): Number of target classes (species).\n-            dropout_rate (float): Probability of dropout before the final layer.\n-        \"\"\"\n-        super(BirdResNet, self).__init__()\n+        super(BirdModel, self).__init__()\n-        weights = None\n-        if model_name == \"resnet34\":\n-            if pretrained:\nmain.py\n-    Config.EPOCHS = 20\n-            mixup_alpha=0.4,\n+            mixup_alpha=1.0,\n-    THRESHOLD = 0.6514627421758025\n+    THRESHOLD = 0.9255537489325414"
+}

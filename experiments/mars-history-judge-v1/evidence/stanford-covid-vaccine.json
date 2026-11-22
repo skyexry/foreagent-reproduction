@@ -1,0 +1,36 @@
+{
+  "task": "stanford-covid-vaccine",
+  "parent": "node_00016",
+  "child": "node_00017",
+  "parent_validation": 0.629515,
+  "child_validation": 0.622605,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/stanford-covid-vaccine/tree.txt",
+  "tree_sha256": "95e83cebcb6c5a1b1325d9b5fd8fdabb2689c4267db622775307d06fb2fe0fdb",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/stanford-covid-vaccine/idea_8/standard_nodes/node_00016/library/config.py",
+      "git_blob": "ee3d460b03e3e2e63056368dd97b5f0678a7a6a3"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/stanford-covid-vaccine/idea_8/standard_nodes/node_00017/library/config.py",
+      "git_blob": "b3a50a2d12db5a0868f18ba6dc9f8a6cf5764d24"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/stanford-covid-vaccine/idea_8/standard_nodes/node_00016/library/model.py",
+      "git_blob": "92639fd8e0ea022edefc07be6d0dded7bfabb63a"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/stanford-covid-vaccine/idea_8/standard_nodes/node_00017/library/model.py",
+      "git_blob": "aac5a2ee0b97cbbd5109ac1e58d30bd9d77b7049"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/stanford-covid-vaccine/idea_8/standard_nodes/node_00016/main.py",
+      "git_blob": "fc651cd62b4d9fe511492dd9c0f99aff98e5ff0a"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/stanford-covid-vaccine/idea_8/standard_nodes/node_00017/main.py",
+      "git_blob": "86aab197610d61d5114558282cd8fc510843ba54"
+    }
+  ],
+  "change": "library/config.py\n-    EMBED_DIM = 128  # Dimension for Sequence and Loop embeddings\n+    EMBED_DIM = 192  # Dimension for Sequence and Loop embeddings\n-        64  # Dimension for Structural Distance encoding (Sinusoidal projection)\n+        128  # Dimension for Structural Distance encoding (Sinusoidal projection)\n-    HIDDEN_DIM = 256\n+    HIDDEN_DIM = 384\n-    DROPOUT = 0.3\n+    DROPOUT = 0.1\n-    BATCH_SIZE = 32\n+    BATCH_SIZE = 64\nlibrary/model.py\n-    A Bidirectional GRU layer with a residual connection and LayerNorm.\n-    Forward pass: Output = LayerNorm(Input + Dropout(BiGRU(Input)))\n+    A Bidirectional GRU layer with a residual connection and Pre-LayerNorm.\n+    Forward pass: Output = Input + Dropout(BiGRU(LayerNorm(Input)))\n+        residual = x\n+        x_norm = self.norm(x)\n-        out, _ = self.gru(x)\n+        out, _ = self.gru(x_norm)\n-        return self.norm(x + out)\n+        return residual + out\n-        self.initial_norm = nn.LayerNorm(config.HIDDEN_DIM * 2)\n+        self.final_norm = nn.LayerNorm(config.HIDDEN_DIM * 2)\n-        x = self.initial_norm(x)\n+        x = self.final_norm(x)\nmain.py\n-    Config.EPOCHS = 15"
+}

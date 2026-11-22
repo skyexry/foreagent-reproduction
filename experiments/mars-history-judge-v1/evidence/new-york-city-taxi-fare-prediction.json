@@ -1,0 +1,44 @@
+{
+  "task": "new-york-city-taxi-fare-prediction",
+  "parent": "node_00001",
+  "child": "node_00002",
+  "parent_validation": 4.509257,
+  "child_validation": 3.856304,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/new-york-city-taxi-fare-prediction/tree.txt",
+  "tree_sha256": "c89cd9a60e39c7d0018ae113b43e4edc4f605af6c3ce4d0eb05fa7ce3bf57ad7",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/new-york-city-taxi-fare-prediction/idea_1/standard_nodes/node_00001/library/config.py",
+      "git_blob": "66b5a0acc5677d051e1b691fee46ba13d36cb6ee"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/new-york-city-taxi-fare-prediction/idea_1/standard_nodes/node_00002/library/config.py",
+      "git_blob": "e8905295ca7735125cc36c65839b2c696dc9bc3c"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/new-york-city-taxi-fare-prediction/idea_1/standard_nodes/node_00001/library/data_processor.py",
+      "git_blob": "33cba64e49e1e91864389df170b6a2b227a39b86"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/new-york-city-taxi-fare-prediction/idea_1/standard_nodes/node_00002/library/data_processor.py",
+      "git_blob": "f06c492457bdb048aa6662f1375b2c66b04bef97"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/new-york-city-taxi-fare-prediction/idea_1/standard_nodes/node_00001/library/utils.py",
+      "git_blob": "9166e45d1dbfeb90e18491bbfec8519c63b9210c"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/new-york-city-taxi-fare-prediction/idea_1/standard_nodes/node_00002/library/utils.py",
+      "git_blob": "c2a92fa1ce3925ac2264cfe4a31127ab59ed61a3"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/new-york-city-taxi-fare-prediction/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "cff7baa898452e623bfa16b1786cf4be16a36eec"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/new-york-city-taxi-fare-prediction/idea_1/standard_nodes/node_00002/main.py",
+      "git_blob": "ac3d121bdb99a00d41c99ec01d598c368bb8ae30"
+    }
+  ],
+  "change": "library/config.py\n-WORKING_DIR = \"./working/idea_1\"\n+WORKING_DIR = \"./working/idea_2\"\n+        \"pickup_dist_jfk\",\n+        \"dropoff_dist_jfk\",\n+        \"pickup_dist_lga\",\n+        \"dropoff_dist_lga\",\n+        \"pickup_dist_ewr\",\n+        \"dropoff_dist_ewr\",\n+        \"pickup_rot_sum\",\n+        \"pickup_rot_diff\",\n+        \"dropoff_rot_sum\",\n+        \"dropoff_rot_diff\",\n-    \"learning_rate\": 0.05,\n-    \"num_leaves\": 128,  # Increased complexity for large dataset\n+    \"learning_rate\": 0.02,\n+    \"num_leaves\": 256,  # Increased complexity for large dataset\n-    \"early_stopping_rounds\": 50,  # Stop if validation metric doesn't improve\n+    \"early_stopping_rounds\": 100,  # Stop if validation metric doesn't improve\nlibrary/data_processor.py\n+        for airport_name, (lat, lon) in [\n+            (\"jfk\", utils.JFK_COORD),\n+            (\"lga\", utils.LGA_COORD),\n+            (\"ewr\", utils.EWR_COORD),\n+        ]:\n+            df[f\"pickup_dist_{airport_name}\"] = utils.haversine_distance(\n+                df[\"pickup_latitude\"].values, df[\"pickup_longitude\"].values, lat, lon\n+            )\n+            df[f\"dropoff_dist_{airport_name}\"] = utils.haversine_distance(\n+                df[\"dropoff_latitude\"].values, df[\"dropoff_longitude\"].values, lat, lon\n+            )\n+        df[\"pickup_rot_sum\"] = df[\"pickup_latitude\"] + df[\"pickup_longitude\"]\n+        df[\"pickup_rot_diff\"] = df[\"pickup_latitude\"] - df[\"pickup_longitude\"]\n+        df[\"dropoff_rot_sum\"] = df[\"dropoff_latitude\"] + df[\"dropoff_longitude\"]\n+        df[\"dropoff_rot_diff\"] = df[\"dropoff_latitude\"] - df[\"dropoff_longitude\"]\nlibrary/utils.py\n+JFK_COORD = (40.6413, -73.7781)\n+LGA_COORD = (40.7769, -73.8740)\n+EWR_COORD = (40.6895, -74.1745)\nmain.py\n-        \"train\", load_cached_data=True, debug_sample_size=1_000_000\n+        \"train\", load_cached_data=True, debug_sample_size=None\n-    print(\"\\nGenerating submission...\")\n-    test_preds = predictor.predict(test_df)\n+    baseline_rmse = 4.509256861484151\n+    if rmse < baseline_rmse:\n+        print(\n+            f\"\\nRMSE {rmse:.5f} improved over baseline {baseline_rmse:.5f}. Generating submission...\"\n+        )\n+        test_preds = predictor.predict(test_df)\n-    submission = pd.DataFrame({\"key\": test_df[\"key\"], \"fare_amount\": test_preds})\n+        submission = pd.DataFrame({\"key\": test_df[\"key\"], \"fare_amount\": test_preds})\n-    submission_path = config.DATA_PATHS[\"submission\"]\n-    os.makedirs(os.path.dirname(submission_path), exist_ok=True)\n-    submission.to_csv(submission_path, index=False)\n-    print(f\"Submission saved to {submission_path}\")\n+        submission_path = config.DATA_PATHS[\"submission\"]\n+        os.makedirs(os.path.dirname(submission_path), exist_ok=True)\n+        submission.to_csv(submission_path, index=False)\n+        print(f\"Submission saved to {submission_path}\")"
+}

@@ -1,0 +1,20 @@
+{
+  "task": "ventilator-pressure-prediction",
+  "parent": "node_00001",
+  "child": "node_00002",
+  "parent_validation": 0.937303,
+  "child_validation": 0.9373,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/ventilator-pressure-prediction/tree.txt",
+  "tree_sha256": "94b831418399bd402732404801afdbe910b72b50e5ba2b667b7709c92431343a",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/ventilator-pressure-prediction/idea_1/standard_nodes/node_00001/library/dataset.py",
+      "git_blob": "a58c4de8e15df368f7df2ef340ceea9db6314983"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/ventilator-pressure-prediction/idea_1/standard_nodes/node_00002/library/dataset.py",
+      "git_blob": "3f64e20590b419f75fa4d546c976c431ba5c2ad4"
+    }
+  ],
+  "change": "library/dataset.py\n+        print(\"Engineering features...\")\n+        for df in [train_df, val_df, test_df]:\n+            grp = df.groupby(\"breath_id\")\n+            df[\"u_in_lag1\"] = grp[\"u_in\"].shift(1).fillna(0)\n+            df[\"u_in_lag2\"] = grp[\"u_in\"].shift(2).fillna(0)\n+            df[\"u_in_diff1\"] = df[\"u_in\"] - df[\"u_in_lag1\"]\n+            df[\"u_in_diff2\"] = df[\"u_in\"] - df[\"u_in_lag2\"]\n+            df[\"area\"] = grp[\"u_in\"].cumsum()\n-        scale_cols = [\"time_step\", \"u_in\", \"R\", \"C\"]\n+        scale_cols = [\n+            \"time_step\",\n+            \"u_in\",\n+            \"R\",\n+            \"C\",\n+            \"area\",\n+            \"u_in_lag1\",\n+            \"u_in_lag2\",\n+            \"u_in_diff1\",\n+            \"u_in_diff2\",\n+        ]"
+}

@@ -1,0 +1,20 @@
+{
+  "task": "tweet-sentiment-extraction",
+  "parent": "node_00004",
+  "child": "node_00006",
+  "parent_validation": 0.686635,
+  "child_validation": 0.688333,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/tweet-sentiment-extraction/tree.txt",
+  "tree_sha256": "8273de5391abb35d234a5633a47bed7c765e61b6ed4c1d20c8c115aae6a089bf",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tweet-sentiment-extraction/idea_1/standard_nodes/node_00004/library/model.py",
+      "git_blob": "e3942aceee535e43158c6f410ed4241d3b93cd1d"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tweet-sentiment-extraction/idea_1/standard_nodes/node_00006/library/model.py",
+      "git_blob": "968b1a789f4ba2cca74b71cea95075702ca9b472"
+    }
+  ],
+  "change": "library/model.py\n-    loss_fct = nn.CrossEntropyLoss()\n+    loss_fct = nn.CrossEntropyLoss(label_smoothing=0.1)"
+}

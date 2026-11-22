@@ -1,0 +1,36 @@
+{
+  "task": "jigsaw-toxic-comment-classification-challenge",
+  "parent": "node_00001",
+  "child": "node_00002",
+  "parent_validation": 0.977225,
+  "child_validation": 0.983791,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/jigsaw-toxic-comment-classification-challenge/tree.txt",
+  "tree_sha256": "b43ef90e358eeddfb65735cdb69447d6e2c0a808369230fbc5cdb743dd229ee7",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/jigsaw-toxic-comment-classification-challenge/idea_1/standard_nodes/node_00001/library/model.py",
+      "git_blob": "9a8af8b734d796acd394eaa3e90c1e442fb06bff"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/jigsaw-toxic-comment-classification-challenge/idea_1/standard_nodes/node_00002/library/model.py",
+      "git_blob": "9c3ecb235dbf78111b5560ee7bcdec62da6f24b0"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/jigsaw-toxic-comment-classification-challenge/idea_1/standard_nodes/node_00001/library/trainer.py",
+      "git_blob": "fe344e106285021290aa258ffd1b6ee83b03b080"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/jigsaw-toxic-comment-classification-challenge/idea_1/standard_nodes/node_00002/library/trainer.py",
+      "git_blob": "df390628ec262f98fb0786d5139def2f640a3a15"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/jigsaw-toxic-comment-classification-challenge/idea_1/standard_nodes/node_00001/main.py",
+      "git_blob": "96598867a698f5c43e2f10b16f966fdd483e89d8"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/jigsaw-toxic-comment-classification-challenge/idea_1/standard_nodes/node_00002/main.py",
+      "git_blob": "68337ac74e762ed4da5771b9f6462e91a015190b"
+    }
+  ],
+  "change": "library/model.py\n+class Attention(nn.Module):\n+    def __init__(self, hidden_dim):\n+        super(Attention, self).__init__()\n+        self.attn = nn.Linear(hidden_dim, 1)\n+    def forward(self, x):\n+        scores = self.attn(x).squeeze(2)  # (batch, seq_len)\n+        weights = F.softmax(scores, dim=1).unsqueeze(2)  # (batch, seq_len, 1)\n+        return (x * weights).sum(dim=1)\n+        self.attention = Attention(hidden_dim * 2)\n-        avg_pool = torch.mean(h_gru, 1)  # (batch, hidden_dim * 2)\n+        attn_pool = self.attention(h_gru)  # (batch, hidden_dim * 2)\n-        pool_concat = torch.cat((avg_pool, max_pool), 1)  # (batch, hidden_dim * 4)\n+        pool_concat = torch.cat((attn_pool, max_pool), 1)  # (batch, hidden_dim * 4)\nlibrary/trainer.py\n-    def train_epoch(self):\n+    def train_epoch(self, scheduler=None):\n+            if scheduler:\n+                scheduler.step()\n+        scheduler = optim.lr_scheduler.OneCycleLR(\n+            self.optimizer,\n+            max_lr=2e-3,\n+            epochs=Config.EPOCHS,\n+            steps_per_epoch=len(self.train_loader),\n+            pct_start=0.3,\n+        )\n-            train_loss, train_auc = self.train_epoch()\n+            train_loss, train_auc = self.train_epoch(scheduler)\nmain.py\n-    Config.EPOCHS = 3\n+    Config.EPOCHS = 6"
+}

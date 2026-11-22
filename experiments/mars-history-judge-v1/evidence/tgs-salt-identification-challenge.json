@@ -1,0 +1,28 @@
+{
+  "task": "tgs-salt-identification-challenge",
+  "parent": "node_00006",
+  "child": "node_00007",
+  "parent_validation": 0.7438,
+  "child_validation": 0.7523,
+  "tree_path": "exp-logs/mars_gemini-3-pro-preview_run_1/tgs-salt-identification-challenge/tree.txt",
+  "tree_sha256": "58f6622a0ea42901ae610793ae583257ccfcba500b79d381c0ef4cb738d5c0d1",
+  "sources": [
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tgs-salt-identification-challenge/idea_1/standard_nodes/node_00006/library/model.py",
+      "git_blob": "036782b305259a450dd24e2005d864f08f1a7dc2"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tgs-salt-identification-challenge/idea_1/standard_nodes/node_00007/library/model.py",
+      "git_blob": "689ee7231a4b5383c1b02868a866dc902e9fc3ff"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tgs-salt-identification-challenge/idea_1/standard_nodes/node_00006/main.py",
+      "git_blob": "014f2c2c7630dcd267362efc70e332f6d653609a"
+    },
+    {
+      "file": "exp-logs/mars_gemini-3-pro-preview_run_1/tgs-salt-identification-challenge/idea_1/standard_nodes/node_00007/main.py",
+      "git_blob": "38c1d85a102b421a606d4b732d59d6d89fd22c96"
+    }
+  ],
+  "change": "library/model.py\n-    \"\"\"Upscaling then double conv\"\"\"\n+    \"\"\"Upscaling then double conv, optionally with scSE attention\"\"\"\n-    def __init__(self, in_channels, out_channels, bilinear=False):\n+    def __init__(self, in_channels, out_channels, bilinear=False, use_scse=True):\n+        self.use_scse = use_scse\n+        if self.use_scse:\n+            self.scse = SCSEModule(out_channels)\n-        return self.conv(x)\n+        x = self.conv(x)\n+        if self.use_scse:\n+            x = self.scse(x)\n+        return x\n+class SCSEModule(nn.Module):\n+    \"\"\"\n+    Concurrent Spatial and Channel Squeeze & Excitation (scSE) Block.\n+    Enhances meaningful features by recalibrating channel-wise and spatial-wise responses.\n+    \"\"\"\n+    def __init__(self, channels, reduction=16):\n+        super().__init__()\n+        self.cSE = nn.Sequential(\nmain.py\n-    trainer.train(train_loader, val_loader, epochs=50, patience=15)\n+    trainer.train(train_loader, val_loader, epochs=60, patience=15)\n-    threshold_metric = 0.7408333333333333\n+    threshold_metric = 0.7438"
+}
