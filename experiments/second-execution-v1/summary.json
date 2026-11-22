@@ -1,0 +1,335 @@
+{
+  "calibration": [
+    [
+      2757,
+      5076
+    ],
+    [
+      4981,
+      7692
+    ],
+    [
+      783,
+      991
+    ]
+  ],
+  "runs": [
+    {
+      "task": "stanford-covid-vaccine",
+      "run": "stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038",
+      "complete": true,
+      "first": "4d037e80d2a045c1b57988f0099ce1d7",
+      "trigger": true,
+      "candidates": {
+        "f135fa36b4a442689f49e92937d1a7ae": {
+          "val": 0.1604,
+          "parent": 0.1583,
+          "seconds": 108.40525817871094,
+          "grade": 0.25595477582093085
+        },
+        "4d037e80d2a045c1b57988f0099ce1d7": {
+          "val": 0.1631,
+          "parent": 0.1583,
+          "seconds": 127.83690190315247,
+          "grade": 0.2525172706652294
+        },
+        "88d7ffe5100c49d38b99860e46d0d711": {
+          "val": 0.1615,
+          "parent": 0.1583,
+          "seconds": 112.00332117080688,
+          "grade": 0.2558146493524207
+        }
+      },
+      "arms": {
+        "A": {
+          "second": "f135fa36b4a442689f49e92937d1a7ae",
+          "submitted": "f135fa36b4a442689f49e92937d1a7ae",
+          "grade": 0.25595477582093085,
+          "loss": 1.0,
+          "seconds": 236.2421600818634
+        },
+        "B": {
+          "second": "f135fa36b4a442689f49e92937d1a7ae",
+          "submitted": "f135fa36b4a442689f49e92937d1a7ae",
+          "grade": 0.25595477582093085,
+          "loss": 1.0,
+          "seconds": 236.2421600818634
+        },
+        "C": {
+          "second": "f135fa36b4a442689f49e92937d1a7ae",
+          "submitted": "f135fa36b4a442689f49e92937d1a7ae",
+          "grade": 0.25595477582093085,
+          "loss": 1.0,
+          "seconds": 236.2421600818634
+        }
+      }
+    },
+    {
+      "task": "stanford-covid-vaccine",
+      "run": "stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0",
+      "complete": true,
+      "first": "e33a88bdaa804323b1e4ad9845b51859",
+      "trigger": false,
+      "candidates": {
+        "c40f4ed6d712408db6caccd94442406e": {
+          "val": 0.3074,
+          "parent": 0.3087,
+          "seconds": 1508.9904522895813,
+          "grade": 0.24937548157874245
+        },
+        "7e8c77885f434c2faf40d59a69b67fae": {
+          "val": 0.316,
+          "parent": 0.3156,
+          "seconds": 120.91664958000183,
+          "grade": 0.25769476451136764
+        },
+        "e33a88bdaa804323b1e4ad9845b51859": {
+          "val": 0.3054,
+          "parent": 0.3069,
+          "seconds": 741.6589276790619,
+          "grade": 0.24320220443205975
+        }
+      },
+      "arms": {
+        "A": {
+          "second": "c40f4ed6d712408db6caccd94442406e",
+          "submitted": "e33a88bdaa804323b1e4ad9845b51859",
+          "grade": 0.24320220443205975,
+          "loss": 0.0,
+          "seconds": 2250.649379968643
+        },
+        "B": {
+          "second": "c40f4ed6d712408db6caccd94442406e",
+          "submitted": "e33a88bdaa804323b1e4ad9845b51859",
+          "grade": 0.24320220443205975,
+          "loss": 0.0,
+          "seconds": 2250.649379968643
+        },
+        "C": {
+          "second": "7e8c77885f434c2faf40d59a69b67fae",
+          "submitted": "e33a88bdaa804323b1e4ad9845b51859",
+          "grade": 0.24320220443205975,
+          "loss": 0.0,
+          "seconds": 862.5755772590637
+        }
+      }
+    },
+    {
+      "task": "stanford-covid-vaccine",
+      "run": "stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33",
+      "complete": true,
+      "first": "fd941680ff0546959f07c7c3185e9561",
+      "trigger": false,
+      "candidates": {
+        "fd941680ff0546959f07c7c3185e9561": {
+          "val": 0.4202,
+          "parent": 0.4202,
+          "seconds": 79.56739282608032,
+          "grade": 0.27518441567180996
+        },
+        "85b4d640d7804743bb2621b7cdeebb2e": {
+          "val": 0.4203,
+          "parent": 0.4216,
+          "seconds": 67.41650676727295,
+          "grade": 0.2744773204551352
+        },
+        "e59abd1a2190486790859c348a92a6b9": {
+          "val": 0.4372,
+          "parent": 0.4216,
+          "seconds": 86.43716812133789,
+          "grade": 0.29788878134907476
+        }
+      },
+      "arms": {
+        "A": {
+          "second": "e59abd1a2190486790859c348a92a6b9",
+          "submitted": "fd941680ff0546959f07c7c3185e9561",
+          "grade": 0.27518441567180996,
+          "loss": 0.030202951446649046,
+          "seconds": 166.0045609474182
+        },
+        "B": {
+          "second": "e59abd1a2190486790859c348a92a6b9",
+          "submitted": "fd941680ff0546959f07c7c3185e9561",
+          "grade": 0.27518441567180996,
+          "loss": 0.030202951446649046,
+          "seconds": 166.0045609474182
+        },
+        "C": {
+          "second": "e59abd1a2190486790859c348a92a6b9",
+          "submitted": "fd941680ff0546959f07c7c3185e9561",
+          "grade": 0.27518441567180996,
+          "loss": 0.030202951446649046,
+          "seconds": 166.0045609474182
+        }
+      }
+    },
+    {
+      "task": "statoil-iceberg-classifier-challenge",
+      "run": "statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5",
+      "complete": true,
+      "first": "644ad4ebdcbf464399c0bd8e6bb0f243",
+      "trigger": true,
+      "candidates": {
+        "ff6f1b402e4046f588675bac3191d5a4": {
+          "val": 0.2162,
+          "parent": 0.2164,
+          "seconds": 76.30634045600891,
+          "grade": 0.21342985839363052
+        },
+        "644ad4ebdcbf464399c0bd8e6bb0f243": {
+          "val": 0.1877,
+          "parent": 0.1739,
+          "seconds": 300.5090880393982,
+          "grade": 0.1883668016318043
+        },
+        "c978acc8eeb24add86c50ebd42dbcebe": {
+          "val": 0.1943,
+          "parent": 0.175,
+          "seconds": 285.8155026435852,
+          "grade": 0.22196357244924686
+        }
+      },
+      "arms": {
+        "A": {
+          "second": "c978acc8eeb24add86c50ebd42dbcebe",
+          "submitted": "644ad4ebdcbf464399c0bd8e6bb0f243",
+          "grade": 0.1883668016318043,
+          "loss": 0.0,
+          "seconds": 586.3245906829834
+        },
+        "B": {
+          "second": "ff6f1b402e4046f588675bac3191d5a4",
+          "submitted": "644ad4ebdcbf464399c0bd8e6bb0f243",
+          "grade": 0.1883668016318043,
+          "loss": 0.0,
+          "seconds": 376.8154284954071
+        },
+        "C": {
+          "second": "ff6f1b402e4046f588675bac3191d5a4",
+          "submitted": "644ad4ebdcbf464399c0bd8e6bb0f243",
+          "grade": 0.1883668016318043,
+          "loss": 0.0,
+          "seconds": 376.8154284954071
+        }
+      }
+    },
+    {
+      "task": "statoil-iceberg-classifier-challenge",
+      "run": "statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24",
+      "complete": true,
+      "first": "342fc9cc7cca41a4945378f84e6f181e",
+      "trigger": true,
+      "candidates": {
+        "342fc9cc7cca41a4945378f84e6f181e": {
+          "val": 0.3643,
+          "parent": 0.1226,
+          "seconds": 79.47430348396301,
+          "grade": 0.33062585040719966
+        },
+        "ca3dcb4b133045579217c61423880553": {
+          "val": 0.2668,
+          "parent": 0.1226,
+          "seconds": 68.17581415176392,
+          "grade": 0.280629350773807
+        },
+        "1321f37935bd44debc3b44a4bfdd2bb1": {
+          "val": 0.2559,
+          "parent": 0.2377,
+          "seconds": 71.74330163002014,
+          "grade": 0.27091340757169363
+        }
+      },
+      "arms": {
+        "A": {
+          "second": "1321f37935bd44debc3b44a4bfdd2bb1",
+          "submitted": "1321f37935bd44debc3b44a4bfdd2bb1",
+          "grade": 0.27091340757169363,
+          "loss": 0.0,
+          "seconds": 151.21760511398315
+        },
+        "B": {
+          "second": "ca3dcb4b133045579217c61423880553",
+          "submitted": "ca3dcb4b133045579217c61423880553",
+          "grade": 0.280629350773807,
+          "loss": 0.16271220437051223,
+          "seconds": 147.65011763572693
+        },
+        "C": {
+          "second": "ca3dcb4b133045579217c61423880553",
+          "submitted": "ca3dcb4b133045579217c61423880553",
+          "grade": 0.280629350773807,
+          "loss": 0.16271220437051223,
+          "seconds": 147.65011763572693
+        }
+      }
+    },
+    {
+      "task": "statoil-iceberg-classifier-challenge",
+      "run": "statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411",
+      "complete": true,
+      "first": "fa5c1c94fd824bc3ab999cc7a8212def",
+      "trigger": true,
+      "candidates": {
+        "fa5c1c94fd824bc3ab999cc7a8212def": {
+          "val": 0.255,
+          "parent": 0.1913,
+          "seconds": 188.4897644519806,
+          "grade": 0.2385458934500788
+        },
+        "8a4072893957410d97202c24a3a67c16": {
+          "val": 0.2278,
+          "parent": 0.1912,
+          "seconds": 180.14716506004333,
+          "grade": 0.207708256125999
+        },
+        "94c4277d50ce4f51af66da202ab8a18c": {
+          "val": 0.1913,
+          "parent": 0.2128,
+          "seconds": 179.7107617855072,
+          "grade": 0.17496913808348624
+        }
+      },
+      "arms": {
+        "A": {
+          "second": "8a4072893957410d97202c24a3a67c16",
+          "submitted": "8a4072893957410d97202c24a3a67c16",
+          "grade": 0.207708256125999,
+          "loss": 0.5149542132770756,
+          "seconds": 368.6369295120239
+        },
+        "B": {
+          "second": "8a4072893957410d97202c24a3a67c16",
+          "submitted": "8a4072893957410d97202c24a3a67c16",
+          "grade": 0.207708256125999,
+          "loss": 0.5149542132770756,
+          "seconds": 368.6369295120239
+        },
+        "C": {
+          "second": "8a4072893957410d97202c24a3a67c16",
+          "submitted": "8a4072893957410d97202c24a3a67c16",
+          "grade": 0.207708256125999,
+          "loss": 0.5149542132770756,
+          "seconds": 368.6369295120239
+        }
+      }
+    }
+  ],
+  "task_losses": {
+    "stanford-covid-vaccine": {
+      "A": 0.3434009838155497,
+      "B": 0.3434009838155497,
+      "C": 0.3434009838155497
+    },
+    "statoil-iceberg-classifier-challenge": {
+      "A": 0.17165140442569185,
+      "B": 0.22588880588252927,
+      "C": 0.22588880588252927
+    }
+  },
+  "macro_losses": {
+    "A": 0.2575261941206208,
+    "B": 0.2846448948490395,
+    "C": 0.2846448948490395
+  }
+}

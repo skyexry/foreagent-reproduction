@@ -1,0 +1,362 @@
+[
+  {
+    "request_sha256": "a737a19f1007040000631f0e562952bbb4c65023253447047b153b18cdbf7c40",
+    "run": "stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038",
+    "presented_ids": [
+      "88d7ffe5100c49d38b99860e46d0d711",
+      "4d037e80d2a045c1b57988f0099ce1d7"
+    ],
+    "valid": true,
+    "winner": "4d037e80d2a045c1b57988f0099ce1d7",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.099212,
+    "phase": "original",
+    "error": null,
+    "seconds": 74.558
+  },
+  {
+    "request_sha256": "79f9e931e3dd57c6a6bf904006bf53f4a6a7ac17f076b37f3f11a56b1c75af0f",
+    "run": "stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038",
+    "presented_ids": [
+      "88d7ffe5100c49d38b99860e46d0d711",
+      "f135fa36b4a442689f49e92937d1a7ae"
+    ],
+    "valid": false,
+    "winner": null,
+    "confidence": null,
+    "estimated_cost_cny": null,
+    "phase": "original",
+    "error": "stream_or_parse_ValueError",
+    "seconds": 23.072
+  },
+  {
+    "request_sha256": "e3d98007b5e3c890a492c6a9cad12a93aaab9366aa6f65e00e883f2fd3b31ef4",
+    "run": "stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0",
+    "presented_ids": [
+      "e33a88bdaa804323b1e4ad9845b51859",
+      "7e8c77885f434c2faf40d59a69b67fae"
+    ],
+    "valid": false,
+    "winner": null,
+    "confidence": null,
+    "estimated_cost_cny": null,
+    "phase": "original",
+    "error": "stream_or_parse_ValueError",
+    "seconds": 23.07
+  },
+  {
+    "request_sha256": "f9268e825ad8e0539dccedc361fb9b36a4dd16dd85af56a706158a8986376bd7",
+    "run": "stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33",
+    "presented_ids": [
+      "85b4d640d7804743bb2621b7cdeebb2e",
+      "e59abd1a2190486790859c348a92a6b9"
+    ],
+    "valid": false,
+    "winner": null,
+    "confidence": null,
+    "estimated_cost_cny": null,
+    "phase": "original",
+    "error": "stream_or_parse_ValueError",
+    "seconds": 23.066
+  },
+  {
+    "request_sha256": "cfc69911970c87503fb30907c6c9485aa17df2e2dd1c076bc3bafa2516e1ebc8",
+    "run": "stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0",
+    "presented_ids": [
+      "e33a88bdaa804323b1e4ad9845b51859",
+      "c40f4ed6d712408db6caccd94442406e"
+    ],
+    "valid": false,
+    "winner": null,
+    "confidence": null,
+    "estimated_cost_cny": null,
+    "phase": "original",
+    "error": "stream_or_parse_ValueError",
+    "seconds": 23.069
+  },
+  {
+    "request_sha256": "8e7ac123c8daf68f047d3637ad2497de3a7967d131e24686cbb7c89aa15d1be0",
+    "run": "stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038",
+    "presented_ids": [
+      "4d037e80d2a045c1b57988f0099ce1d7",
+      "f135fa36b4a442689f49e92937d1a7ae"
+    ],
+    "valid": false,
+    "winner": null,
+    "confidence": null,
+    "estimated_cost_cny": null,
+    "phase": "original",
+    "error": "stream_or_parse_ValueError",
+    "seconds": 23.075
+  },
+  {
+    "request_sha256": "39c38a2fa44523ec895d69ff87e79d43857b6890f2c53263ceccc6ed06f782d3",
+    "run": "stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0",
+    "presented_ids": [
+      "7e8c77885f434c2faf40d59a69b67fae",
+      "c40f4ed6d712408db6caccd94442406e"
+    ],
+    "valid": false,
+    "winner": null,
+    "confidence": null,
+    "estimated_cost_cny": null,
+    "phase": "original",
+    "error": "stream_or_parse_ValueError",
+    "seconds": 23.071
+  },
+  {
+    "request_sha256": "f0afc4c828f509ab687f86a204debe259c4441dff04db58c314388ba4ae70d6b",
+    "run": "stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33",
+    "presented_ids": [
+      "85b4d640d7804743bb2621b7cdeebb2e",
+      "fd941680ff0546959f07c7c3185e9561"
+    ],
+    "valid": true,
+    "winner": "fd941680ff0546959f07c7c3185e9561",
+    "confidence": 0.7,
+    "estimated_cost_cny": 0.0327432,
+    "phase": "original",
+    "error": null,
+    "seconds": 42.648
+  },
+  {
+    "request_sha256": "4f0fe726e148be83a8d928b8a3e95a04c1bbb70077571a745046353cbfa27026",
+    "run": "statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5",
+    "presented_ids": [
+      "ff6f1b402e4046f588675bac3191d5a4",
+      "c978acc8eeb24add86c50ebd42dbcebe"
+    ],
+    "valid": true,
+    "winner": "c978acc8eeb24add86c50ebd42dbcebe",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.054468,
+    "phase": "original",
+    "error": null,
+    "seconds": 53.861
+  },
+  {
+    "request_sha256": "88a3dd64687af32f786de7047cd86c9e4236382dd888a412f9ccf19435806100",
+    "run": "statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24",
+    "presented_ids": [
+      "342fc9cc7cca41a4945378f84e6f181e",
+      "1321f37935bd44debc3b44a4bfdd2bb1"
+    ],
+    "valid": true,
+    "winner": "342fc9cc7cca41a4945378f84e6f181e",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.048024,
+    "phase": "original",
+    "error": null,
+    "seconds": 62.626
+  },
+  {
+    "request_sha256": "f5f97ff21833cd32620fab03e37086da301dd7119b544c01166b78f201632c01",
+    "run": "statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5",
+    "presented_ids": [
+      "ff6f1b402e4046f588675bac3191d5a4",
+      "644ad4ebdcbf464399c0bd8e6bb0f243"
+    ],
+    "valid": true,
+    "winner": "644ad4ebdcbf464399c0bd8e6bb0f243",
+    "confidence": 0.7,
+    "estimated_cost_cny": 0.059826,
+    "phase": "original",
+    "error": null,
+    "seconds": 79.653
+  },
+  {
+    "request_sha256": "22022617e1153bce7bdc48e6c05577d964aef30f3ff96f3ec6d0424f70b36df5",
+    "run": "statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5",
+    "presented_ids": [
+      "c978acc8eeb24add86c50ebd42dbcebe",
+      "644ad4ebdcbf464399c0bd8e6bb0f243"
+    ],
+    "valid": true,
+    "winner": "644ad4ebdcbf464399c0bd8e6bb0f243",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.06543,
+    "phase": "original",
+    "error": null,
+    "seconds": 84.704
+  },
+  {
+    "request_sha256": "ba29068e8f05db1c42ed831fc5185b7b78b64429a9942e7e8f878fc89dd2deea",
+    "run": "statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24",
+    "presented_ids": [
+      "ca3dcb4b133045579217c61423880553",
+      "342fc9cc7cca41a4945378f84e6f181e"
+    ],
+    "valid": true,
+    "winner": "342fc9cc7cca41a4945378f84e6f181e",
+    "confidence": 0.7,
+    "estimated_cost_cny": 0.0561452,
+    "phase": "original",
+    "error": null,
+    "seconds": 47.647
+  },
+  {
+    "request_sha256": "5bb2e6df8a3d5feece5bd133ecc512ba45957e76a84764c9d98075ed7a92c1de",
+    "run": "statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24",
+    "presented_ids": [
+      "1321f37935bd44debc3b44a4bfdd2bb1",
+      "ca3dcb4b133045579217c61423880553"
+    ],
+    "valid": true,
+    "winner": "1321f37935bd44debc3b44a4bfdd2bb1",
+    "confidence": 0.7,
+    "estimated_cost_cny": 0.0558672,
+    "phase": "original",
+    "error": null,
+    "seconds": 67.476
+  },
+  {
+    "request_sha256": "a395be72861df07697aec86f55d3fd06c52078855dffc20578031ad8c82c1195",
+    "run": "stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33",
+    "presented_ids": [
+      "e59abd1a2190486790859c348a92a6b9",
+      "fd941680ff0546959f07c7c3185e9561"
+    ],
+    "valid": true,
+    "winner": "e59abd1a2190486790859c348a92a6b9",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.0600076,
+    "phase": "original",
+    "error": null,
+    "seconds": 122.184
+  },
+  {
+    "request_sha256": "cc2d8a40d6f6bbd47fe05dc0c135400e3558c7a84751603c6fa3fcfc471a789b",
+    "run": "statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411",
+    "presented_ids": [
+      "94c4277d50ce4f51af66da202ab8a18c",
+      "fa5c1c94fd824bc3ab999cc7a8212def"
+    ],
+    "valid": true,
+    "winner": "fa5c1c94fd824bc3ab999cc7a8212def",
+    "confidence": 0.75,
+    "estimated_cost_cny": 0.049251199999999995,
+    "phase": "original",
+    "error": null,
+    "seconds": 60.489
+  },
+  {
+    "request_sha256": "076101eac5b7a96ab059f62f46f7fde97f935db84d6e559fb76c1e73bd9a76ea",
+    "run": "statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411",
+    "presented_ids": [
+      "8a4072893957410d97202c24a3a67c16",
+      "fa5c1c94fd824bc3ab999cc7a8212def"
+    ],
+    "valid": true,
+    "winner": "fa5c1c94fd824bc3ab999cc7a8212def",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.0337604,
+    "phase": "original",
+    "error": null,
+    "seconds": 88.522
+  },
+  {
+    "request_sha256": "bba70d76632ea06d4f5eee63f3202fa3691e6ef8907c4216f52cf0e328669c52",
+    "run": "statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411",
+    "presented_ids": [
+      "8a4072893957410d97202c24a3a67c16",
+      "94c4277d50ce4f51af66da202ab8a18c"
+    ],
+    "valid": true,
+    "winner": "8a4072893957410d97202c24a3a67c16",
+    "confidence": 0.7,
+    "estimated_cost_cny": 0.062168,
+    "phase": "original",
+    "error": null,
+    "seconds": 116.996
+  },
+  {
+    "request_sha256": "8e7ac123c8daf68f047d3637ad2497de3a7967d131e24686cbb7c89aa15d1be0",
+    "run": "stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038",
+    "presented_ids": [
+      "4d037e80d2a045c1b57988f0099ce1d7",
+      "f135fa36b4a442689f49e92937d1a7ae"
+    ],
+    "valid": true,
+    "winner": "4d037e80d2a045c1b57988f0099ce1d7",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.0201012,
+    "phase": "transport_retry",
+    "error": null,
+    "seconds": 93.052
+  },
+  {
+    "request_sha256": "39c38a2fa44523ec895d69ff87e79d43857b6890f2c53263ceccc6ed06f782d3",
+    "run": "stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0",
+    "presented_ids": [
+      "7e8c77885f434c2faf40d59a69b67fae",
+      "c40f4ed6d712408db6caccd94442406e"
+    ],
+    "valid": true,
+    "winner": "c40f4ed6d712408db6caccd94442406e",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.0204272,
+    "phase": "transport_retry",
+    "error": null,
+    "seconds": 83.697
+  },
+  {
+    "request_sha256": "79f9e931e3dd57c6a6bf904006bf53f4a6a7ac17f076b37f3f11a56b1c75af0f",
+    "run": "stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038",
+    "presented_ids": [
+      "88d7ffe5100c49d38b99860e46d0d711",
+      "f135fa36b4a442689f49e92937d1a7ae"
+    ],
+    "valid": true,
+    "winner": "f135fa36b4a442689f49e92937d1a7ae",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.0226272,
+    "phase": "transport_retry",
+    "error": null,
+    "seconds": 104.67
+  },
+  {
+    "request_sha256": "e3d98007b5e3c890a492c6a9cad12a93aaab9366aa6f65e00e883f2fd3b31ef4",
+    "run": "stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0",
+    "presented_ids": [
+      "e33a88bdaa804323b1e4ad9845b51859",
+      "7e8c77885f434c2faf40d59a69b67fae"
+    ],
+    "valid": true,
+    "winner": "e33a88bdaa804323b1e4ad9845b51859",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.0218108,
+    "phase": "transport_retry",
+    "error": null,
+    "seconds": 93.635
+  },
+  {
+    "request_sha256": "cfc69911970c87503fb30907c6c9485aa17df2e2dd1c076bc3bafa2516e1ebc8",
+    "run": "stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0",
+    "presented_ids": [
+      "e33a88bdaa804323b1e4ad9845b51859",
+      "c40f4ed6d712408db6caccd94442406e"
+    ],
+    "valid": true,
+    "winner": "e33a88bdaa804323b1e4ad9845b51859",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.01948,
+    "phase": "transport_retry",
+    "error": null,
+    "seconds": 73.5
+  },
+  {
+    "request_sha256": "f9268e825ad8e0539dccedc361fb9b36a4dd16dd85af56a706158a8986376bd7",
+    "run": "stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33",
+    "presented_ids": [
+      "85b4d640d7804743bb2621b7cdeebb2e",
+      "e59abd1a2190486790859c348a92a6b9"
+    ],
+    "valid": true,
+    "winner": "85b4d640d7804743bb2621b7cdeebb2e",
+    "confidence": 0.65,
+    "estimated_cost_cny": 0.0195664,
+    "phase": "transport_retry",
+    "error": null,
+    "seconds": 85.966
+  }
+]
