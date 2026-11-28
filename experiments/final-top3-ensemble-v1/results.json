@@ -1,0 +1,75 @@
+{
+  "tasks": [
+    {
+      "task": "aerial-cactus-identification",
+      "eligible": 11,
+      "nodes": [
+        [
+          "cf5dfdccf9ab47eab8cee08d7727e2b7",
+          0.999926
+        ],
+        [
+          "5ab2bc7c9516428ca76646bb83ef694e",
+          0.99991
+        ],
+        [
+          "8980bf92381b471ba1c0d50887a8e77f",
+          0.999907
+        ]
+      ],
+      "rows": 3325,
+      "labels_sha256": "49b835b26ac6bae926fbd92ed508e8d9eb87989366b2cc76342b67ccde38b676",
+      "leaderboard_sha256": "cdb280161eca63c9ab1f937dcfb715b710fd222afe4c65f13a763d64e4c48318",
+      "original": {
+        "score": 0.9999375316002257,
+        "rounded": 0.99994,
+        "beaten": 1071,
+        "teams": 1221,
+        "beat_ratio": 0.8771498771498771
+      },
+      "ensemble": {
+        "score": 0.9999648615251269,
+        "rounded": 0.99996,
+        "beaten": 1071,
+        "teams": 1221,
+        "beat_ratio": 0.8771498771498771
+      }
+    },
+    {
+      "task": "stanford-covid-vaccine",
+      "eligible": 13,
+      "nodes": [
+        [
+          "84c79a8dae404c0dae2bcd09d38d9daa",
+          0.4378
+        ],
+        [
+          "0f162e1240ed43bdad97c4fe271f6e44",
+          0.4397
+        ],
+        [
+          "59fc3243c0d049ff865e8b98bcc0b2c8",
+          0.4401
+        ]
+      ],
+      "rows": 25680,
+      "labels_sha256": "c94d12eead83ef96ced2daf7e68edbabc41404150d31c991ab967c79c87f019a",
+      "leaderboard_sha256": "5c3700fe1f674aef5c506de558711174fe15b085860ce2d1563e4b119ed581c1",
+      "original": {
+        "score": 0.26639893115767516,
+        "rounded": 0.2664,
+        "beaten": 1636,
+        "teams": 1636,
+        "beat_ratio": 1.0
+      },
+      "ensemble": {
+        "score": 0.25458403679660085,
+        "rounded": 0.25458,
+        "beaten": 1636,
+        "teams": 1636,
+        "beat_ratio": 1.0
+      }
+    }
+  ],
+  "macro_beat_ratio_delta": 0.0
+}
