@@ -1,5 +1,7 @@
 # 当前状态：Cactus 原版 12 小时复现完成
 
+**2026-12-05 · 免训练提分路线；执行记忆回放停止；吞吐审计。** [路线计划与排序](research/免训练提分路线.md)按零 GPU 优先排列终选融合、吞吐修复、冒烟测试与多执行。[memory-parent-replay-v1](experiments/memory-parent-replay-v1/README.md) 先登记后运行：136 批、141 个已执行观察，三种记忆表示任务等权 AUC 0.469 / 0.482 / 0.503，均未过门槛，按规则停止。[throughput-audit-v1](experiments/throughput-audit-v1/README.md) 为事后归档的描述性审计：API 受限任务串行生成占每次运行 7–8 小时，执行受限任务报错执行 1.3–3.1 小时；Cactus 运行 API 等待 3.62 小时与执行零重叠，执行期 GPU 利用率中位数 5%。Stanford 那次 13,491.88 秒请求为网络连接问题，不列为方法项。验证：两份脚本重跑到新目录，`summary.json`、`rows.jsonl`、`results.json` 逐字节一致；作者 journal 与 Cactus 记录包 SHA-256 校验通过。新增 API、GPU、训练、下载均为 0。当前唯一下一步：批准约 0.25 GB 作者预测与标签下载后做 15 次作者运行的终选融合回放。
+
 **2026-11-29 · 最终提交融合先导。** [两次历史运行对照](experiments/final-top3-ensemble-v1/README.md)。按原验证分取前三份预测等权平均，Stanford 损失由 0.26640 降至 0.25458，Cactus AUC 由 0.99994 升至 0.99996，两题 Beat Ratio 均持平。零新增训练和 API，官方 grader 与独立复算一致。按冻结主指标停在先导阶段。下一步为保留该描述性结果，在线比较以事前确定的同题、同预算原版与修改版为准。
 
 **2026-11-22 · 第二次执行选优先导完成。** [六池结果与事后机会检查](experiments/second-execution-v1/README.md)。Stanford RNA 与 Statoil Iceberg 各三次公开运行；等执行次数下，基于首份验证反馈改选差异较大代码使 5 池提交持平、1 池变差。两任务等权归一化损失由 0.2575 升至 0.2846。事后有 2 池可通过改选改善。停止这条规则的扩样，保留固定 Top-2；若继续研究同一问题，下一步检验执行前能否识别真正有上行空间的候选。

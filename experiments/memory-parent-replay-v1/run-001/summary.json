@@ -1,0 +1,221 @@
+{
+  "batches": 136,
+  "batches_with_valid_parent": 136,
+  "observations": {
+    "M1": 141,
+    "M3": 107,
+    "M2": 107
+  },
+  "arms": {
+    "M1": {
+      "per_task": {
+        "aerial-cactus-identification": {
+          "n": 12,
+          "improved": 0,
+          "improve_rate": 0.0,
+          "auc": null,
+          "memory_top_improve_rate": 0.0,
+          "memory_lower_half_improve_rate": 0.0
+        },
+        "histopathologic-cancer-detection": {
+          "n": 1,
+          "improved": 0,
+          "improve_rate": 0.0,
+          "auc": null,
+          "memory_top_improve_rate": null,
+          "memory_lower_half_improve_rate": 0.0
+        },
+        "stanford-covid-vaccine": {
+          "n": 56,
+          "improved": 13,
+          "improve_rate": 0.23214285714285715,
+          "auc": 0.426654740608229,
+          "memory_top_improve_rate": 0.0,
+          "memory_lower_half_improve_rate": 0.2727272727272727
+        },
+        "statoil-iceberg-classifier-challenge": {
+          "n": 60,
+          "improved": 11,
+          "improve_rate": 0.18333333333333332,
+          "auc": 0.6484230055658627,
+          "memory_top_improve_rate": 0.5,
+          "memory_lower_half_improve_rate": 0.125
+        },
+        "ventilator-pressure-prediction": {
+          "n": 12,
+          "improved": 3,
+          "improve_rate": 0.25,
+          "auc": 0.3333333333333333,
+          "memory_top_improve_rate": 0.0,
+          "memory_lower_half_improve_rate": 0.3333333333333333
+        }
+      },
+      "tasks_in_macro": [
+        "stanford-covid-vaccine",
+        "statoil-iceberg-classifier-challenge",
+        "ventilator-pressure-prediction"
+      ],
+      "n_obs_in_macro": 128,
+      "macro_auc": 0.46947035983580837,
+      "perm_p": 0.6143856143856143,
+      "null_mean": 0.4981611780819976,
+      "null_p95": 0.6297990410393511,
+      "ci95": [
+        0.33544366762805305,
+        0.6245934897512968
+      ],
+      "gate_pass": false
+    },
+    "M3": {
+      "per_task": {
+        "aerial-cactus-identification": {
+          "n": 4,
+          "improved": 0,
+          "improve_rate": 0.0,
+          "auc": null,
+          "memory_top_improve_rate": 0.0,
+          "memory_lower_half_improve_rate": 0.0
+        },
+        "stanford-covid-vaccine": {
+          "n": 44,
+          "improved": 8,
+          "improve_rate": 0.18181818181818182,
+          "auc": 0.5138888888888888,
+          "memory_top_improve_rate": 0.0,
+          "memory_lower_half_improve_rate": 0.21739130434782608
+        },
+        "statoil-iceberg-classifier-challenge": {
+          "n": 50,
+          "improved": 6,
+          "improve_rate": 0.12,
+          "auc": 0.3977272727272727,
+          "memory_top_improve_rate": 0.2,
+          "memory_lower_half_improve_rate": 0.13636363636363635
+        },
+        "ventilator-pressure-prediction": {
+          "n": 9,
+          "improved": 2,
+          "improve_rate": 0.2222222222222222,
+          "auc": 0.5357142857142857,
+          "memory_top_improve_rate": null,
+          "memory_lower_half_improve_rate": 0.25
+        }
+      },
+      "tasks_in_macro": [
+        "stanford-covid-vaccine",
+        "statoil-iceberg-classifier-challenge",
+        "ventilator-pressure-prediction"
+      ],
+      "n_obs_in_macro": 103,
+      "macro_auc": 0.48244348244348245,
+      "perm_p": 0.5564435564435565,
+      "null_mean": 0.4973070812289562,
+      "null_p95": 0.6560327982202981,
+      "ci95": [
+        0.3046604437229437,
+        0.6487864132395381
+      ],
+      "gate_pass": false
+    },
+    "M2": {
+      "per_task": {
+        "aerial-cactus-identification": {
+          "n": 4,
+          "improved": 0,
+          "improve_rate": 0.0,
+          "auc": null,
+          "memory_top_improve_rate": 0.0,
+          "memory_lower_half_improve_rate": 0.0
+        },
+        "stanford-covid-vaccine": {
+          "n": 44,
+          "improved": 8,
+          "improve_rate": 0.18181818181818182,
+          "auc": 0.4913194444444444,
+          "memory_top_improve_rate": 0.2,
+          "memory_lower_half_improve_rate": 0.21739130434782608
+        },
+        "statoil-iceberg-classifier-challenge": {
+          "n": 50,
+          "improved": 6,
+          "improve_rate": 0.12,
+          "auc": 0.553030303030303,
+          "memory_top_improve_rate": 0.2857142857142857,
+          "memory_lower_half_improve_rate": 0.14285714285714285
+        },
+        "ventilator-pressure-prediction": {
+          "n": 9,
+          "improved": 2,
+          "improve_rate": 0.2222222222222222,
+          "auc": 0.4642857142857143,
+          "memory_top_improve_rate": 0.0,
+          "memory_lower_half_improve_rate": 0.25
+        }
+      },
+      "tasks_in_macro": [
+        "stanford-covid-vaccine",
+        "statoil-iceberg-classifier-challenge",
+        "ventilator-pressure-prediction"
+      ],
+      "n_obs_in_macro": 103,
+      "macro_auc": 0.5028784872534873,
+      "perm_p": 0.4975024975024975,
+      "null_mean": 0.5011868987493988,
+      "null_p95": 0.6723777958152956,
+      "ci95": [
+        0.29508252164502163,
+        0.7018593674843675
+      ]
+    }
+  },
+  "M1_on_M3_subset": {
+    "per_task": {
+      "aerial-cactus-identification": {
+        "n": 4,
+        "improved": 0,
+        "improve_rate": 0.0,
+        "auc": null,
+        "memory_top_improve_rate": null,
+        "memory_lower_half_improve_rate": 0.0
+      },
+      "stanford-covid-vaccine": {
+        "n": 44,
+        "improved": 8,
+        "improve_rate": 0.18181818181818182,
+        "auc": 0.5520833333333334,
+        "memory_top_improve_rate": 0.0,
+        "memory_lower_half_improve_rate": 0.16
+      },
+      "statoil-iceberg-classifier-challenge": {
+        "n": 50,
+        "improved": 6,
+        "improve_rate": 0.12,
+        "auc": 0.7310606060606061,
+        "memory_top_improve_rate": 0.4,
+        "memory_lower_half_improve_rate": 0.07692307692307693
+      },
+      "ventilator-pressure-prediction": {
+        "n": 9,
+        "improved": 2,
+        "improve_rate": 0.2222222222222222,
+        "auc": 0.2857142857142857,
+        "memory_top_improve_rate": 0.0,
+        "memory_lower_half_improve_rate": 0.25
+      }
+    },
+    "tasks_in_macro": [
+      "stanford-covid-vaccine",
+      "statoil-iceberg-classifier-challenge",
+      "ventilator-pressure-prediction"
+    ],
+    "n_obs_in_macro": 103,
+    "macro_auc": 0.5229527417027416,
+    "perm_p": 0.39760239760239763,
+    "null_mean": 0.49651476821789325,
+    "null_p95": 0.6577730429292928,
+    "ci95": [
+      0.35926583543771046,
+      0.7005706243987494
+    ]
+  }
+}

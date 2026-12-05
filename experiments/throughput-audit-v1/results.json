@@ -1,0 +1,154 @@
+{
+  "journals_16_runs": {
+    "per_task": {
+      "aerial-cactus-identification": {
+        "executions": 40,
+        "failed": 20,
+        "failed_under_60s": 13,
+        "exec_hours": 22.97,
+        "failed_exec_hours": 9.38,
+        "improve_executions": 12,
+        "improved_over_parent": 0,
+        "non_improving_improve_exec_hours": 13.2,
+        "median_valid_exec_minutes": 30.2,
+        "batches": 12,
+        "median_serial_generation_minutes_per_batch": 24.8,
+        "serial_generation_hours_total": 4.82
+      },
+      "histopathologic-cancer-detection": {
+        "executions": 27,
+        "failed": 19,
+        "failed_under_60s": 17,
+        "exec_hours": 24.04,
+        "failed_exec_hours": 3.77,
+        "improve_executions": 4,
+        "improved_over_parent": 1,
+        "non_improving_improve_exec_hours": 0.01,
+        "median_valid_exec_minutes": 117.7,
+        "batches": 4,
+        "median_serial_generation_minutes_per_batch": 12.4,
+        "serial_generation_hours_total": 0.97
+      },
+      "stanford-covid-vaccine": {
+        "executions": 114,
+        "failed": 46,
+        "failed_under_60s": 46,
+        "exec_hours": 4.86,
+        "failed_exec_hours": 0.05,
+        "improve_executions": 56,
+        "improved_over_parent": 13,
+        "non_improving_improve_exec_hours": 2.45,
+        "median_valid_exec_minutes": 2.0,
+        "batches": 49,
+        "median_serial_generation_minutes_per_batch": 27.4,
+        "serial_generation_hours_total": 27.51
+      },
+      "statoil-iceberg-classifier-challenge": {
+        "executions": 106,
+        "failed": 37,
+        "failed_under_60s": 37,
+        "exec_hours": 2.86,
+        "failed_exec_hours": 0.09,
+        "improve_executions": 60,
+        "improved_over_parent": 11,
+        "non_improving_improve_exec_hours": 1.81,
+        "median_valid_exec_minutes": 1.8,
+        "batches": 57,
+        "median_serial_generation_minutes_per_batch": 23.0,
+        "serial_generation_hours_total": 24.4
+      },
+      "ventilator-pressure-prediction": {
+        "executions": 44,
+        "failed": 23,
+        "failed_under_60s": 10,
+        "exec_hours": 23.32,
+        "failed_exec_hours": 6.81,
+        "improve_executions": 16,
+        "improved_over_parent": 3,
+        "non_improving_improve_exec_hours": 7.36,
+        "median_valid_exec_minutes": 46.0,
+        "batches": 14,
+        "median_serial_generation_minutes_per_batch": 16.2,
+        "serial_generation_hours_total": 3.77
+      }
+    },
+    "total": {
+      "executions": 331,
+      "failed": 145,
+      "failed_under_60s": 123,
+      "improve_executions": 148,
+      "improved_over_parent": 28,
+      "serial_generation_hours": 61.47,
+      "batches": 136
+    }
+  },
+  "cactus_12h": {
+    "archive_sha256": "44b6a2a8cc37d716e1e35eff4c521e1bc0251a3c51dec96eff9abd87bf71938c",
+    "execution_jobs": 32,
+    "execution_hours": 8.37,
+    "execution_share": 0.697,
+    "api_hours_union": 3.62,
+    "api_overlap_with_execution_hours": 0.0,
+    "calls": {
+      "DeepSeek-V3.2": {
+        "n": 83,
+        "sum_hours": 3.02,
+        "union_hours": 3.02,
+        "median_seconds": 131.1
+      },
+      "gpt-4o-mini-2024-07-18": {
+        "n": 31,
+        "sum_hours": 0.03,
+        "union_hours": 0.03,
+        "median_seconds": 3.3
+      },
+      "DeepSeek-V3.2-Thinking": {
+        "n": 86,
+        "sum_hours": 1.9,
+        "union_hours": 0.56,
+        "median_seconds": 74.0
+      }
+    },
+    "generation_bursts_of_10": [
+      {
+        "calls": 10,
+        "minutes": 21.9
+      },
+      {
+        "calls": 10,
+        "minutes": 21.3
+      },
+      {
+        "calls": 10,
+        "minutes": 23.1
+      },
+      {
+        "calls": 10,
+        "minutes": 23.6
+      },
+      {
+        "calls": 10,
+        "minutes": 22.8
+      },
+      {
+        "calls": 10,
+        "minutes": 22.2
+      }
+    ],
+    "serial_burst_hours": 2.25,
+    "parallel_burst_hours_estimate": 0.48,
+    "gpu_util_percent_during_execution": {
+      "median": 5.0,
+      "p90": 7.0
+    },
+    "gpu_memory_gib_during_execution": {
+      "median": 0.61,
+      "max": 1.01
+    },
+    "successful_jobs": 13,
+    "successful_exec_hours": 7.81,
+    "failed_jobs": 18,
+    "failed_under_60s": 15,
+    "failed_exec_hours": 0.46
+  }
+}
