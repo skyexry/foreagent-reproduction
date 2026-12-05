@@ -1,0 +1,1252 @@
+{
+ "revision": "6b322cb88bdbcb2b2d3897ec7d0ded94a5bb2d06",
+ "leaderboard_commit": "c4d52cf99bd870d830b456ac7c0684aec1aef375",
+ "depth": 5,
+ "runs": [
+  {
+   "run": "aerial-cactus-identification_3e9b1168-7fb7-4ac8-9784-23abaa2a1f7d",
+   "task": "aerial-cactus-identification",
+   "maximize": true,
+   "journal_sha256": "dcbef0e265db8a3ef4f23e4e6ece358f0e4080863db3962c50ba71abc6841a41",
+   "nodes": 59,
+   "eligible": 8,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/aerial-cactus-identification_3e9b1168-7fb7-4ac8-9784-23abaa2a1f7d/final_submission.csv",
+    "bytes": 159913,
+    "sha256": "17942d283719a375b0a8ff76bb1161ca9523fd50a4ca2ebe0ca57e9c12625f3f"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/aerial-cactus-identification_3e9b1168-7fb7-4ac8-9784-23abaa2a1f7d/node_info.txt",
+     "bytes": 555,
+     "sha256": "47fd879cde4680c1e09dc2bf08f80d96777d4a8171ed808c8ec0422ee3aa5040"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/aerial-cactus-identification_3e9b1168-7fb7-4ac8-9784-23abaa2a1f7d/eval_output.json",
+     "bytes": 645,
+     "sha256": "b50b11af1ca511e7c65fb6e191c4710cd545aab0c6be17d5a645b9c35f5ac81e"
+    }
+   },
+   "ranked": [
+    {
+     "id": "b27fcefb61394703af714e82fbcc193d",
+     "journal_index": 4,
+     "validation": 0.9999,
+     "path": "logs/all_nodes/node_b27fcefb/submission.csv",
+     "file": "files/aerial-cactus-identification_3e9b1168-7fb7-4ac8-9784-23abaa2a1f7d/node_b27fcefb.csv",
+     "bytes": 159913,
+     "sha256": "17942d283719a375b0a8ff76bb1161ca9523fd50a4ca2ebe0ca57e9c12625f3f",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "974426d57d2e4c78b08971dcfee75167",
+     "journal_index": 6,
+     "validation": 0.9999,
+     "path": "logs/all_nodes/node_974426d5/submission.csv",
+     "file": "files/aerial-cactus-identification_3e9b1168-7fb7-4ac8-9784-23abaa2a1f7d/node_974426d5.csv",
+     "bytes": 159449,
+     "sha256": "93daf6ec2124586067017ca1ec9e0272c6094203e22e9d9bb1d0560ae196de2c",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "2aa1c33b2af1490aa309e123b352f09c",
+     "journal_index": 26,
+     "validation": 0.9999,
+     "path": "logs/all_nodes/node_2aa1c33b/submission.csv",
+     "file": "files/aerial-cactus-identification_3e9b1168-7fb7-4ac8-9784-23abaa2a1f7d/node_2aa1c33b.csv",
+     "bytes": 188164,
+     "sha256": "c4f6b699f5af1fc11ac7d0f37b7b8df1d7d6758316052014b4359130404eb1e1",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "466a854cf25849728b92afad694f8b66",
+     "journal_index": 38,
+     "validation": 0.9999,
+     "path": "logs/all_nodes/node_466a854c/submission.csv",
+     "file": "files/aerial-cactus-identification_3e9b1168-7fb7-4ac8-9784-23abaa2a1f7d/node_466a854c.csv",
+     "bytes": 187899,
+     "sha256": "58252b792f2f3278c8140736d137b1ec9ac7ff0b982c6cba70e19bea1e67779d",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "dd472aae22c44b14a0c7288c62e0af1f",
+     "journal_index": 3,
+     "validation": 0.9998,
+     "path": "logs/all_nodes/node_dd472aae/submission.csv",
+     "file": "files/aerial-cactus-identification_3e9b1168-7fb7-4ac8-9784-23abaa2a1f7d/node_dd472aae.csv",
+     "bytes": 159802,
+     "sha256": "4ef95585dc70ef5f0562aecc76bfe11e337a9efde554bce52bec2d7dad4f4c70",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "aerial-cactus-identification_6d8df1bf-cfd7-4912-82be-d94795a5f720",
+   "task": "aerial-cactus-identification",
+   "maximize": true,
+   "journal_sha256": "36c5b38f59e26b64878f389ca66125537a93f9b29c539d491b9dced03bd1c6af",
+   "nodes": 60,
+   "eligible": 8,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/aerial-cactus-identification_6d8df1bf-cfd7-4912-82be-d94795a5f720/final_submission.csv",
+    "bytes": 159488,
+    "sha256": "d8e1fb10684c2a37da5b2f314751f2912ed92057636e476a463bf2adfd61e642"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/aerial-cactus-identification_6d8df1bf-cfd7-4912-82be-d94795a5f720/node_info.txt",
+     "bytes": 404,
+     "sha256": "92e3b9ca46ff3f1e8f7aea3c5dee919d4172dec6a1495df7d0efd83e1dd833fc"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/aerial-cactus-identification_6d8df1bf-cfd7-4912-82be-d94795a5f720/eval_output.json",
+     "bytes": 645,
+     "sha256": "d1040106acea071a0ae95aea8834269d29d53b53790160457207111ca3b0acc3"
+    }
+   },
+   "ranked": [
+    {
+     "id": "3cc56b00650f4079bfe3b8dd048e47e5",
+     "journal_index": 6,
+     "validation": 1.0,
+     "path": "logs/all_nodes/node_3cc56b00/submission.csv",
+     "file": "files/aerial-cactus-identification_6d8df1bf-cfd7-4912-82be-d94795a5f720/node_3cc56b00.csv",
+     "bytes": 159488,
+     "sha256": "d8e1fb10684c2a37da5b2f314751f2912ed92057636e476a463bf2adfd61e642",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "4e8de54436be4ee1b7c48c6dea228eee",
+     "journal_index": 36,
+     "validation": 1.0,
+     "path": "logs/all_nodes/node_4e8de544/submission.csv",
+     "file": "files/aerial-cactus-identification_6d8df1bf-cfd7-4912-82be-d94795a5f720/node_4e8de544.csv",
+     "bytes": 158074,
+     "sha256": "32dac06679fae8f408e0ce2f78ba2a621e97af73f01a4a8575cb4e925de56013",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "905e63f6df4544eba5cf7bc70c3db983",
+     "journal_index": 4,
+     "validation": 0.9999,
+     "path": "logs/all_nodes/node_905e63f6/submission.csv",
+     "file": "files/aerial-cactus-identification_6d8df1bf-cfd7-4912-82be-d94795a5f720/node_905e63f6.csv",
+     "bytes": 147490,
+     "sha256": "522451de476a4643680d16cee0299fe956a77f97ffff721c9b256d3b1c628ea5",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "fc2e8e309c184f069af8e6a38c03ce96",
+     "journal_index": 16,
+     "validation": 0.9999,
+     "path": "logs/all_nodes/node_fc2e8e30/submission.csv",
+     "file": "files/aerial-cactus-identification_6d8df1bf-cfd7-4912-82be-d94795a5f720/node_fc2e8e30.csv",
+     "bytes": 188267,
+     "sha256": "aacdff5865d8bee20644e7c3bb3ce4bc83e98f47ca1da758e44a1c5a13178bfc",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "fdf114bc9f8f43cfbda7bd465fe3ae6b",
+     "journal_index": 26,
+     "validation": 0.9999,
+     "path": "logs/all_nodes/node_fdf114bc/submission.csv",
+     "file": "files/aerial-cactus-identification_6d8df1bf-cfd7-4912-82be-d94795a5f720/node_fdf114bc.csv",
+     "bytes": 158601,
+     "sha256": "ba47c60c531b5e628422c4b75d060d254609bc520c8267b2abb532c88927625b",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "aerial-cactus-identification_c5d8f2ae-8fb5-46a0-a177-73282cc3e29a",
+   "task": "aerial-cactus-identification",
+   "maximize": true,
+   "journal_sha256": "ff4f39708077e13185a74ca233305de5adb9639d2f0f19b077c502abc26d321c",
+   "nodes": 29,
+   "eligible": 4,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/aerial-cactus-identification_c5d8f2ae-8fb5-46a0-a177-73282cc3e29a/final_submission.csv",
+    "bytes": 159999,
+    "sha256": "37550231c0538f1bb4fa713282488b7a79687ad9fef534b32d72ff1daa7fe1cc"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/aerial-cactus-identification_c5d8f2ae-8fb5-46a0-a177-73282cc3e29a/node_info.txt",
+     "bytes": 579,
+     "sha256": "a697f8ca402eec37b2cc151a3a8e40ee12dffd7a0b276cea28e053f6b2d3ceb7"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/aerial-cactus-identification_c5d8f2ae-8fb5-46a0-a177-73282cc3e29a/eval_output.json",
+     "bytes": 645,
+     "sha256": "b588fa4fa2cacf6aa438205758283e76263c1c9726dd349657be664de0ec042f"
+    }
+   },
+   "ranked": [
+    {
+     "id": "c212e33de2e149709a1808952638d212",
+     "journal_index": 6,
+     "validation": 1.0,
+     "path": "logs/all_nodes/node_c212e33d/submission.csv",
+     "file": "files/aerial-cactus-identification_c5d8f2ae-8fb5-46a0-a177-73282cc3e29a/node_c212e33d.csv",
+     "bytes": 159999,
+     "sha256": "37550231c0538f1bb4fa713282488b7a79687ad9fef534b32d72ff1daa7fe1cc",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "69daaf39c5524f18962e7f375496f697",
+     "journal_index": 16,
+     "validation": 0.9999,
+     "path": "logs/all_nodes/node_69daaf39/submission.csv",
+     "file": "files/aerial-cactus-identification_c5d8f2ae-8fb5-46a0-a177-73282cc3e29a/node_69daaf39.csv",
+     "bytes": 188479,
+     "sha256": "1f9a4713298892d32dcee734bcb4eeb076fd94c572c770e9a838530e36a7cc1d",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "8f2aedfe11a34a14b568565f554323ed",
+     "journal_index": 4,
+     "validation": 0.9998,
+     "path": "logs/all_nodes/node_8f2aedfe/submission.csv",
+     "file": "files/aerial-cactus-identification_c5d8f2ae-8fb5-46a0-a177-73282cc3e29a/node_8f2aedfe.csv",
+     "bytes": 159880,
+     "sha256": "4d36428b0a3a04bdbb5ca9fef5e8711bd6f2429d0d94fa29a27d61307ee1f85c",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "8b04c93319c44a88bc8619cb0b7a2ef7",
+     "journal_index": 3,
+     "validation": 0.9997,
+     "path": "logs/all_nodes/node_8b04c933/submission.csv",
+     "file": "files/aerial-cactus-identification_c5d8f2ae-8fb5-46a0-a177-73282cc3e29a/node_8b04c933.csv",
+     "bytes": 145585,
+     "sha256": "d84b9010b020460618018971225bb2481218a2436c0cbfb19fc9af9c5b156049",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "histopathologic-cancer-detection_8487414a-e775-4862-86e1-c4838a2e26c2",
+   "task": "histopathologic-cancer-detection",
+   "maximize": true,
+   "journal_sha256": "13a2e807fd6e177b6fab30cfd935403890bb69f8cbd454a85fb996be741ab4bb",
+   "nodes": 16,
+   "eligible": 2,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/histopathologic-cancer-detection_8487414a-e775-4862-86e1-c4838a2e26c2/final_submission.csv",
+    "bytes": 2394842,
+    "sha256": "5f19d41a0e098e1ab2876d375baae50bda0987ed5a59276178f018cdb83d2bcd"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/histopathologic-cancer-detection_8487414a-e775-4862-86e1-c4838a2e26c2/node_info.txt",
+     "bytes": 566,
+     "sha256": "7bbecb50b277ccf68b1235c1cd1497497458d928b2654bd3a204d8c124a01dc9"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/histopathologic-cancer-detection_8487414a-e775-4862-86e1-c4838a2e26c2/eval_output.json",
+     "bytes": 669,
+     "sha256": "773e56cc42ba8b697a8585f44132930c87a794ffb132b8a841d3d9e33e64e0c4"
+    }
+   },
+   "ranked": [
+    {
+     "id": "5d0d8c81dd4c4c85bf724ed31134e9ed",
+     "journal_index": 3,
+     "validation": 0.9921,
+     "path": "logs/all_nodes/node_5d0d8c81/submission.csv",
+     "file": "files/histopathologic-cancer-detection_8487414a-e775-4862-86e1-c4838a2e26c2/node_5d0d8c81.csv",
+     "bytes": 2394842,
+     "sha256": "5f19d41a0e098e1ab2876d375baae50bda0987ed5a59276178f018cdb83d2bcd",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "51d944c40f5a484193b3e59065d62198",
+     "journal_index": 2,
+     "validation": 0.9825,
+     "path": "logs/all_nodes/node_51d944c4/submission.csv",
+     "file": "files/histopathologic-cancer-detection_8487414a-e775-4862-86e1-c4838a2e26c2/node_51d944c4.csv",
+     "bytes": 2385503,
+     "sha256": "6847ab7c4b6d90078b5aa5797a78d92927eb895c105f9e926243112df8529823",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "histopathologic-cancer-detection_ba43fc4d-fd5c-4595-891c-4f8a11081733",
+   "task": "histopathologic-cancer-detection",
+   "maximize": true,
+   "journal_sha256": "4f485ecdf46561bdbfa5254d3c9b8ac8141947f23a010e3a775020241db2adf5",
+   "nodes": 25,
+   "eligible": 3,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/histopathologic-cancer-detection_ba43fc4d-fd5c-4595-891c-4f8a11081733/final_submission.csv",
+    "bytes": 2409802,
+    "sha256": "b382f528164ce5cb396518ecfe3d25f6853b5ef72b00dcc8ee2348c354b77e33"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/histopathologic-cancer-detection_ba43fc4d-fd5c-4595-891c-4f8a11081733/node_info.txt",
+     "bytes": 556,
+     "sha256": "6eb69a9500ce8c61971aaa1ee11aef92d1d083b4c5c96158e055a510d411c796"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/histopathologic-cancer-detection_ba43fc4d-fd5c-4595-891c-4f8a11081733/eval_output.json",
+     "bytes": 660,
+     "sha256": "b844b782805d5010b6d0fa2b7a63f58cfe82fdf7044bd70bbda9cfd7e79918a8"
+    }
+   },
+   "ranked": [
+    {
+     "id": "0aff38c98ec645c3b86685682b9696f1",
+     "journal_index": 14,
+     "validation": 0.996026,
+     "path": "logs/all_nodes/node_0aff38c9/submission.csv",
+     "file": "files/histopathologic-cancer-detection_ba43fc4d-fd5c-4595-891c-4f8a11081733/node_0aff38c9.csv",
+     "bytes": 2409802,
+     "sha256": "b382f528164ce5cb396518ecfe3d25f6853b5ef72b00dcc8ee2348c354b77e33",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "0f40f4f826c34ff384aa2d36826ed513",
+     "journal_index": 4,
+     "validation": 0.991869,
+     "path": "logs/all_nodes/node_0f40f4f8/submission.csv",
+     "file": "files/histopathologic-cancer-detection_ba43fc4d-fd5c-4595-891c-4f8a11081733/node_0f40f4f8.csv",
+     "bytes": 2390942,
+     "sha256": "833c91b6b1b46891607c0cd70a387f99c3cfe3b0b19b026388bc8ecd3aaa460a",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "cea3fbd9c96348bb8eb6ca07b536c131",
+     "journal_index": 3,
+     "validation": 0.9847,
+     "path": "logs/all_nodes/node_cea3fbd9/submission.csv",
+     "file": "files/histopathologic-cancer-detection_ba43fc4d-fd5c-4595-891c-4f8a11081733/node_cea3fbd9.csv",
+     "bytes": 2357710,
+     "sha256": "79f24a9b2d56596bfa62031465a4a96532574d6724f4df7f8562d04e97e38c85",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "histopathologic-cancer-detection_db80a987-0c42-418d-a80a-3040b9290f4d",
+   "task": "histopathologic-cancer-detection",
+   "maximize": true,
+   "journal_sha256": "64fd21112e1e4ba0068ef42036b65d1b3e4142b2c3d69859c96fc4edf6bea923",
+   "nodes": 22,
+   "eligible": 3,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/histopathologic-cancer-detection_db80a987-0c42-418d-a80a-3040b9290f4d/final_submission.csv",
+    "bytes": 2389808,
+    "sha256": "02f30afeed51f223e359e351bf2035052a04ecdeb10f388153267361be1b2ed8"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/histopathologic-cancer-detection_db80a987-0c42-418d-a80a-3040b9290f4d/node_info.txt",
+     "bytes": 538,
+     "sha256": "4e936e2f979b47ce07c4ed1d512de1036d37d784aa2e8187cf2763c12514c0d2"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/histopathologic-cancer-detection_db80a987-0c42-418d-a80a-3040b9290f4d/eval_output.json",
+     "bytes": 669,
+     "sha256": "d53c32e88f9034b5e727b40cf3e741f06f8f0ce6feff9e9833c87e95338c72b7"
+    }
+   },
+   "ranked": [
+    {
+     "id": "cc1a383f427448ac8a082c1e8491e6b5",
+     "journal_index": 21,
+     "validation": 0.991558,
+     "path": "logs/all_nodes/node_cc1a383f/submission.csv",
+     "file": "files/histopathologic-cancer-detection_db80a987-0c42-418d-a80a-3040b9290f4d/node_cc1a383f.csv",
+     "bytes": 2389808,
+     "sha256": "02f30afeed51f223e359e351bf2035052a04ecdeb10f388153267361be1b2ed8",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "9c65d97427d943e99972a79a5584b125",
+     "journal_index": 3,
+     "validation": 0.988424,
+     "path": "logs/all_nodes/node_9c65d974/submission.csv",
+     "file": "files/histopathologic-cancer-detection_db80a987-0c42-418d-a80a-3040b9290f4d/node_9c65d974.csv",
+     "bytes": 2369307,
+     "sha256": "fe869403103c3ebb3890c143d6daacc716d151ddb818b684b70d1df28df15d4d",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "5e79a5e7067040dc907c61e1b19d3244",
+     "journal_index": 2,
+     "validation": 0.9867,
+     "path": "logs/all_nodes/node_5e79a5e7/submission.csv",
+     "file": "files/histopathologic-cancer-detection_db80a987-0c42-418d-a80a-3040b9290f4d/node_5e79a5e7.csv",
+     "bytes": 2377840,
+     "sha256": "e2fe0f7e69d49158ce856471a9946dc42ec7f667bc8011d43db7b49a83d1bd31",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038",
+   "task": "stanford-covid-vaccine",
+   "maximize": false,
+   "journal_sha256": "df3debe97e603147d134e9c90cd6123453394f7c75441e71a9816ae77ce98bef",
+   "nodes": 183,
+   "eligible": 23,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038/final_submission.csv",
+    "bytes": 2919987,
+    "sha256": "d6972c75f38f2b3695009f90e05c53281ef7e2db5b6e1bfa19f0f6058503814f"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038/node_info.txt",
+     "bytes": 517,
+     "sha256": "d2f90a190f5be4bba68b8024344ac58012c96d90dbebf9dc1374aac7237d4022"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038/eval_output.json",
+     "bytes": 628,
+     "sha256": "10aadacb32f18f01762326df13a8d0b422141f4d7cb90ef187a7ff6cd08acb7b"
+    }
+   },
+   "ranked": [
+    {
+     "id": "95a7c8116b55458ca9b70e1243294453",
+     "journal_index": 86,
+     "validation": 0.1583,
+     "path": "logs/all_nodes/node_95a7c811/submission.csv",
+     "file": "files/stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038/node_95a7c811.csv",
+     "bytes": 2967275,
+     "sha256": "c4cb4cb32e4f18d0676509fd73d86cb287064ea537630ceecfa83632f318bbe1",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "f135fa36b4a442689f49e92937d1a7ae",
+     "journal_index": 172,
+     "validation": 0.1604,
+     "path": "logs/all_nodes/node_f135fa36/submission.csv",
+     "file": "files/stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038/node_f135fa36.csv",
+     "bytes": 2978179,
+     "sha256": "5aaf3560ebd5a80e34986e3880d04c1fcd2da2075c6d2f1cbd52b16d0094696c",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "b5fac6e10aeb43c8a6329ed8631f7f88",
+     "journal_index": 101,
+     "validation": 0.1605,
+     "path": "logs/all_nodes/node_b5fac6e1/submission.csv",
+     "file": "files/stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038/node_b5fac6e1.csv",
+     "bytes": 2948536,
+     "sha256": "d50ec79043205aeb79a9d5aa1d66398829e21b95d68836014b610b9ad664b6fe",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "a3d9e812cd074f1d8bfd4ec2f5393c4a",
+     "journal_index": 182,
+     "validation": 0.1613,
+     "path": "logs/all_nodes/node_a3d9e812/submission.csv",
+     "file": "files/stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038/node_a3d9e812.csv",
+     "bytes": 2947181,
+     "sha256": "cdb202308585d073fd9a60debe9cee3759f39b22a3296c658af014484016d54f",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "88d7ffe5100c49d38b99860e46d0d711",
+     "journal_index": 132,
+     "validation": 0.1615,
+     "path": "logs/all_nodes/node_88d7ffe5/submission.csv",
+     "file": "files/stanford-covid-vaccine_01abb886-c4d4-4db9-a3a9-176aab3cb038/node_88d7ffe5.csv",
+     "bytes": 2943526,
+     "sha256": "14fc4e223a2304fceb39c18370e011279fa07c272e1a0942dbc6a78bb867d466",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0",
+   "task": "stanford-covid-vaccine",
+   "maximize": false,
+   "journal_sha256": "0aa4d638c48d986639109c5afe4ecfc6ecaa9771a30cbbbf44429e281a0bfeac",
+   "nodes": 142,
+   "eligible": 15,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0/final_submission.csv",
+    "bytes": 2223738,
+    "sha256": "87f3c12fb43703b6b6ec18e26cd58d29ab84934656aa974ccc68f7b2a27ee3f4"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0/node_info.txt",
+     "bytes": 755,
+     "sha256": "8bc37e71546513241b2ebe73e114985180785712f5a55a9e7b24ec26dba9be06"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0/eval_output.json",
+     "bytes": 627,
+     "sha256": "8d915d7659ad3f3743a4cb83a59394a4692f2fc22238a352b015de4a2bc90b19"
+    }
+   },
+   "ranked": [
+    {
+     "id": "e33a88bdaa804323b1e4ad9845b51859",
+     "journal_index": 100,
+     "validation": 0.3054,
+     "path": "logs/all_nodes/node_e33a88bd/submission.csv",
+     "file": "files/stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0/node_e33a88bd.csv",
+     "bytes": 2223738,
+     "sha256": "87f3c12fb43703b6b6ec18e26cd58d29ab84934656aa974ccc68f7b2a27ee3f4",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "aed1d1ef6a8a47ce837b92729187e43b",
+     "journal_index": 110,
+     "validation": 0.3065,
+     "path": "logs/all_nodes/node_aed1d1ef/submission.csv",
+     "file": "files/stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0/node_aed1d1ef.csv",
+     "bytes": 2224867,
+     "sha256": "33a764477264c73d674837e1601c012dda234c7c80a12ed18f712ed6b7f3947c",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "1ae7c08530ac468daafda24f6a092567",
+     "journal_index": 78,
+     "validation": 0.3069,
+     "path": "logs/all_nodes/node_1ae7c085/submission.csv",
+     "file": "files/stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0/node_1ae7c085.csv",
+     "bytes": 2198476,
+     "sha256": "8b4bcc06f78b01fd3a0ec20c1d3407dfb094e53d82b51f5fda75b0e3c7a8438a",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "c40f4ed6d712408db6caccd94442406e",
+     "journal_index": 68,
+     "validation": 0.3074,
+     "path": "logs/all_nodes/node_c40f4ed6/submission.csv",
+     "file": "files/stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0/node_c40f4ed6.csv",
+     "bytes": 2216951,
+     "sha256": "087eebbfd7903c530049c7901475f5b3aebaddab6ca2f9f008c32245cb55ebf2",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "839e5639abf44bbeb5f7de0f1cec2005",
+     "journal_index": 58,
+     "validation": 0.3087,
+     "path": "logs/all_nodes/node_839e5639/submission.csv",
+     "file": "files/stanford-covid-vaccine_5d12c313-c5f1-47fe-b4fe-7351e96ce9b0/node_839e5639.csv",
+     "bytes": 2213649,
+     "sha256": "dbee8fb0fe483263cf1b28b19586aa7f2ad0b70e858ec457a969e80ddaa6662d",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33",
+   "task": "stanford-covid-vaccine",
+   "maximize": false,
+   "journal_sha256": "ee809a216a6a624148771dc62604b63384d5d87110d81dd7e3df90abc981163f",
+   "nodes": 141,
+   "eligible": 17,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33/final_submission.csv",
+    "bytes": 2982782,
+    "sha256": "4ae482906d8690d5dadfe9dd2cfc52663f7242a38933c8771195ac18a11e6cd8"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33/node_info.txt",
+     "bytes": 721,
+     "sha256": "06f61abf7b71b432127809404974a564c149ebc8c820c43e93db899a043da7fb"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33/eval_output.json",
+     "bytes": 628,
+     "sha256": "e3848e20f0d9ea06862e499976e043f4fac9d34355369e78463381fc50361bb5"
+    }
+   },
+   "ranked": [
+    {
+     "id": "c1e0beac30724c2087d05ae3f323b620",
+     "journal_index": 102,
+     "validation": 0.4202,
+     "path": "logs/all_nodes/node_c1e0beac/submission.csv",
+     "file": "files/stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33/node_c1e0beac.csv",
+     "bytes": 2982782,
+     "sha256": "4ae482906d8690d5dadfe9dd2cfc52663f7242a38933c8771195ac18a11e6cd8",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "fd941680ff0546959f07c7c3185e9561",
+     "journal_index": 120,
+     "validation": 0.4202,
+     "path": "logs/all_nodes/node_fd941680/submission.csv",
+     "file": "files/stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33/node_fd941680.csv",
+     "bytes": 2983865,
+     "sha256": "4d61d7d8fce1c9724251694d2988116bcd50bd33bdaf8bde72698eb8daab408b",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "85b4d640d7804743bb2621b7cdeebb2e",
+     "journal_index": 40,
+     "validation": 0.4203,
+     "path": "logs/all_nodes/node_85b4d640/submission.csv",
+     "file": "files/stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33/node_85b4d640.csv",
+     "bytes": 2983025,
+     "sha256": "ed85be8b8b4ff0bede79fedd327eb769f0379f89b687cb705e5c58bc94c4bc1b",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "860d27792a4f4eb1a540c821c89d0f58",
+     "journal_index": 99,
+     "validation": 0.4203,
+     "path": "logs/all_nodes/node_860d2779/submission.csv",
+     "file": "files/stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33/node_860d2779.csv",
+     "bytes": 2983025,
+     "sha256": "ed85be8b8b4ff0bede79fedd327eb769f0379f89b687cb705e5c58bc94c4bc1b",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "ee41217afd2a41dca1a8a598bb076eaa",
+     "journal_index": 82,
+     "validation": 0.4205,
+     "path": "logs/all_nodes/node_ee41217a/submission.csv",
+     "file": "files/stanford-covid-vaccine_cbb2a0b0-d576-40fe-b948-3e05d7d00f33/node_ee41217a.csv",
+     "bytes": 2985677,
+     "sha256": "df0b4cda3e96e70934b28696a73610d2ba613a0d5a2de73637e5d6942c5b7f94",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5",
+   "task": "statoil-iceberg-classifier-challenge",
+   "maximize": false,
+   "journal_sha256": "f327c2f49480568375633587556cb10fd8db40cde17694a9a9fd710a2039d252",
+   "nodes": 177,
+   "eligible": 21,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5/final_submission.csv",
+    "bytes": 9276,
+    "sha256": "cf27670f9c4045a0ad2587258e152cf10d7c0d7eca2b339bac05bf9729c25a6c"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5/node_info.txt",
+     "bytes": 756,
+     "sha256": "9983114d75f76ee10881543f4f7e2972e99dd08f3c6980ce104f74ca3bc8c770"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5/eval_output.json",
+     "bytes": 672,
+     "sha256": "b6b71d24e977e70549e0d10ff3d4b8a81d2ee152c769f4dc868666c701457bf2"
+    }
+   },
+   "ranked": [
+    {
+     "id": "2c8b00030f6249c5b4c7298e9c10b314",
+     "journal_index": 86,
+     "validation": 0.1739,
+     "path": "logs/all_nodes/node_2c8b0003/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5/node_2c8b0003.csv",
+     "bytes": 9276,
+     "sha256": "cf27670f9c4045a0ad2587258e152cf10d7c0d7eca2b339bac05bf9729c25a6c",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "c1863daf642946b48cd3d7071468019b",
+     "journal_index": 66,
+     "validation": 0.175,
+     "path": "logs/all_nodes/node_c1863daf/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5/node_c1863daf.csv",
+     "bytes": 9268,
+     "sha256": "1f2e212ab5112310e80bc3daf91e8d597279d7c0b80fe56356a0c6a7126e7227",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "5cb73160b44f4bb9b5a5b506a480fbff",
+     "journal_index": 166,
+     "validation": 0.1775,
+     "path": "logs/all_nodes/node_5cb73160/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5/node_5cb73160.csv",
+     "bytes": 9301,
+     "sha256": "ee092d226efd337cae4d1e825933274518df8d3a80ac64f497337c106d781a61",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "9559479fa0004371bdb56026c5c16865",
+     "journal_index": 36,
+     "validation": 0.1817,
+     "path": "logs/all_nodes/node_9559479f/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5/node_9559479f.csv",
+     "bytes": 9275,
+     "sha256": "89a87fb8897c573ad2c06c37e52e3f551815f68313af93b40b1b32c41bf05563",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "8827a0ccbd2b4f6dad118e87ec3bd079",
+     "journal_index": 56,
+     "validation": 0.183,
+     "path": "logs/all_nodes/node_8827a0cc/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_66214fc8-5021-4662-a19d-cad88a6223b5/node_8827a0cc.csv",
+     "bytes": 9149,
+     "sha256": "54a78472e4125dcd60261541c4010689dee7fc7a8052bde4e26a9c63a709b9a2",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24",
+   "task": "statoil-iceberg-classifier-challenge",
+   "maximize": false,
+   "journal_sha256": "e9b94444a0e84847ed8e44d960882bdfc89fcc5cf1c8302cee706a9bd527d631",
+   "nodes": 255,
+   "eligible": 28,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24/final_submission.csv",
+    "bytes": 9197,
+    "sha256": "0a9a4dd126d13c88de9172876621842852b52fc82fa8aeda62189728f50dbca8"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24/node_info.txt",
+     "bytes": 766,
+     "sha256": "0d20787facfc6fbc648d62be0ee6c3b4668b2337709e87ddb27a1987e920b430"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24/eval_output.json",
+     "bytes": 674,
+     "sha256": "643530436adeaee6166ce799a2c4f8e248f9fb035b540abde1d350d40b7ff276"
+    }
+   },
+   "ranked": [
+    {
+     "id": "60c9314efdbd467bb009595b5e769ae3",
+     "journal_index": 193,
+     "validation": 0.1226,
+     "path": "logs/all_nodes/node_60c9314e/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24/node_60c9314e.csv",
+     "bytes": 9197,
+     "sha256": "0a9a4dd126d13c88de9172876621842852b52fc82fa8aeda62189728f50dbca8",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "77eb9e93a1a048c1a9feed8a457bb6dd",
+     "journal_index": 224,
+     "validation": 0.1502,
+     "path": "logs/all_nodes/node_77eb9e93/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24/node_77eb9e93.csv",
+     "bytes": 9213,
+     "sha256": "e943ac34ae64a4c762064507755511bacede7b323ee32e606fb752c9350ecaf8",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "a883225725a94e008f322b143eca5532",
+     "journal_index": 244,
+     "validation": 0.1803,
+     "path": "logs/all_nodes/node_a8832257/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24/node_a8832257.csv",
+     "bytes": 9169,
+     "sha256": "4c1445a8cab6b18acecbc949b15b85abc1fb10f0f9c8b06ce0fd6cb8aa2fa523",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "f320eb74bd804f95abf6f9313155ae7e",
+     "journal_index": 154,
+     "validation": 0.2355,
+     "path": "logs/all_nodes/node_f320eb74/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24/node_f320eb74.csv",
+     "bytes": 9193,
+     "sha256": "563de35971c32b424778745e4312fd2610f53d58b6eb59d0e7780b920d87ee86",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "e631e21908924cea9aa0c437b3f91ef9",
+     "journal_index": 5,
+     "validation": 0.2377,
+     "path": "logs/all_nodes/node_e631e219/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_75ef4810-56ab-49b7-8cab-b9a3fdf23a24/node_e631e219.csv",
+     "bytes": 9217,
+     "sha256": "122f4537d4aa65ad25dd3f5536fbd29558219aa7198d1dd04f1a24ee39227cf4",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411",
+   "task": "statoil-iceberg-classifier-challenge",
+   "maximize": false,
+   "journal_sha256": "63fe207cb789394c765cf16d6dbfa5e99f6c5a59efacf8b1dd70e5ce465572c8",
+   "nodes": 184,
+   "eligible": 20,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411/final_submission.csv",
+    "bytes": 6464,
+    "sha256": "7f616614adffedcedd25b1b019251312fbdb21e7024f4b052ac68483ac4a541c"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411/node_info.txt",
+     "bytes": 788,
+     "sha256": "d8096402396567c65656d883028f56b79df18fdf444c04725cfd03731e92d240"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411/eval_output.json",
+     "bytes": 673,
+     "sha256": "79deeb235414df2eea8162bc2fe5905cdc8ed18e4fbf85f5ba3c074f9fd4ef3a"
+    }
+   },
+   "ranked": [
+    {
+     "id": "a51d38fddc374f118f29dd58127b9732",
+     "journal_index": 98,
+     "validation": 0.1912,
+     "path": "logs/all_nodes/node_a51d38fd/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411/node_a51d38fd.csv",
+     "bytes": 6464,
+     "sha256": "7f616614adffedcedd25b1b019251312fbdb21e7024f4b052ac68483ac4a541c",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "94c4277d50ce4f51af66da202ab8a18c",
+     "journal_index": 58,
+     "validation": 0.1913,
+     "path": "logs/all_nodes/node_94c4277d/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411/node_94c4277d.csv",
+     "bytes": 6487,
+     "sha256": "c7d5806508c2acfb5e813834ba85f65c16c7bce8014d4432a10ef271ce4c0deb",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "d4204dc8cb4b4372856467fcfaa35d30",
+     "journal_index": 108,
+     "validation": 0.1988,
+     "path": "logs/all_nodes/node_d4204dc8/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411/node_d4204dc8.csv",
+     "bytes": 6482,
+     "sha256": "048feb48dc423c23aeb74cdfde2bc0353d0b5d75540f659a6b42fd30734016ce",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "8c5ee58ee92d4aa888adf8cdb1965121",
+     "journal_index": 118,
+     "validation": 0.1989,
+     "path": "logs/all_nodes/node_8c5ee58e/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411/node_8c5ee58e.csv",
+     "bytes": 6493,
+     "sha256": "9e55bd7aceab27465bdde01c0292d3e5677ef6b674cb2b5e8584bcfe4246ec43",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "f4c7f3beafcc46c4842d98515343505a",
+     "journal_index": 183,
+     "validation": 0.2025,
+     "path": "logs/all_nodes/node_f4c7f3be/submission.csv",
+     "file": "files/statoil-iceberg-classifier-challenge_e0aef3b3-e865-4188-a3df-612f605e5411/node_f4c7f3be.csv",
+     "bytes": 6474,
+     "sha256": "30ad78b0a51118b83c0386ff5ff89656cfa0ef9fa7f55c9f45fb25c0e14373b9",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "ventilator-pressure-prediction_13fffa7f-4669-42dd-b6a6-92ab4c69196d",
+   "task": "ventilator-pressure-prediction",
+   "maximize": false,
+   "journal_sha256": "c0daddbbf80da85aa84818f13bab49f555c153c221cec2d1f1f3981e3e186a09",
+   "nodes": 26,
+   "eligible": 3,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/ventilator-pressure-prediction_13fffa7f-4669-42dd-b6a6-92ab4c69196d/final_submission.csv",
+    "bytes": 7828134,
+    "sha256": "5eabe826ff9c8361d171966c5ac8b9ea87cc2ee095b19b033ac4aee424ada745"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/ventilator-pressure-prediction_13fffa7f-4669-42dd-b6a6-92ab4c69196d/node_info.txt",
+     "bytes": 1108,
+     "sha256": "3d7b3c3fe9ec700e63e820bdbf62b6eca39bfedfff9621a193b09a7f158e05de"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/ventilator-pressure-prediction_13fffa7f-4669-42dd-b6a6-92ab4c69196d/eval_output.json",
+     "bytes": 667,
+     "sha256": "ee105245f5f758294593a8fc502688229364eb8cf5eb777473ad1082edca95ca"
+    }
+   },
+   "ranked": [
+    {
+     "id": "f09a7fe3dce34ccf99cb5ae9eb7c7af2",
+     "journal_index": 25,
+     "validation": 0.2529,
+     "path": "logs/all_nodes/node_f09a7fe3/submission.csv",
+     "file": "files/ventilator-pressure-prediction_13fffa7f-4669-42dd-b6a6-92ab4c69196d/node_f09a7fe3.csv",
+     "bytes": 7828134,
+     "sha256": "5eabe826ff9c8361d171966c5ac8b9ea87cc2ee095b19b033ac4aee424ada745",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "383822d957a242ebb8890159c96c1b70",
+     "journal_index": 3,
+     "validation": 0.3193,
+     "path": "logs/all_nodes/node_383822d9/submission.csv",
+     "file": "files/ventilator-pressure-prediction_13fffa7f-4669-42dd-b6a6-92ab4c69196d/node_383822d9.csv",
+     "bytes": 7828884,
+     "sha256": "093998b411932552cc020a71144dc0dd05fcc2789a34c5ecfd823476ca57bb9e",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "825b8f33d3784af0808558c775c806e1",
+     "journal_index": 14,
+     "validation": 2.5348,
+     "path": "logs/all_nodes/node_825b8f33/submission.csv",
+     "file": "files/ventilator-pressure-prediction_13fffa7f-4669-42dd-b6a6-92ab4c69196d/node_825b8f33.csv",
+     "bytes": 9872881,
+     "sha256": "76346d958a0f43d9d67faae61ed21f3aa3c9427da56b7804ba2f117afc6b2c74",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "ventilator-pressure-prediction_3531e37e-07b2-404b-9ab2-3bcda5e67bfc",
+   "task": "ventilator-pressure-prediction",
+   "maximize": false,
+   "journal_sha256": "1c49f8b4f5a73e42e56abe3a61fd19b40a799fa6ecf4bec8dd22076a1d61be61",
+   "nodes": 69,
+   "eligible": 9,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/ventilator-pressure-prediction_3531e37e-07b2-404b-9ab2-3bcda5e67bfc/final_submission.csv",
+    "bytes": 9877242,
+    "sha256": "2129bfd8073fb212295372c8e9133e3b1bbbfbd93b1a81a913095eba24293f92"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/ventilator-pressure-prediction_3531e37e-07b2-404b-9ab2-3bcda5e67bfc/node_info.txt",
+     "bytes": 731,
+     "sha256": "c0330b881bc16a796fef70ad9c9b247da966918e7e3260b3888d091135707aba"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/ventilator-pressure-prediction_3531e37e-07b2-404b-9ab2-3bcda5e67bfc/eval_output.json",
+     "bytes": 668,
+     "sha256": "364bbfacda116e46c9e7d8bc7c6e53c7ad3b57d1212ad4800c2e155cbbe67ccc"
+    }
+   },
+   "ranked": [
+    {
+     "id": "8f13b6b8fcb545df98c64837e1e1e9f8",
+     "journal_index": 35,
+     "validation": 0.6520974564657451,
+     "path": "logs/all_nodes/node_8f13b6b8/submission.csv",
+     "file": "files/ventilator-pressure-prediction_3531e37e-07b2-404b-9ab2-3bcda5e67bfc/node_8f13b6b8.csv",
+     "bytes": 9877242,
+     "sha256": "2129bfd8073fb212295372c8e9133e3b1bbbfbd93b1a81a913095eba24293f92",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "126906883bb24e6fad7ec7a7cf1ff4bb",
+     "journal_index": 3,
+     "validation": 0.7319087259745046,
+     "path": "logs/all_nodes/node_12690688/submission.csv",
+     "file": "files/ventilator-pressure-prediction_3531e37e-07b2-404b-9ab2-3bcda5e67bfc/node_12690688.csv",
+     "bytes": 9879080,
+     "sha256": "9097ce476b99a8e8bb67f64403ff8cbc3b2e29d77772eb9b4fac04de81f43607",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "e1dace56fe974d68ac62ee8d1d4e6eff",
+     "journal_index": 27,
+     "validation": 0.7433266903245719,
+     "path": "logs/all_nodes/node_e1dace56/submission.csv",
+     "file": "files/ventilator-pressure-prediction_3531e37e-07b2-404b-9ab2-3bcda5e67bfc/node_e1dace56.csv",
+     "bytes": 9879088,
+     "sha256": "26eb3ac205e38fc8c5512d3e898c86a2c11fca053eeea0d3a6cee0bc518ff8e5",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "33ba2f975cf34f1888c1590fa69ae9e3",
+     "journal_index": 54,
+     "validation": 0.7836548657885483,
+     "path": "logs/all_nodes/node_33ba2f97/submission.csv",
+     "file": "files/ventilator-pressure-prediction_3531e37e-07b2-404b-9ab2-3bcda5e67bfc/node_33ba2f97.csv",
+     "bytes": 9874784,
+     "sha256": "aae16191ba7d0b2d932a01fdb2315a9c509125308254691a1ffbd22e663e46f0",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "3f01766e7f964d4a9f1733d4ed9fbb62",
+     "journal_index": 32,
+     "validation": 0.7891914953247705,
+     "path": "logs/all_nodes/node_3f01766e/submission.csv",
+     "file": "files/ventilator-pressure-prediction_3531e37e-07b2-404b-9ab2-3bcda5e67bfc/node_3f01766e.csv",
+     "bytes": 9879311,
+     "sha256": "c235d60b9df22deb2b66e1e806244e6be32c2093e7effb589d96d610292aec91",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  },
+  {
+   "run": "ventilator-pressure-prediction_6f6d4887-344c-4fd5-a24c-c75203f4fe2d",
+   "task": "ventilator-pressure-prediction",
+   "maximize": false,
+   "journal_sha256": "943164149dcea30e7d0d9f9ce97663757a8c2611d917120a2f927a139a485d8a",
+   "nodes": 73,
+   "eligible": 9,
+   "final": {
+    "path": "submission/submission.csv",
+    "file": "files/ventilator-pressure-prediction_6f6d4887-344c-4fd5-a24c-c75203f4fe2d/final_submission.csv",
+    "bytes": 9880824,
+    "sha256": "c130bb72b8afa4f03af3b48ffccdfdf5255f38d262480437ca5de31f28d9dd9a"
+   },
+   "extras": {
+    "node_info.txt": {
+     "path": "code/node_info.txt",
+     "file": "files/ventilator-pressure-prediction_6f6d4887-344c-4fd5-a24c-c75203f4fe2d/node_info.txt",
+     "bytes": 798,
+     "sha256": "cf6b4fc6e8d60c79f4726721f2cf20d18114d61076784ba3327651846b0c0c97"
+    },
+    "eval_output.json": {
+     "path": "submission/eval_output.json",
+     "file": "files/ventilator-pressure-prediction_6f6d4887-344c-4fd5-a24c-c75203f4fe2d/eval_output.json",
+     "bytes": 667,
+     "sha256": "b02cc1481a10fb5afb741b815af9a17251289edcf6f2511b34c62308c05ec8c8"
+    }
+   },
+   "ranked": [
+    {
+     "id": "adfee164d57345d2aac6b2ad9f4d8302",
+     "journal_index": 33,
+     "validation": 0.413699,
+     "path": "logs/all_nodes/node_adfee164/submission.csv",
+     "file": "files/ventilator-pressure-prediction_6f6d4887-344c-4fd5-a24c-c75203f4fe2d/node_adfee164.csv",
+     "bytes": 9880824,
+     "sha256": "c130bb72b8afa4f03af3b48ffccdfdf5255f38d262480437ca5de31f28d9dd9a",
+     "problem": null,
+     "same_as_final": true
+    },
+    {
+     "id": "8a2d27fc681047f980adefb06e61373a",
+     "journal_index": 32,
+     "validation": 0.416603,
+     "path": "logs/all_nodes/node_8a2d27fc/submission.csv",
+     "file": "files/ventilator-pressure-prediction_6f6d4887-344c-4fd5-a24c-c75203f4fe2d/node_8a2d27fc.csv",
+     "bytes": 9881005,
+     "sha256": "81c90b118527c93eada6c0760eaecd06576466a15950a0e6666ec7133d95f761",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "88287a0768914a678caf9dc02509c40a",
+     "journal_index": 57,
+     "validation": 0.422815,
+     "path": "logs/all_nodes/node_88287a07/submission.csv",
+     "file": "files/ventilator-pressure-prediction_6f6d4887-344c-4fd5-a24c-c75203f4fe2d/node_88287a07.csv",
+     "bytes": 9883476,
+     "sha256": "3f952e424f6efe454822557996a817389397064bc5486bff9049247a0a742803",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "2bf58780250d4f6585c697a5c8fcffb8",
+     "journal_index": 52,
+     "validation": 0.434856,
+     "path": "logs/all_nodes/node_2bf58780/submission.csv",
+     "file": "files/ventilator-pressure-prediction_6f6d4887-344c-4fd5-a24c-c75203f4fe2d/node_2bf58780.csv",
+     "bytes": 9880458,
+     "sha256": "3aca1a0f57ab31ab3abeff452ed55b004d22aea9e3fc950a0f4302ae397a84da",
+     "problem": null,
+     "same_as_final": false
+    },
+    {
+     "id": "15b237ce4f4b42308ed7890ba51e36e9",
+     "journal_index": 2,
+     "validation": 0.451921,
+     "path": "logs/all_nodes/node_15b237ce/submission.csv",
+     "file": "files/ventilator-pressure-prediction_6f6d4887-344c-4fd5-a24c-c75203f4fe2d/node_15b237ce.csv",
+     "bytes": 9881422,
+     "sha256": "7d42d38d6b3893e6a023df1aae4e921a3dc71520a3d936444304e6a3870f32e1",
+     "problem": null,
+     "same_as_final": false
+    }
+   ]
+  }
+ ],
+ "labels": {
+  "aerial-cactus-identification": {
+   "member": "data/aerial-cactus-identification/prepared/private/test.csv",
+   "offset": 151426329,
+   "compressed_bytes": 67339,
+   "crc32": "0ea8c1f5",
+   "sha256": "49b835b26ac6bae926fbd92ed508e8d9eb87989366b2cc76342b67ccde38b676",
+   "md5": "ebdb02d62dbaf60270a9b3a8617840af",
+   "mlebench_checksum_md5": "ebdb02d62dbaf60270a9b3a8617840af",
+   "mlebench_checksum_match": true
+  },
+  "histopathologic-cancer-detection": {
+   "member": "data/histopathologic-cancer-detection/prepared/private/answers.csv",
+   "offset": 6472554858,
+   "compressed_bytes": 1108101,
+   "crc32": "396f545d",
+   "sha256": "2e0898d6fc04fd3075e8f67eac50e50c6e4d8664c7fed9c1cc8855c1b19b1ed1",
+   "md5": "949d1acc553f3a04b89262f6e24e9fc7",
+   "mlebench_checksum_md5": "949d1acc553f3a04b89262f6e24e9fc7",
+   "mlebench_checksum_match": true
+  },
+  "stanford-covid-vaccine": {
+   "member": "data/stanford-covid-vaccine/prepared/private/test.csv",
+   "offset": 23942297321,
+   "compressed_bytes": 342490,
+   "crc32": "ae9e2834",
+   "sha256": "c94d12eead83ef96ced2daf7e68edbabc41404150d31c991ab967c79c87f019a",
+   "md5": "41f284c21e1f7e112f29e1d7b7c1fd73",
+   "mlebench_checksum_md5": "41f284c21e1f7e112f29e1d7b7c1fd73",
+   "mlebench_checksum_match": true
+  },
+  "statoil-iceberg-classifier-challenge": {
+   "member": "data/statoil-iceberg-classifier-challenge/prepared/private/test.csv",
+   "offset": 32313739822,
+   "compressed_bytes": 1839,
+   "crc32": "2d70f68d",
+   "sha256": "66f48e076d5a746f6bece64670b2585fe8d322a8ac1cc25df49c742c41606737",
+   "md5": "0b3eba8691a3cc72dcb7998baa672446",
+   "mlebench_checksum_md5": "0b3eba8691a3cc72dcb7998baa672446",
+   "mlebench_checksum_match": true
+  },
+  "ventilator-pressure-prediction": {
+   "member": "data/ventilator-pressure-prediction/prepared/private/test.csv",
+   "offset": 103563803,
+   "compressed_bytes": 10393739,
+   "crc32": "d06561dc",
+   "sha256": "4892efbed56c55a25a2fd02afcb73ab6a0c68c94279e97817563159cc88ccc51",
+   "md5": "ef4ebee21345154a7cdfbec0606db01a",
+   "mlebench_checksum_md5": "ef4ebee21345154a7cdfbec0606db01a",
+   "mlebench_checksum_match": true
+  }
+ },
+ "leaderboards": {
+  "aerial-cactus-identification": {
+   "sha256": "cdb280161eca63c9ab1f937dcfb715b710fd222afe4c65f13a763d64e4c48318",
+   "bytes": 63555,
+   "url": "https://media.githubusercontent.com/media/openai/mle-bench/main/mlebench/competitions/aerial-cactus-identification/leaderboard.csv"
+  },
+  "histopathologic-cancer-detection": {
+   "sha256": "6d98b168a42f292c67d800a8943b25de62abca9ca0d28921aab2dcdd9a798544",
+   "bytes": 59811,
+   "url": "https://media.githubusercontent.com/media/openai/mle-bench/main/mlebench/competitions/histopathologic-cancer-detection/leaderboard.csv"
+  },
+  "stanford-covid-vaccine": {
+   "sha256": "5c3700fe1f674aef5c506de558711174fe15b085860ce2d1563e4b119ed581c1",
+   "bytes": 88407,
+   "url": "https://media.githubusercontent.com/media/openai/mle-bench/main/mlebench/competitions/stanford-covid-vaccine/leaderboard.csv"
+  },
+  "statoil-iceberg-classifier-challenge": {
+   "sha256": "56a65da03a5a8f25d8609bcdaf584b0145f2b0211161c62f0c365ad9875bf63a",
+   "bytes": 179947,
+   "url": "https://media.githubusercontent.com/media/openai/mle-bench/main/mlebench/competitions/statoil-iceberg-classifier-challenge/leaderboard.csv"
+  },
+  "ventilator-pressure-prediction": {
+   "sha256": "aa45b4c1c8eb82d0f8b0bd58e2ccea7d7981623fcf171a5158782ee4d3cc3e4a",
+   "bytes": 135621,
+   "url": "https://media.githubusercontent.com/media/openai/mle-bench/main/mlebench/competitions/ventilator-pressure-prediction/leaderboard.csv"
+  }
+ },
+ "bytes_fetched": 211082290
+}

@@ -1,5 +1,7 @@
 # ML Agent 项目交接：ForeAgent / ForeCritic
 
+**2026-12-05（续）· 作者 15 次运行的终选融合回放：等权前三不进入在线。** [回放结果](../experiments/final-ensemble-author-runs-v1/README.md)先登记后运行，方案提交 `353b7df` 早于预测与标签下载。验证前三等权平均让 15 次运行中 12 次原生分改善（符号检验 p = 0.035；Stanford 平均 +3.1%、Statoil +1.4%），但五任务等权 Beat Ratio 差为 −0.0082，Histopathology 3 次中 2 次变差，未过推进条件。负值主要来自 Ventilator 一次运行：只有 3 个有效节点，第三名验证 MAE 2.53，融合后测试 MAE 由 0.271 升至 1.687。Statoil Beat Ratio +0.017；Stanford 已饱和，Cactus 处于并列区间。原提交的分数与 Beat Ratio 和作者记录 15/15 一致，grader 与独立复算一致。下载 211 MB，CPU 约 9 秒，API、GPU、训练为 0。[路线计划](免训练提分路线.md)已同步。下一步：批准同一版本 15 次 AIDE 运行的预测与 journal 下载（约 0.25 GB）后，先登记带门槛的融合规则（例如只合并验证误差不超过第一名某一倍数的节点），再在 CPU 上检验；吞吐与冒烟测试的零成本实现可同步开始。
+
 **2026-12-05 · 免训练提分路线与两项零 GPU 检查。** [三条路线的计划与排序](免训练提分路线.md)：终选融合最容易出效果，吞吐修复资源收益最大，冒烟测试与多执行随后。[执行记忆父节点参照回放](../experiments/memory-parent-replay-v1/README.md)先登记后运行，136 批上代码近邻 AUC 0.469（p = 0.61）、plan 近邻 0.482、增删行 0.503，均未过 0.55 门槛，停止记忆排序兄弟候选的在线投入。[吞吐审计](../experiments/throughput-audit-v1/README.md)（事后归档）显示 Stanford / Statoil 每次运行串行生成约 6.9 / 8.1 小时、执行约 1 小时；Cactus / Ventilator / Histopathology 执行约 8 小时，其中报错执行 1.3–3.1 小时且多在训练后；改进执行仅 19% 超过父节点。新增 API、GPU、训练、下载均为 0。下一步：批准约 0.25 GB 作者预测与标签下载后，在 CPU 上做 15 次作者运行的终选融合回放；吞吐与冒烟测试的零成本实现可同步开始。
 
 **2026-11-29 · 最终提交融合先导。** [两次历史运行对照](../experiments/final-top3-ensemble-v1/README.md)。按原验证分取前三份预测等权平均，Stanford 损失由 0.26640 降至 0.25458，Cactus AUC 由 0.99994 升至 0.99996，两题 Beat Ratio 均持平。零新增训练和 API，官方 grader 与独立复算一致。按冻结主指标停在先导阶段。下一步为保留该描述性结果，在线比较以事前确定的同题、同预算原版与修改版为准。
