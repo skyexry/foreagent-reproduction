@@ -43,11 +43,29 @@
 
 Stanford 标准运行中一次请求累计 13,491.88 秒，原因是 Mac 熄屏与 VPN 断连，属运行环境问题，已在原复现记录披露，不计入方法改进项。
 
+## 四、后半程的新最好在测试上是否成立（同日补记，描述性）
+
+用于判断“多跑”能否换来真实成绩。[脚本](late_gain.py) · [逐运行结果](late_gain.json)。取每次作者运行第 6 小时与结束时验证分最好的节点；两者都在 [C1 回放](../final-ensemble-author-runs-v1/README.md)已下载的验证前 5 名中时，用私榜计算测试分。
+
+| 任务 | 第 6 小时后无新最好 | 新最好在测试上更好 | 新最好在测试上更差 | 最终最好出现时间 |
+|---|---:|---|---|---|
+| Aerial Cactus | 3 | — | — | 0.9–1.1 h |
+| Histopathology | 1 | 2（0.9941→0.9971，0.9849→0.9912） | — | 3.9–11.7 h |
+| Stanford RNA | 0 | 1（0.2494→0.2432） | 1（0.2745→0.2750） | 6.8–8.1 h，另 1 次无法核对 |
+| Statoil Iceberg | 1 | 1（0.2363→0.2344） | 1（0.1750→0.1837） | 5.6–8.6 h |
+| Ventilator | 1 | 2（0.3440→0.2714，0.5332→0.5166） | — | 4.2–10.9 h |
+
+- Beat Ratio 还有空间的两个任务表现不同。Ventilator 3 次中 2 次在后半程找到测试上明显更好的方案，最晚一次在第 10.9 小时；这类执行受限任务多出可用执行时间，可能直接换来成绩。
+- Statoil 后半程的新最好在测试上一升一降：验证分从 0.238 降到 0.123 的那次，测试只好 0.002；验证只好 0.0001 的那次，测试变差 0.009。单纯加快生成未必换来成绩，验证分的可靠性同样是瓶颈。
+- Cactus 1 小时内到顶。节点在前 5 名之外时无法核对（Stanford 1 次）。样本小，只作排序参考。
+
 ## 复跑
 
 ```sh
 python3 -B experiments/throughput-audit-v1/audit.py \
   <cactus-original-12h-20261115/complete-records.tar.gz> <新输出 json>
 ```
+
+第四节另行复跑：`python -I experiments/throughput-audit-v1/late_gain.py <C1 缓存目录> <新输出 json>`，需要 C1 的下载缓存与装有 MLE-bench 依赖的 Python。
 
 journal 部分复用 `experiments/memory-parent-replay-v1/run.py` 的已校验加载器。Cactus 记录包位于本机交付目录，见 `experiments/online-cactus-v1/README.md` 的“完整记录”。CPU 运行，新增 API、GPU、训练、下载均为 0。
