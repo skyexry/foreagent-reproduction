@@ -1,6 +1,6 @@
 # 作者 15 次运行的终选融合回放
 
-**结论：按事前规则不推进到在线终选（C3）。** 把最终提交换成验证前三名的等权平均后，15 次运行中 12 次原生分改善（双侧符号检验 p = 0.035），但五任务等权 Beat Ratio 差为 **−0.0082**。负值几乎全部来自 Ventilator `13fffa7f`：该运行只有 3 个有效节点，第三名验证 MAE 2.53（前两名 0.25、0.32），融合后测试 MAE 由 0.271 升到 1.687。Histopathology 3 次中有 2 次原生分变差，也不满足推进条件。2026-12-05，先登记后运行（方案提交 `353b7df` 早于预测与标签下载及评分）。[事前方案](protocol.md) · [逐运行结果](results.json) · [冻结选择与文件哈希](selection.json) · [下载](collect.py) · [评分](replay.py)
+**结论：按事前规则不推进到在线终选（C3）。** 把最终提交换成验证前三名的等权平均后，15 次运行中 12 次原生分改善（双侧符号检验 p = 0.035），但五任务等权 Beat Ratio 差为 **−0.0082**。负值几乎全部来自 Ventilator `13fffa7f`：该运行只有 3 个有效节点，第三名验证 MAE 2.53（前两名 0.25、0.32），融合后测试 MAE 由 0.271 升到 1.687。Histopathology 3 次中有 2 次原生分变差，也不满足推进条件。2026-12-05，先登记后运行（方案提交 `353b7df` 早于预测与标签下载及评分）。[事前方案](protocol.md) · [逐运行结果](results.json) · [冻结选择与文件哈希](selection.json) · [下载](collect.py) · [评分](replay.py) · [事后上限](posthoc_ceiling.json)
 
 ## 结果
 
@@ -67,9 +67,18 @@ Ventilator 的平均相对变化由一次 −521% 和两次 +4.5%、+7.9% 组成
 
 只评价提交产物，不重跑 agent。5 个任务各 3 次作者运行，为公开发布的便利样本。验证分由各脚本自报。Beat Ratio 依赖固定 Kaggle 榜单。CPU 评分约 9 秒；下载 211 MB（用户 2026-12-05 批准）；API、GPU、训练均为 0。
 
-## 下一步的依据
+## 事后上限（看到结果后计算，不作检验）
 
-等权前三不进入 C3。带门槛的规则（例如只合并验证误差不超过第一名某一倍数的节点，或改用中位数）属于新实验，须在本数据之外检验：同一固定版本另有 15 次 AIDE 运行，任务相同，清单显示保存了逐节点预测（其中 3 次只有 1 份唯一预测），连同 journal 估计下载约 0.25 GB。
+为判断带门槛规则是否值得在新数据上单独检验，在同一批 15 次运行上扫描门槛：只合并验证误差（AUC 取 1 − AUC）不超过第一名 τ 倍的节点，第一名总保留，k ∈ {2, 3, 5}，τ 从 1.02 到不设门槛。[脚本](posthoc_ceiling.py) · [全部结果](posthoc_ceiling.json)
+
+| 规则 | 五任务等权 Beat Ratio 差 | 原生分改善 / 变差 |
+|---|---:|---:|
+| 不设门槛（即登记的主臂） | −0.0082 | 12 / 3 |
+| k = 3，τ = 1.05–2.0 | +0.0031 至 +0.0042 | 7–10 / 0–2 |
+| 事后最优：k = 3，τ = 1.2 | +0.0042 | 8 / 0 |
+| 验证前 5 名中事后挑测试最好的单个节点（不可实现） | +0.0044 | 7 / 0 |
+
+Beat Ratio 能动的只有 Statoil 与 Ventilator：Stanford 已为 1.000，Cactus 停在并列区间 0.8771，Histopathology 在 0.992–0.993。即使事后挑门槛，终选融合在这 5 个任务上也只带来约 +0.004，与事后挑最好单节点的上限相当，换到新样本只会更小。同一版本的 15 次 AIDE 运行（3 次只有 1 份唯一预测）很难检出这么小的效应，因此 **C1b 暂缓**。带门槛融合留作以后在线对照的零成本消融臂，不单独验证。
 
 ## 复跑
 
@@ -78,6 +87,7 @@ py=<装有 MLE-bench 依赖的 Python：py7zr、scikit-learn ≥ 1.5、pandas �
 cache=downloads/final-ensemble-author-runs-v1   # git 忽略目录
 $py -I experiments/final-ensemble-author-runs-v1/collect.py "$cache"
 $py -I experiments/final-ensemble-author-runs-v1/replay.py "$cache" <新输出 json>
+$py -I experiments/final-ensemble-author-runs-v1/posthoc_ceiling.py "$cache" <新输出 json>   # 事后上限
 ```
 
 本次环境为 Python 3.11.5、scikit-learn 1.9.1、pandas 2.3.3、NumPy 2.4.6、SciPy 1.17.1。下载程序先尝试作者仓库的榜单地址（2026-12-05 返回 404），随后改用 openai/mle-bench 的同一文件，哈希一致。`selection.json` 记录了每个下载文件的来源路径与 SHA-256，评分前会逐一重新核对。

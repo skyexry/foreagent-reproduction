@@ -1,0 +1,436 @@
+{
+ "note": "post hoc, in-sample; not a test",
+ "grid": [
+  {
+   "k": 2,
+   "tau": 1.02,
+   "task_macro_beat_ratio_delta": -0.013240432894943439,
+   "per_task": {
+    "aerial-cactus-identification": -0.08299208299208298,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.014614614614614663,
+    "ventilator-pressure-prediction": 0.002175303902751132
+   },
+   "runs_improved": 5,
+   "runs_worse": 2
+  },
+  {
+   "k": 2,
+   "tau": 1.05,
+   "task_macro_beat_ratio_delta": -0.013240432894943439,
+   "per_task": {
+    "aerial-cactus-identification": -0.08299208299208298,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.014614614614614663,
+    "ventilator-pressure-prediction": 0.002175303902751132
+   },
+   "runs_improved": 5,
+   "runs_worse": 2
+  },
+  {
+   "k": 2,
+   "tau": 1.1,
+   "task_macro_beat_ratio_delta": -0.013240432894943439,
+   "per_task": {
+    "aerial-cactus-identification": -0.08299208299208298,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.014614614614614663,
+    "ventilator-pressure-prediction": 0.002175303902751132
+   },
+   "runs_improved": 5,
+   "runs_worse": 2
+  },
+  {
+   "k": 2,
+   "tau": 1.2,
+   "task_macro_beat_ratio_delta": -0.012984514788737422,
+   "per_task": {
+    "aerial-cactus-identification": -0.08299208299208298,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.014614614614614663,
+    "ventilator-pressure-prediction": 0.0034548944337812007
+   },
+   "runs_improved": 6,
+   "runs_worse": 2
+  },
+  {
+   "k": 2,
+   "tau": 1.3,
+   "task_macro_beat_ratio_delta": -0.014019138664052277,
+   "per_task": {
+    "aerial-cactus-identification": -0.08299208299208298,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.012512512512512564,
+    "ventilator-pressure-prediction": 0.0003838771593090244
+   },
+   "runs_improved": 6,
+   "runs_worse": 4
+  },
+  {
+   "k": 2,
+   "tau": 1.5,
+   "task_macro_beat_ratio_delta": -0.014019138664052277,
+   "per_task": {
+    "aerial-cactus-identification": -0.08299208299208298,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.012512512512512564,
+    "ventilator-pressure-prediction": 0.0003838771593090244
+   },
+   "runs_improved": 7,
+   "runs_worse": 4
+  },
+  {
+   "k": 2,
+   "tau": 2.0,
+   "task_macro_beat_ratio_delta": -0.014019138664052277,
+   "per_task": {
+    "aerial-cactus-identification": -0.08299208299208298,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.012512512512512564,
+    "ventilator-pressure-prediction": 0.0003838771593090244
+   },
+   "runs_improved": 7,
+   "runs_worse": 4
+  },
+  {
+   "k": 2,
+   "tau": 3.0,
+   "task_macro_beat_ratio_delta": -0.014019138664052277,
+   "per_task": {
+    "aerial-cactus-identification": -0.08299208299208298,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.012512512512512564,
+    "ventilator-pressure-prediction": 0.0003838771593090244
+   },
+   "runs_improved": 7,
+   "runs_worse": 6
+  },
+  {
+   "k": 2,
+   "tau": null,
+   "task_macro_beat_ratio_delta": -0.014019138664052277,
+   "per_task": {
+    "aerial-cactus-identification": -0.08299208299208298,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.012512512512512564,
+    "ventilator-pressure-prediction": 0.0003838771593090244
+   },
+   "runs_improved": 8,
+   "runs_worse": 7
+  },
+  {
+   "k": 3,
+   "tau": 1.02,
+   "task_macro_beat_ratio_delta": 0.0033579837034731588,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.014614614614614663,
+    "ventilator-pressure-prediction": 0.002175303902751132
+   },
+   "runs_improved": 6,
+   "runs_worse": 1
+  },
+  {
+   "k": 3,
+   "tau": 1.05,
+   "task_macro_beat_ratio_delta": 0.003734021929799284,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.01521521521521522,
+    "ventilator-pressure-prediction": 0.0034548944337812007
+   },
+   "runs_improved": 7,
+   "runs_worse": 0
+  },
+  {
+   "k": 3,
+   "tau": 1.1,
+   "task_macro_beat_ratio_delta": 0.003734021929799284,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.01521521521521522,
+    "ventilator-pressure-prediction": 0.0034548944337812007
+   },
+   "runs_improved": 7,
+   "runs_worse": 0
+  },
+  {
+   "k": 3,
+   "tau": 1.2,
+   "task_macro_beat_ratio_delta": 0.004169082710349507,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.01521521521521522,
+    "ventilator-pressure-prediction": 0.0056301983365323145
+   },
+   "runs_improved": 8,
+   "runs_worse": 0
+  },
+  {
+   "k": 3,
+   "tau": 1.3,
+   "task_macro_beat_ratio_delta": 0.0031344588350346514,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.01311311311311312,
+    "ventilator-pressure-prediction": 0.0025591810620601376
+   },
+   "runs_improved": 8,
+   "runs_worse": 2
+  },
+  {
+   "k": 3,
+   "tau": 1.5,
+   "task_macro_beat_ratio_delta": 0.003835159535735352,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.01661661661661662,
+    "ventilator-pressure-prediction": 0.0025591810620601376
+   },
+   "runs_improved": 10,
+   "runs_worse": 1
+  },
+  {
+   "k": 3,
+   "tau": 2.0,
+   "task_macro_beat_ratio_delta": 0.003835159535735352,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.01661661661661662,
+    "ventilator-pressure-prediction": 0.0025591810620601376
+   },
+   "runs_improved": 10,
+   "runs_worse": 1
+  },
+  {
+   "k": 3,
+   "tau": 3.0,
+   "task_macro_beat_ratio_delta": 0.003835159535735352,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.01661661661661662,
+    "ventilator-pressure-prediction": 0.0025591810620601376
+   },
+   "runs_improved": 10,
+   "runs_worse": 3
+  },
+  {
+   "k": 3,
+   "tau": null,
+   "task_macro_beat_ratio_delta": -0.00821858326656791,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.01661661661661662,
+    "ventilator-pressure-prediction": -0.05770953294945617
+   },
+   "runs_improved": 12,
+   "runs_worse": 3
+  },
+  {
+   "k": 5,
+   "tau": 1.02,
+   "task_macro_beat_ratio_delta": 0.0033579837034731588,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.014614614614614663,
+    "ventilator-pressure-prediction": 0.002175303902751132
+   },
+   "runs_improved": 6,
+   "runs_worse": 1
+  },
+  {
+   "k": 5,
+   "tau": 1.05,
+   "task_macro_beat_ratio_delta": 0.0031134013091786723,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.012112112112112161,
+    "ventilator-pressure-prediction": 0.0034548944337812007
+   },
+   "runs_improved": 7,
+   "runs_worse": 0
+  },
+  {
+   "k": 5,
+   "tau": 1.1,
+   "task_macro_beat_ratio_delta": 0.0016932095243035812,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.003603603603603641,
+    "ventilator-pressure-prediction": 0.004862444017914265
+   },
+   "runs_improved": 6,
+   "runs_worse": 1
+  },
+  {
+   "k": 5,
+   "tau": 1.2,
+   "task_macro_beat_ratio_delta": 0.002128270304853804,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.003603603603603641,
+    "ventilator-pressure-prediction": 0.007037747920665379
+   },
+   "runs_improved": 7,
+   "runs_worse": 1
+  },
+  {
+   "k": 5,
+   "tau": 1.3,
+   "task_macro_beat_ratio_delta": 0.0009656873764359419,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.0015015015015015416,
+    "ventilator-pressure-prediction": 0.003326935380678168
+   },
+   "runs_improved": 7,
+   "runs_worse": 3
+  },
+  {
+   "k": 5,
+   "tau": 1.5,
+   "task_macro_beat_ratio_delta": 0.0016663880771366417,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.0050050050050050405,
+    "ventilator-pressure-prediction": 0.003326935380678168
+   },
+   "runs_improved": 9,
+   "runs_worse": 2
+  },
+  {
+   "k": 5,
+   "tau": 2.0,
+   "task_macro_beat_ratio_delta": 0.002347068757817324,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.008408408408408452,
+    "ventilator-pressure-prediction": 0.003326935380678168
+   },
+   "runs_improved": 9,
+   "runs_worse": 2
+  },
+  {
+   "k": 5,
+   "tau": 3.0,
+   "task_macro_beat_ratio_delta": 0.002347068757817324,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.008408408408408452,
+    "ventilator-pressure-prediction": 0.003326935380678168
+   },
+   "runs_improved": 9,
+   "runs_worse": 4
+  },
+  {
+   "k": 5,
+   "tau": null,
+   "task_macro_beat_ratio_delta": -0.009706674044485938,
+   "per_task": {
+    "aerial-cactus-identification": 0.0,
+    "histopathologic-cancer-detection": 0.0,
+    "stanford-covid-vaccine": 0.0,
+    "statoil-iceberg-classifier-challenge": 0.008408408408408452,
+    "ventilator-pressure-prediction": -0.05694177863083814
+   },
+   "runs_improved": 11,
+   "runs_worse": 4
+  }
+ ],
+ "best_guarded": {
+  "k": 3,
+  "tau": 1.2,
+  "task_macro_beat_ratio_delta": 0.004169082710349507,
+  "per_task": {
+   "aerial-cactus-identification": 0.0,
+   "histopathologic-cancer-detection": 0.0,
+   "stanford-covid-vaccine": 0.0,
+   "statoil-iceberg-classifier-challenge": 0.01521521521521522,
+   "ventilator-pressure-prediction": 0.0056301983365323145
+  },
+  "runs_improved": 8,
+  "runs_worse": 0
+ },
+ "oracle_best_single_of_top5": {
+  "task_macro_beat_ratio_delta": 0.004352375408037597,
+  "per_task": {
+   "aerial-cactus-identification": 0.0,
+   "histopathologic-cancer-detection": 0.0,
+   "stanford-covid-vaccine": 0.0,
+   "statoil-iceberg-classifier-challenge": 0.018818818818818823,
+   "ventilator-pressure-prediction": 0.0029430582213691623
+  },
+  "runs_improved": 7,
+  "runs_worse": 0
+ },
+ "original_beat_ratio": {
+  "aerial-cactus-identification": [
+   0.8771498771498771,
+   0.8771498771498771,
+   0.8771498771498771
+  ],
+  "histopathologic-cancer-detection": [
+   0.9921671018276762,
+   0.9930374238468234,
+   0.9921671018276762
+  ],
+  "stanford-covid-vaccine": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "statoil-iceberg-classifier-challenge": [
+   0.606006006006006,
+   0.3768768768768769,
+   0.6102102102102102
+  ],
+  "ventilator-pressure-prediction": [
+   0.3566218809980806,
+   0.24606525911708255,
+   0.2836852207293666
+  ]
+ }
+}
