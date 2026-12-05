@@ -1,0 +1,69 @@
+--- C0/agent.py
++++ A3/agent.py
+@@ -26,6 +26,42 @@
+ import torch  # Ensure PyTorch is installed for GPU detection
+ 
+ logger = logging.getLogger("aide")
++
++
++def finite_metric(value):
++    """A finite int or float metric as float; bool, strings, None and NaN/inf become None."""
++    import math
++    if isinstance(value, bool) or not isinstance(value, (int, float)):
++        return None
++    value = float(value)
++    return value if math.isfinite(value) else None
++
++
++def usable_cpu_cores(cgroup_root="/sys/fs/cgroup"):
++    """CPUs this process may use: the affinity mask, capped by a cgroup v2 or v1 CPU quota."""
++    try:
++        cores = len(os.sched_getaffinity(0))
++    except (AttributeError, OSError):
++        cores = os.cpu_count() or 1
++    root = Path(cgroup_root)
++    quota = None
++    try:
++        fields = (root / "cpu.max").read_text().split()
++        if fields[0] != "max":
++            quota = int(fields[0]) / int(fields[1])
++    except (OSError, ValueError, IndexError, ZeroDivisionError):
++        for folder in ("cpu", "cpu,cpuacct"):
++            try:
++                q = int((root / folder / "cpu.cfs_quota_us").read_text())
++                p = int((root / folder / "cpu.cfs_period_us").read_text())
++            except (OSError, ValueError):
++                continue
++            if q > 0 and p > 0:
++                quota = q / p
++            break
++    if quota is not None:
++        cores = min(cores, max(1, int(quota)))
++    return max(1, cores)
+ 
+ 
+ def format_time(time_in_sec: int):
+@@ -176,9 +212,9 @@
+             else "No GPU is available; computations will be performed on the CPU."
+         )
+ 
+-        # Limit CPU core usage to 1/6 of total cores
++        # Limit CPU core usage to 1/6 of total cores, capped by the cores this process may use
+         total_cores = multiprocessing.cpu_count()
+-        max_cores = max(1, total_cores // 6)
++        max_cores = max(1, min(total_cores // 6, usable_cpu_cores()))
+         cpu_message = (
+             f"Use multiple CPU cores for computations, but limit the number of cores to {max_cores}."
+         )
+@@ -838,9 +874,8 @@
+         
+         logger.info(f"Verification results:\n\n{response}\n\n")
+ 
+-        # if the metric isn't a float then fill the metric with the worst metric
+-        if not isinstance(response.get("metric", None), float):
+-            response["metric"] = None
++        # a finite int or float metric is kept (as float); anything else counts as missing
++        response["metric"] = finite_metric(response.get("metric", None))
+ 
+         # do an extra check, to catch cases where judge fails
+         has_csv_submission = (

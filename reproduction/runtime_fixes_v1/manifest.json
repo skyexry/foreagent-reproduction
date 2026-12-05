@@ -1,0 +1,13 @@
+{
+  "base": "reproduction/clean_ranking_v1 (C0) overlay agent.py",
+  "base_sha256": "1bf7bd1741c46ba313f62ac45e49a12122ce6658caff850561869e1e92274b9f",
+  "c0_manifest_sha256": "e65884aa37a87c2c971b8d1892a09bcd5a3b1a1a647c5d3f349cd34350f76305",
+  "overlay_sha256": {
+    "agent.py": "a489d09c0e921cefdb58318f4062183c1c9371fa9d53ba184ba1857f5159d818"
+  },
+  "changes": [
+    "feedback metric: keep finite int or float as float; bool, strings, NaN/inf count as missing",
+    "hardware hint: min(visible cores // 6, affinity and cgroup v2/v1 CPU quota), at least 1"
+  ],
+  "scope": "A-3 correctness fixes only; unit-tested offline, not yet exercised in an online run."
+}

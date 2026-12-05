@@ -19,6 +19,8 @@
 - Cactus、Ventilator、Histopathology 是 **执行受限**：执行约 8 小时，其中 1.3–3.1 小时属于最终报错的执行。
 - 全部 148 次改进执行中 28 次超过父节点（19%）。
 
+**2026-12-05 补注（事后）：** 上表按 journal `exec_time` 统计。Ventilator `13fffa7f` 有 7 次执行在 journal 中记为 0 秒：1 次运行 3.57 小时后 REPL 子进程退出，随后 6 次启动失败。上表因此漏计 3.59 小时。按日志时长计，Ventilator 执行为 8.97 小时/次，其中报错执行 3.47 小时/次。见[执行容量模拟](../execution-capacity-sim-v1/README.md)。
+
 ## 二、执行受限任务里的长时间报错
 
 运行超过 1 分钟才报错的执行：Cactus 7 次共 9.36 小时，Histopathology 2 次共 3.71 小时，Ventilator 13 次共 6.81 小时（三任务各 3 次运行合计）。多数报错发生在训练完成之后，例如：

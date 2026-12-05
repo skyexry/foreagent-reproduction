@@ -1,0 +1,1420 @@
+{
+ "experiment": "execution-capacity-sim-v1",
+ "protocol_commit": "2508d36",
+ "defaults": {
+  "p": 0.6,
+  "f": 0.1,
+  "sigma": 1.25
+ },
+ "grid_axes": {
+  "p": [
+   0.4,
+   0.6,
+   0.8
+  ],
+  "f": [
+   0.05,
+   0.1,
+   0.2
+  ],
+  "sigma": [
+   1.0,
+   1.25,
+   1.5
+  ]
+ },
+ "smoke_seconds": 120.0,
+ "gates": {
+  "G1": {
+   "metric": "Ventilator V1+V2 rate ratio",
+   "value": 1.1492,
+   "threshold": 1.25,
+   "passed": false
+  },
+  "G2": {
+   "metric": "Ventilator V1+V2+V3 rate ratio, sigma=1.25",
+   "value": 1.4771,
+   "threshold": 1.5,
+   "passed": false
+  },
+  "reassess": {
+   "metric": "Ventilator V1+V2+V3 rate ratio, sigma=1.0",
+   "value": 1.6107,
+   "threshold": 1.5,
+   "triggered": false
+  }
+ },
+ "per_task": {
+  "aerial-cactus-identification": {
+   "V1": {
+    "rate_ratio": 1.117,
+    "time_ratio": 1.2411,
+    "successes_per_12h_base": 7.8852,
+    "successes_per_12h_new": 8.8074,
+    "v2_valid_pairs": 0
+   },
+   "V2": {
+    "rate_ratio": 1.1702,
+    "time_ratio": 1.1702,
+    "successes_per_12h_base": 7.8852,
+    "successes_per_12h_new": 9.2275,
+    "v2_valid_pairs": 10
+   },
+   "V3": {
+    "rate_ratio": 1.1174,
+    "time_ratio": 0.7706,
+    "successes_per_12h_base": 7.8852,
+    "successes_per_12h_new": 8.8108,
+    "v2_valid_pairs": 0
+   },
+   "V4": {
+    "rate_ratio": 1.1404,
+    "time_ratio": 1.1404,
+    "successes_per_12h_base": 7.8852,
+    "successes_per_12h_new": 8.992,
+    "v2_valid_pairs": 0
+   },
+   "V1+V2": {
+    "rate_ratio": 1.3437,
+    "time_ratio": 1.493,
+    "successes_per_12h_base": 7.8852,
+    "successes_per_12h_new": 10.5951,
+    "v2_valid_pairs": 10
+   },
+   "V1+V2+V3": {
+    "rate_ratio": 1.4023,
+    "time_ratio": 1.0746,
+    "successes_per_12h_base": 7.8852,
+    "successes_per_12h_new": 11.0577,
+    "v2_valid_pairs": 10
+   },
+   "V1+V2+V3+V4": {
+    "rate_ratio": 1.458,
+    "time_ratio": 1.1173,
+    "successes_per_12h_base": 7.8852,
+    "successes_per_12h_new": 11.4967,
+    "v2_valid_pairs": 10
+   },
+   "V2+V4": {
+    "rate_ratio": 1.2372,
+    "time_ratio": 1.2372,
+    "successes_per_12h_base": 7.8852,
+    "successes_per_12h_new": 9.7554,
+    "v2_valid_pairs": 10
+   }
+  },
+  "histopathologic-cancer-detection": {
+   "V1": {
+    "rate_ratio": 1.0483,
+    "time_ratio": 1.1648,
+    "successes_per_12h_base": 3.679,
+    "successes_per_12h_new": 3.8566,
+    "v2_valid_pairs": 0
+   },
+   "V2": {
+    "rate_ratio": 1.0,
+    "time_ratio": 1.0,
+    "successes_per_12h_base": 3.679,
+    "successes_per_12h_new": 3.679,
+    "v2_valid_pairs": 0
+   },
+   "V3": {
+    "rate_ratio": 0.916,
+    "time_ratio": 0.8143,
+    "successes_per_12h_base": 3.679,
+    "successes_per_12h_new": 3.3702,
+    "v2_valid_pairs": 0
+   },
+   "V4": {
+    "rate_ratio": 1.0274,
+    "time_ratio": 1.0274,
+    "successes_per_12h_base": 3.679,
+    "successes_per_12h_new": 3.7797,
+    "v2_valid_pairs": 0
+   },
+   "V1+V2": {
+    "rate_ratio": 1.0483,
+    "time_ratio": 1.1648,
+    "successes_per_12h_base": 3.679,
+    "successes_per_12h_new": 3.8566,
+    "v2_valid_pairs": 0
+   },
+   "V1+V2+V3": {
+    "rate_ratio": 0.9369,
+    "time_ratio": 0.9254,
+    "successes_per_12h_base": 3.679,
+    "successes_per_12h_new": 3.447,
+    "v2_valid_pairs": 0
+   },
+   "V1+V2+V3+V4": {
+    "rate_ratio": 0.9606,
+    "time_ratio": 0.9488,
+    "successes_per_12h_base": 3.679,
+    "successes_per_12h_new": 3.5342,
+    "v2_valid_pairs": 0
+   },
+   "V2+V4": {
+    "rate_ratio": 1.0274,
+    "time_ratio": 1.0274,
+    "successes_per_12h_base": 3.679,
+    "successes_per_12h_new": 3.7797,
+    "v2_valid_pairs": 0
+   }
+  },
+  "stanford-covid-vaccine": {
+   "V1": {
+    "rate_ratio": 0.8506,
+    "time_ratio": 0.9451,
+    "successes_per_12h_base": 19.8771,
+    "successes_per_12h_new": 16.9066,
+    "v2_valid_pairs": 0
+   },
+   "V2": {
+    "rate_ratio": 1.0522,
+    "time_ratio": 1.0522,
+    "successes_per_12h_base": 19.8771,
+    "successes_per_12h_new": 20.9138,
+    "v2_valid_pairs": 28
+   },
+   "V3": {
+    "rate_ratio": 1.4731,
+    "time_ratio": 0.9234,
+    "successes_per_12h_base": 19.8771,
+    "successes_per_12h_new": 29.2808,
+    "v2_valid_pairs": 0
+   },
+   "V4": {
+    "rate_ratio": 2.0276,
+    "time_ratio": 2.0276,
+    "successes_per_12h_base": 19.8771,
+    "successes_per_12h_new": 40.3032,
+    "v2_valid_pairs": 0
+   },
+   "V1+V2": {
+    "rate_ratio": 0.9142,
+    "time_ratio": 1.0158,
+    "successes_per_12h_base": 19.8771,
+    "successes_per_12h_new": 18.1716,
+    "v2_valid_pairs": 28
+   },
+   "V1+V2+V3": {
+    "rate_ratio": 1.3546,
+    "time_ratio": 0.9435,
+    "successes_per_12h_base": 19.8771,
+    "successes_per_12h_new": 26.9263,
+    "v2_valid_pairs": 28
+   },
+   "V1+V2+V3+V4": {
+    "rate_ratio": 2.5022,
+    "time_ratio": 1.7427,
+    "successes_per_12h_base": 19.8771,
+    "successes_per_12h_new": 49.7361,
+    "v2_valid_pairs": 28
+   },
+   "V2+V4": {
+    "rate_ratio": 2.212,
+    "time_ratio": 2.212,
+    "successes_per_12h_base": 19.8771,
+    "successes_per_12h_new": 43.9675,
+    "v2_valid_pairs": 28
+   }
+  },
+  "statoil-iceberg-classifier-challenge": {
+   "V1": {
+    "rate_ratio": 0.8395,
+    "time_ratio": 0.9328,
+    "successes_per_12h_base": 23.7546,
+    "successes_per_12h_new": 19.9425,
+    "v2_valid_pairs": 0
+   },
+   "V2": {
+    "rate_ratio": 1.0621,
+    "time_ratio": 1.0621,
+    "successes_per_12h_base": 23.7546,
+    "successes_per_12h_new": 25.2305,
+    "v2_valid_pairs": 46
+   },
+   "V3": {
+    "rate_ratio": 1.6258,
+    "time_ratio": 0.9697,
+    "successes_per_12h_base": 23.7546,
+    "successes_per_12h_new": 38.6193,
+    "v2_valid_pairs": 0
+   },
+   "V4": {
+    "rate_ratio": 2.1661,
+    "time_ratio": 2.1661,
+    "successes_per_12h_base": 23.7546,
+    "successes_per_12h_new": 51.4539,
+    "v2_valid_pairs": 0
+   },
+   "V1+V2": {
+    "rate_ratio": 0.9236,
+    "time_ratio": 1.0262,
+    "successes_per_12h_base": 23.7546,
+    "successes_per_12h_new": 21.9398,
+    "v2_valid_pairs": 46
+   },
+   "V1+V2+V3": {
+    "rate_ratio": 1.4845,
+    "time_ratio": 0.9838,
+    "successes_per_12h_base": 23.7546,
+    "successes_per_12h_new": 35.2631,
+    "v2_valid_pairs": 46
+   },
+   "V1+V2+V3+V4": {
+    "rate_ratio": 3.1522,
+    "time_ratio": 2.0891,
+    "successes_per_12h_base": 23.7546,
+    "successes_per_12h_new": 74.8804,
+    "v2_valid_pairs": 46
+   },
+   "V2+V4": {
+    "rate_ratio": 2.477,
+    "time_ratio": 2.477,
+    "successes_per_12h_base": 23.7546,
+    "successes_per_12h_new": 58.8409,
+    "v2_valid_pairs": 46
+   }
+  },
+  "ventilator-pressure-prediction": {
+   "V1": {
+    "rate_ratio": 1.0397,
+    "time_ratio": 1.1552,
+    "successes_per_12h_base": 7.8,
+    "successes_per_12h_new": 8.1097,
+    "v2_valid_pairs": 0
+   },
+   "V2": {
+    "rate_ratio": 1.0977,
+    "time_ratio": 1.0977,
+    "successes_per_12h_base": 7.8,
+    "successes_per_12h_new": 8.5617,
+    "v2_valid_pairs": 9
+   },
+   "V3": {
+    "rate_ratio": 1.3603,
+    "time_ratio": 0.9215,
+    "successes_per_12h_base": 7.8,
+    "successes_per_12h_new": 10.6103,
+    "v2_valid_pairs": 0
+   },
+   "V4": {
+    "rate_ratio": 1.0982,
+    "time_ratio": 1.0982,
+    "successes_per_12h_base": 7.8,
+    "successes_per_12h_new": 8.5662,
+    "v2_valid_pairs": 0
+   },
+   "V1+V2": {
+    "rate_ratio": 1.1492,
+    "time_ratio": 1.2769,
+    "successes_per_12h_base": 7.8,
+    "successes_per_12h_new": 8.964,
+    "v2_valid_pairs": 9
+   },
+   "V1+V2+V3": {
+    "rate_ratio": 1.4771,
+    "time_ratio": 1.1118,
+    "successes_per_12h_base": 7.8,
+    "successes_per_12h_new": 11.5213,
+    "v2_valid_pairs": 9
+   },
+   "V1+V2+V3+V4": {
+    "rate_ratio": 1.5523,
+    "time_ratio": 1.1684,
+    "successes_per_12h_base": 7.8,
+    "successes_per_12h_new": 12.1077,
+    "v2_valid_pairs": 9
+   },
+   "V2+V4": {
+    "rate_ratio": 1.1404,
+    "time_ratio": 1.1404,
+    "successes_per_12h_base": 7.8,
+    "successes_per_12h_new": 8.8953,
+    "v2_valid_pairs": 9
+   }
+  }
+ },
+ "grid_v1_v2_v3": {
+  "aerial-cactus-identification": [
+   {
+    "p": 0.4,
+    "f": 0.05,
+    "sigma": 1.0,
+    "rate_ratio": 1.5383
+   },
+   {
+    "p": 0.4,
+    "f": 0.05,
+    "sigma": 1.25,
+    "rate_ratio": 1.3441
+   },
+   {
+    "p": 0.4,
+    "f": 0.05,
+    "sigma": 1.5,
+    "rate_ratio": 1.1897
+   },
+   {
+    "p": 0.4,
+    "f": 0.1,
+    "sigma": 1.0,
+    "rate_ratio": 1.4852
+   },
+   {
+    "p": 0.4,
+    "f": 0.1,
+    "sigma": 1.25,
+    "rate_ratio": 1.299
+   },
+   {
+    "p": 0.4,
+    "f": 0.1,
+    "sigma": 1.5,
+    "rate_ratio": 1.1505
+   },
+   {
+    "p": 0.4,
+    "f": 0.2,
+    "sigma": 1.0,
+    "rate_ratio": 1.3751
+   },
+   {
+    "p": 0.4,
+    "f": 0.2,
+    "sigma": 1.25,
+    "rate_ratio": 1.2054
+   },
+   {
+    "p": 0.4,
+    "f": 0.2,
+    "sigma": 1.5,
+    "rate_ratio": 1.0695
+   },
+   {
+    "p": 0.6,
+    "f": 0.05,
+    "sigma": 1.0,
+    "rate_ratio": 1.6606
+   },
+   {
+    "p": 0.6,
+    "f": 0.05,
+    "sigma": 1.25,
+    "rate_ratio": 1.448
+   },
+   {
+    "p": 0.6,
+    "f": 0.05,
+    "sigma": 1.5,
+    "rate_ratio": 1.2787
+   },
+   {
+    "p": 0.6,
+    "f": 0.1,
+    "sigma": 1.0,
+    "rate_ratio": 1.6066
+   },
+   {
+    "p": 0.6,
+    "f": 0.1,
+    "sigma": 1.25,
+    "rate_ratio": 1.4023
+   },
+   {
+    "p": 0.6,
+    "f": 0.1,
+    "sigma": 1.5,
+    "rate_ratio": 1.2393
+   },
+   {
+    "p": 0.6,
+    "f": 0.2,
+    "sigma": 1.0,
+    "rate_ratio": 1.4941
+   },
+   {
+    "p": 0.6,
+    "f": 0.2,
+    "sigma": 1.25,
+    "rate_ratio": 1.3074
+   },
+   {
+    "p": 0.6,
+    "f": 0.2,
+    "sigma": 1.5,
+    "rate_ratio": 1.1577
+   },
+   {
+    "p": 0.8,
+    "f": 0.05,
+    "sigma": 1.0,
+    "rate_ratio": 1.8132
+   },
+   {
+    "p": 0.8,
+    "f": 0.05,
+    "sigma": 1.25,
+    "rate_ratio": 1.578
+   },
+   {
+    "p": 0.8,
+    "f": 0.05,
+    "sigma": 1.5,
+    "rate_ratio": 1.3901
+   },
+   {
+    "p": 0.8,
+    "f": 0.1,
+    "sigma": 1.0,
+    "rate_ratio": 1.7586
+   },
+   {
+    "p": 0.8,
+    "f": 0.1,
+    "sigma": 1.25,
+    "rate_ratio": 1.5321
+   },
+   {
+    "p": 0.8,
+    "f": 0.1,
+    "sigma": 1.5,
+    "rate_ratio": 1.3509
+   },
+   {
+    "p": 0.8,
+    "f": 0.2,
+    "sigma": 1.0,
+    "rate_ratio": 1.6444
+   },
+   {
+    "p": 0.8,
+    "f": 0.2,
+    "sigma": 1.25,
+    "rate_ratio": 1.4367
+   },
+   {
+    "p": 0.8,
+    "f": 0.2,
+    "sigma": 1.5,
+    "rate_ratio": 1.2696
+   }
+  ],
+  "histopathologic-cancer-detection": [
+   {
+    "p": 0.4,
+    "f": 0.05,
+    "sigma": 1.0,
+    "rate_ratio": 1.0071
+   },
+   {
+    "p": 0.4,
+    "f": 0.05,
+    "sigma": 1.25,
+    "rate_ratio": 0.9239
+   },
+   {
+    "p": 0.4,
+    "f": 0.05,
+    "sigma": 1.5,
+    "rate_ratio": 0.8534
+   },
+   {
+    "p": 0.4,
+    "f": 0.1,
+    "sigma": 1.0,
+    "rate_ratio": 0.9913
+   },
+   {
+    "p": 0.4,
+    "f": 0.1,
+    "sigma": 1.25,
+    "rate_ratio": 0.9093
+   },
+   {
+    "p": 0.4,
+    "f": 0.1,
+    "sigma": 1.5,
+    "rate_ratio": 0.8399
+   },
+   {
+    "p": 0.4,
+    "f": 0.2,
+    "sigma": 1.0,
+    "rate_ratio": 0.9577
+   },
+   {
+    "p": 0.4,
+    "f": 0.2,
+    "sigma": 1.25,
+    "rate_ratio": 0.8786
+   },
+   {
+    "p": 0.4,
+    "f": 0.2,
+    "sigma": 1.5,
+    "rate_ratio": 0.8116
+   },
+   {
+    "p": 0.6,
+    "f": 0.05,
+    "sigma": 1.0,
+    "rate_ratio": 1.0391
+   },
+   {
+    "p": 0.6,
+    "f": 0.05,
+    "sigma": 1.25,
+    "rate_ratio": 0.9509
+   },
+   {
+    "p": 0.6,
+    "f": 0.05,
+    "sigma": 1.5,
+    "rate_ratio": 0.8765
+   },
+   {
+    "p": 0.6,
+    "f": 0.1,
+    "sigma": 1.0,
+    "rate_ratio": 1.024
+   },
+   {
+    "p": 0.6,
+    "f": 0.1,
+    "sigma": 1.25,
+    "rate_ratio": 0.9369
+   },
+   {
+    "p": 0.6,
+    "f": 0.1,
+    "sigma": 1.5,
+    "rate_ratio": 0.8635
+   },
+   {
+    "p": 0.6,
+    "f": 0.2,
+    "sigma": 1.0,
+    "rate_ratio": 0.9921
+   },
+   {
+    "p": 0.6,
+    "f": 0.2,
+    "sigma": 1.25,
+    "rate_ratio": 0.9077
+   },
+   {
+    "p": 0.6,
+    "f": 0.2,
+    "sigma": 1.5,
+    "rate_ratio": 0.8364
+   },
+   {
+    "p": 0.8,
+    "f": 0.05,
+    "sigma": 1.0,
+    "rate_ratio": 1.0734
+   },
+   {
+    "p": 0.8,
+    "f": 0.05,
+    "sigma": 1.25,
+    "rate_ratio": 0.9797
+   },
+   {
+    "p": 0.8,
+    "f": 0.05,
+    "sigma": 1.5,
+    "rate_ratio": 0.9011
+   },
+   {
+    "p": 0.8,
+    "f": 0.1,
+    "sigma": 1.0,
+    "rate_ratio": 1.0592
+   },
+   {
+    "p": 0.8,
+    "f": 0.1,
+    "sigma": 1.25,
+    "rate_ratio": 0.9665
+   },
+   {
+    "p": 0.8,
+    "f": 0.1,
+    "sigma": 1.5,
+    "rate_ratio": 0.8888
+   },
+   {
+    "p": 0.8,
+    "f": 0.2,
+    "sigma": 1.0,
+    "rate_ratio": 1.0294
+   },
+   {
+    "p": 0.8,
+    "f": 0.2,
+    "sigma": 1.25,
+    "rate_ratio": 0.939
+   },
+   {
+    "p": 0.8,
+    "f": 0.2,
+    "sigma": 1.5,
+    "rate_ratio": 0.8632
+   }
+  ],
+  "ventilator-pressure-prediction": [
+   {
+    "p": 0.4,
+    "f": 0.05,
+    "sigma": 1.0,
+    "rate_ratio": 1.5897
+   },
+   {
+    "p": 0.4,
+    "f": 0.05,
+    "sigma": 1.25,
+    "rate_ratio": 1.4635
+   },
+   {
+    "p": 0.4,
+    "f": 0.05,
+    "sigma": 1.5,
+    "rate_ratio": 1.3526
+   },
+   {
+    "p": 0.4,
+    "f": 0.1,
+    "sigma": 1.0,
+    "rate_ratio": 1.5323
+   },
+   {
+    "p": 0.4,
+    "f": 0.1,
+    "sigma": 1.25,
+    "rate_ratio": 1.4104
+   },
+   {
+    "p": 0.4,
+    "f": 0.1,
+    "sigma": 1.5,
+    "rate_ratio": 1.3033
+   },
+   {
+    "p": 0.4,
+    "f": 0.2,
+    "sigma": 1.0,
+    "rate_ratio": 1.416
+   },
+   {
+    "p": 0.4,
+    "f": 0.2,
+    "sigma": 1.25,
+    "rate_ratio": 1.3037
+   },
+   {
+    "p": 0.4,
+    "f": 0.2,
+    "sigma": 1.5,
+    "rate_ratio": 1.205
+   },
+   {
+    "p": 0.6,
+    "f": 0.05,
+    "sigma": 1.0,
+    "rate_ratio": 1.6694
+   },
+   {
+    "p": 0.6,
+    "f": 0.05,
+    "sigma": 1.25,
+    "rate_ratio": 1.5314
+   },
+   {
+    "p": 0.6,
+    "f": 0.05,
+    "sigma": 1.5,
+    "rate_ratio": 1.4109
+   },
+   {
+    "p": 0.6,
+    "f": 0.1,
+    "sigma": 1.0,
+    "rate_ratio": 1.6107
+   },
+   {
+    "p": 0.6,
+    "f": 0.1,
+    "sigma": 1.25,
+    "rate_ratio": 1.4771
+   },
+   {
+    "p": 0.6,
+    "f": 0.1,
+    "sigma": 1.5,
+    "rate_ratio": 1.3606
+   },
+   {
+    "p": 0.6,
+    "f": 0.2,
+    "sigma": 1.0,
+    "rate_ratio": 1.4916
+   },
+   {
+    "p": 0.6,
+    "f": 0.2,
+    "sigma": 1.25,
+    "rate_ratio": 1.3681
+   },
+   {
+    "p": 0.6,
+    "f": 0.2,
+    "sigma": 1.5,
+    "rate_ratio": 1.2604
+   },
+   {
+    "p": 0.8,
+    "f": 0.05,
+    "sigma": 1.0,
+    "rate_ratio": 1.7585
+   },
+   {
+    "p": 0.8,
+    "f": 0.05,
+    "sigma": 1.25,
+    "rate_ratio": 1.6069
+   },
+   {
+    "p": 0.8,
+    "f": 0.05,
+    "sigma": 1.5,
+    "rate_ratio": 1.4756
+   },
+   {
+    "p": 0.8,
+    "f": 0.1,
+    "sigma": 1.0,
+    "rate_ratio": 1.6984
+   },
+   {
+    "p": 0.8,
+    "f": 0.1,
+    "sigma": 1.25,
+    "rate_ratio": 1.5515
+   },
+   {
+    "p": 0.8,
+    "f": 0.1,
+    "sigma": 1.5,
+    "rate_ratio": 1.4242
+   },
+   {
+    "p": 0.8,
+    "f": 0.2,
+    "sigma": 1.0,
+    "rate_ratio": 1.5766
+   },
+   {
+    "p": 0.8,
+    "f": 0.2,
+    "sigma": 1.25,
+    "rate_ratio": 1.4403
+   },
+   {
+    "p": 0.8,
+    "f": 0.2,
+    "sigma": 1.5,
+    "rate_ratio": 1.3221
+   }
+  ]
+ },
+ "per_run": [
+  {
+   "run": "3e9b1168",
+   "window_hours": 11.707,
+   "censored_hours": 0.293,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 3,
+    "debug": 6,
+    "improve": 5
+   },
+   "executions": 14,
+   "successes": 8,
+   "code_failures_early": 4,
+   "code_failures_late": 2,
+   "code_failure_late_hours": 0.553,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 8.506,
+   "generation_hours": 2.06,
+   "comparison_hours": 0.556,
+   "improve_executions": 5,
+   "improve_executions_beating_parent": 0,
+   "log_minus_journal_exec_seconds": [
+    2.5,
+    5.2
+   ],
+   "task": "aerial-cactus-identification",
+   "rate_ratio": {
+    "V1": 0.9656,
+    "V2": 1.2368,
+    "V3": 1.0765,
+    "V4": 1.1291,
+    "V1+V2": 1.1908,
+    "V1+V2+V3": 1.1726,
+    "V1+V2+V3+V4": 1.1811,
+    "V2+V4": 1.2447
+   }
+  },
+  {
+   "run": "6d8df1bf",
+   "window_hours": 8.012,
+   "censored_hours": 3.988,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 3,
+    "debug": 7,
+    "improve": 5
+   },
+   "executions": 15,
+   "successes": 8,
+   "code_failures_early": 6,
+   "code_failures_late": 1,
+   "code_failure_late_hours": 1.155,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 3.71,
+   "generation_hours": 2.392,
+   "comparison_hours": 0.721,
+   "improve_executions": 5,
+   "improve_executions_beating_parent": 0,
+   "log_minus_journal_exec_seconds": [
+    2.5,
+    4.5
+   ],
+   "task": "aerial-cactus-identification",
+   "rate_ratio": {
+    "V1": 0.984,
+    "V2": 1.2594,
+    "V3": 1.1318,
+    "V4": 1.257,
+    "V1+V2": 1.2498,
+    "V1+V2+V3": 1.3776,
+    "V1+V2+V3+V4": 1.4892,
+    "V2+V4": 1.437
+   }
+  },
+  {
+   "run": "c5d8f2ae",
+   "window_hours": 10.718,
+   "censored_hours": 1.282,
+   "censored_step": "debug",
+   "steps": {
+    "draft": 3,
+    "debug": 6,
+    "improve": 2
+   },
+   "executions": 11,
+   "successes": 4,
+   "code_failures_early": 4,
+   "code_failures_late": 3,
+   "code_failure_late_hours": 7.632,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 1.399,
+   "generation_hours": 1.32,
+   "comparison_hours": 0.321,
+   "improve_executions": 2,
+   "improve_executions_beating_parent": 0,
+   "log_minus_journal_exec_seconds": [
+    2.4,
+    4.5
+   ],
+   "task": "aerial-cactus-identification",
+   "rate_ratio": {
+    "V1": 1.5346,
+    "V2": 1.0527,
+    "V3": 1.0662,
+    "V4": 1.0774,
+    "V1+V2": 1.6719,
+    "V1+V2+V3": 1.7237,
+    "V1+V2+V3+V4": 1.8273,
+    "V2+V4": 1.114
+   }
+  },
+  {
+   "run": "8487414a",
+   "window_hours": 4.239,
+   "censored_hours": 7.761,
+   "censored_step": "debug",
+   "steps": {
+    "draft": 2,
+    "debug": 4,
+    "improve": 1
+   },
+   "executions": 7,
+   "successes": 2,
+   "code_failures_early": 5,
+   "code_failures_late": 0,
+   "code_failure_late_hours": 0.0,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 3.863,
+   "generation_hours": 0.293,
+   "comparison_hours": 0.057,
+   "improve_executions": 1,
+   "improve_executions_beating_parent": 0,
+   "log_minus_journal_exec_seconds": [
+    2.8,
+    4.4
+   ],
+   "task": "histopathologic-cancer-detection",
+   "rate_ratio": {
+    "V1": 0.9571,
+    "V2": 1.0,
+    "V3": 0.9996,
+    "V4": 1.0364,
+    "V1+V2": 0.9571,
+    "V1+V2+V3": 0.9535,
+    "V1+V2+V3+V4": 0.9904,
+    "V2+V4": 1.0364
+   }
+  },
+  {
+   "run": "ba43fc4d",
+   "window_hours": 10.149,
+   "censored_hours": 1.851,
+   "censored_step": "debug",
+   "steps": {
+    "draft": 2,
+    "debug": 3,
+    "improve": 2
+   },
+   "executions": 7,
+   "successes": 3,
+   "code_failures_early": 4,
+   "code_failures_late": 0,
+   "code_failure_late_hours": 0.0,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 9.416,
+   "generation_hours": 0.563,
+   "comparison_hours": 0.146,
+   "improve_executions": 2,
+   "improve_executions_beating_parent": 1,
+   "log_minus_journal_exec_seconds": [
+    2.3,
+    4.1
+   ],
+   "task": "histopathologic-cancer-detection",
+   "rate_ratio": {
+    "V1": 0.9758,
+    "V2": 1.0,
+    "V3": 0.8406,
+    "V4": 1.0306,
+    "V1+V2": 0.9758,
+    "V1+V2+V3": 0.8051,
+    "V1+V2+V3+V4": 0.8215,
+    "V2+V4": 1.0306
+   }
+  },
+  {
+   "run": "db80a987",
+   "window_hours": 11.706,
+   "censored_hours": 0.294,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 2,
+    "debug": 10,
+    "improve": 1
+   },
+   "executions": 13,
+   "successes": 3,
+   "code_failures_early": 8,
+   "code_failures_late": 2,
+   "code_failure_late_hours": 3.706,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 6.995,
+   "generation_hours": 0.87,
+   "comparison_hours": 0.068,
+   "improve_executions": 1,
+   "improve_executions_beating_parent": 0,
+   "log_minus_journal_exec_seconds": [
+    2.3,
+    4.7
+   ],
+   "task": "histopathologic-cancer-detection",
+   "rate_ratio": {
+    "V1": 1.1633,
+    "V2": 1.0,
+    "V3": 0.9999,
+    "V4": 1.0214,
+    "V1+V2": 1.1633,
+    "V1+V2+V3": 1.1614,
+    "V1+V2+V3+V4": 1.1937,
+    "V2+V4": 1.0214
+   }
+  },
+  {
+   "run": "01abb886",
+   "window_hours": 11.832,
+   "censored_hours": 0.168,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 3,
+    "debug": 10,
+    "improve": 17
+   },
+   "executions": 33,
+   "successes": 23,
+   "code_failures_early": 10,
+   "code_failures_late": 0,
+   "code_failure_late_hours": 0.0,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 0.948,
+   "generation_hours": 8.884,
+   "comparison_hours": 1.949,
+   "improve_executions": 20,
+   "improve_executions_beating_parent": 4,
+   "log_minus_journal_exec_seconds": [
+    2.2,
+    3.4
+   ],
+   "task": "stanford-covid-vaccine",
+   "rate_ratio": {
+    "V1": 0.8427,
+    "V2": 1.0359,
+    "V3": 1.5612,
+    "V4": 2.0864,
+    "V1+V2": 0.8972,
+    "V1+V2+V3": 1.3896,
+    "V1+V2+V3+V4": 2.8086,
+    "V2+V4": 2.2488
+   }
+  },
+  {
+   "run": "5d12c313",
+   "window_hours": 11.604,
+   "censored_hours": 0.396,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 3,
+    "debug": 19,
+    "improve": 12
+   },
+   "executions": 34,
+   "successes": 15,
+   "code_failures_early": 19,
+   "code_failures_late": 0,
+   "code_failure_late_hours": 0.0,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 1.563,
+   "generation_hours": 8.814,
+   "comparison_hours": 1.169,
+   "improve_executions": 12,
+   "improve_executions_beating_parent": 6,
+   "log_minus_journal_exec_seconds": [
+    2.3,
+    3.2
+   ],
+   "task": "stanford-covid-vaccine",
+   "rate_ratio": {
+    "V1": 0.856,
+    "V2": 1.0288,
+    "V3": 1.3749,
+    "V4": 1.9033,
+    "V1+V2": 0.8894,
+    "V1+V2+V3": 1.2088,
+    "V1+V2+V3+V4": 2.0493,
+    "V2+V4": 2.0015
+   }
+  },
+  {
+   "run": "cbb2a0b0",
+   "window_hours": 9.768,
+   "censored_hours": 2.232,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 3,
+    "debug": 8,
+    "improve": 13
+   },
+   "executions": 25,
+   "successes": 17,
+   "code_failures_early": 8,
+   "code_failures_late": 0,
+   "code_failure_late_hours": 0.0,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 1.454,
+   "generation_hours": 6.984,
+   "comparison_hours": 1.27,
+   "improve_executions": 14,
+   "improve_executions_beating_parent": 2,
+   "log_minus_journal_exec_seconds": [
+    2.3,
+    3.3
+   ],
+   "task": "stanford-covid-vaccine",
+   "rate_ratio": {
+    "V1": 0.8539,
+    "V2": 1.1029,
+    "V3": 1.4757,
+    "V4": 2.1198,
+    "V1+V2": 0.9684,
+    "V1+V2+V3": 1.4924,
+    "V1+V2+V3+V4": 2.7958,
+    "V2+V4": 2.4717
+   }
+  },
+  {
+   "run": "66214fc8",
+   "window_hours": 11.607,
+   "censored_hours": 0.393,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 3,
+    "debug": 14,
+    "improve": 16
+   },
+   "executions": 35,
+   "successes": 21,
+   "code_failures_early": 14,
+   "code_failures_late": 0,
+   "code_failure_late_hours": 0.0,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 1.326,
+   "generation_hours": 8.487,
+   "comparison_hours": 1.706,
+   "improve_executions": 18,
+   "improve_executions_beating_parent": 5,
+   "log_minus_journal_exec_seconds": [
+    2.4,
+    3.3
+   ],
+   "task": "statoil-iceberg-classifier-challenge",
+   "rate_ratio": {
+    "V1": 0.8451,
+    "V2": 1.0912,
+    "V3": 1.5368,
+    "V4": 2.0508,
+    "V1+V2": 0.9449,
+    "V1+V2+V3": 1.4225,
+    "V1+V2+V3+V4": 2.8861,
+    "V2+V4": 2.4649
+   }
+  },
+  {
+   "run": "75ef4810",
+   "window_hours": 11.634,
+   "censored_hours": 0.366,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 3,
+    "debug": 12,
+    "improve": 24
+   },
+   "executions": 40,
+   "successes": 28,
+   "code_failures_early": 12,
+   "code_failures_late": 0,
+   "code_failure_late_hours": 0.0,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 0.494,
+   "generation_hours": 9.331,
+   "comparison_hours": 1.725,
+   "improve_executions": 25,
+   "improve_executions_beating_parent": 2,
+   "log_minus_journal_exec_seconds": [
+    2.3,
+    7.1
+   ],
+   "task": "statoil-iceberg-classifier-challenge",
+   "rate_ratio": {
+    "V1": 0.8259,
+    "V2": 1.0366,
+    "V3": 1.6898,
+    "V4": 2.323,
+    "V1+V2": 0.9046,
+    "V1+V2+V3": 1.5288,
+    "V1+V2+V3+V4": 3.4868,
+    "V2+V4": 2.5302
+   }
+  },
+  {
+   "run": "e0aef3b3",
+   "window_hours": 11.616,
+   "censored_hours": 0.384,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 3,
+    "debug": 11,
+    "improve": 17
+   },
+   "executions": 31,
+   "successes": 20,
+   "code_failures_early": 11,
+   "code_failures_late": 0,
+   "code_failure_late_hours": 0.0,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 1.003,
+   "generation_hours": 8.541,
+   "comparison_hours": 2.007,
+   "improve_executions": 17,
+   "improve_executions_beating_parent": 4,
+   "log_minus_journal_exec_seconds": [
+    2.4,
+    3.2
+   ],
+   "task": "statoil-iceberg-classifier-challenge",
+   "rate_ratio": {
+    "V1": 0.8479,
+    "V2": 1.0602,
+    "V3": 1.6378,
+    "V4": 2.1415,
+    "V1+V2": 0.9222,
+    "V1+V2+V3": 1.4889,
+    "V1+V2+V3+V4": 3.0922,
+    "V2+V4": 2.4377
+   }
+  },
+  {
+   "run": "13fffa7f",
+   "window_hours": 10.876,
+   "censored_hours": 1.124,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 2,
+    "debug": 14,
+    "improve": 1
+   },
+   "executions": 17,
+   "successes": 3,
+   "code_failures_early": 2,
+   "code_failures_late": 5,
+   "code_failure_late_hours": 1.357,
+   "infra_failures": 7,
+   "infra_hours": 3.586,
+   "timeouts": 0,
+   "success_exec_hours": 5.271,
+   "generation_hours": 0.598,
+   "comparison_hours": 0.03,
+   "improve_executions": 1,
+   "improve_executions_beating_parent": 0,
+   "log_minus_journal_exec_seconds": [
+    3.2,
+    12849.5
+   ],
+   "task": "ventilator-pressure-prediction",
+   "rate_ratio": {
+    "V1": 0.9729,
+    "V2": 1.0248,
+    "V3": 0.9962,
+    "V4": 1.0169,
+    "V1+V2": 0.9967,
+    "V1+V2+V3": 0.9891,
+    "V1+V2+V3+V4": 0.9909,
+    "V2+V4": 1.0248
+   }
+  },
+  {
+   "run": "3531e37e",
+   "window_hours": 10.438,
+   "censored_hours": 1.562,
+   "censored_step": "debug",
+   "steps": {
+    "draft": 2,
+    "debug": 7,
+    "improve": 6
+   },
+   "executions": 17,
+   "successes": 9,
+   "code_failures_early": 1,
+   "code_failures_late": 7,
+   "code_failure_late_hours": 5.152,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 3.222,
+   "generation_hours": 1.59,
+   "comparison_hours": 0.452,
+   "improve_executions": 8,
+   "improve_executions_beating_parent": 1,
+   "log_minus_journal_exec_seconds": [
+    3.4,
+    7.0
+   ],
+   "task": "ventilator-pressure-prediction",
+   "rate_ratio": {
+    "V1": 1.2407,
+    "V2": 1.1319,
+    "V3": 1.3036,
+    "V4": 1.1181,
+    "V1+V2": 1.4643,
+    "V1+V2+V3": 1.8358,
+    "V1+V2+V3+V4": 1.9637,
+    "V2+V4": 1.1832
+   }
+  },
+  {
+   "run": "6f6d4887",
+   "window_hours": 10.993,
+   "censored_hours": 1.007,
+   "censored_step": "improve",
+   "steps": {
+    "draft": 2,
+    "debug": 1,
+    "improve": 7
+   },
+   "executions": 10,
+   "successes": 9,
+   "code_failures_early": 0,
+   "code_failures_late": 1,
+   "code_failure_late_hours": 0.314,
+   "infra_failures": 0,
+   "infra_hours": 0.0,
+   "timeouts": 0,
+   "success_exec_hours": 8.046,
+   "generation_hours": 2.152,
+   "comparison_hours": 0.466,
+   "improve_executions": 7,
+   "improve_executions_beating_parent": 2,
+   "log_minus_journal_exec_seconds": [
+    2.4,
+    5.1
+   ],
+   "task": "ventilator-pressure-prediction",
+   "rate_ratio": {
+    "V1": 0.9575,
+    "V2": 1.1454,
+    "V3": 1.4514,
+    "V4": 1.1711,
+    "V1+V2": 1.0915,
+    "V1+V2+V3": 1.4254,
+    "V1+V2+V3+V4": 1.5437,
+    "V2+V4": 1.236
+   }
+  }
+ ]
+}
